@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Profitfloorcoverings-wq/billybot-flooring",
   "title": "BillyBot for flooring businesses",
-  "description": "Ask Billy about flooring work, follow up, read jobs and drawings, and draft or revise quotes.",
-  "version": "1.2.0",
+  "description": "Ask Billy about flooring jobs, plans and bookings. Review fitting moves, draft and revise quotes.",
+  "version": "1.3.0",
   "websiteUrl": "https://billybot.ai/ai-assistants/",
   "repository": {
     "url": "https://github.com/Profitfloorcoverings-wq/BillyBot",

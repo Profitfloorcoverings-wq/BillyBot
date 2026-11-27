@@ -1,7 +1,7 @@
 {
   "name": "billybot",
-  "version": "1.2.0",
-  "description": "Bring Billy, your flooring office assistant, into your conversation. Look up approved job records and floor plans, ask Billy follow-up questions, or prepare and revise a first quote using your business’s prices.",
+  "version": "1.3.0",
+  "description": "Bring Billy, your flooring office assistant, into your conversation. Look up approved jobs, floor plans and work bookings. Ask Billy to prepare a fitting move for owner approval, or draft and revise a first quote using your business’s prices.",
   "author": {
     "name": "BillyBot"
   },
@@ -11,7 +11,8 @@
     "flooring",
     "estimating",
     "quoting",
-    "floor-plans"
+    "floor-plans",
+    "scheduling"
   ],
   "mcpServers": "mcp.json"
 }
