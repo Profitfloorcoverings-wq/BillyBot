@@ -1,9 +1,11 @@
 # BillyBot for flooring businesses
 
-Connect an eligible BillyBot business account to find saved job drawings, read room measurements and prepare a first quote using the business’s prices. You can ask for a change to the draft and open the exact proposal in Billy.
+BillyBot is the AI office manager for flooring businesses. We’re building this connector so owners can run a job from the first enquiry to the final payment through the assistant they already use. Billy will use the business’s plans and prices to quote the work, organise materials and fitters, and track invoices and payments on one shared job record.
 
-Add the plugin and sign in on `app.billybot.ai`. The owner chooses access to drawings, optional quote drafting and whether to stay connected. Customer sends and accounting approvals take place in Billy. You can review or disconnect the assistant in **Settings → Connected apps**.
+With the current connector, an eligible BillyBot owner can find jobs, see which actions are due, read drawings and prepare a first quote using their own prices. Ask for a change to the draft or open the proposal in Billy.
 
-Try “Find the drawing for my lounge job” or “Prepare a fitting-only draft from that drawing using my prices.”
+Add the plugin and sign in on `app.billybot.ai`. Check the business and email on Billy’s approval page. Drawing access is required. The owner can also choose job briefings, quote drafting and continued access. Customer sends and accounting approvals take place in Billy. Review or disconnect an assistant in **Settings → Connected apps**.
 
-[Setup and permissions](https://billybot.ai/ai-assistants/)
+Try “Which jobs need my attention today?”, “Find the drawing for my lounge job” or “Prepare a fitting-only draft from that drawing using my prices.”
+
+[Setup and permissions](https://billybot.ai/ai-assistants/) · [BillyBot terms](https://app.billybot.ai/terms) · [Privacy policy](https://app.billybot.ai/privacy)

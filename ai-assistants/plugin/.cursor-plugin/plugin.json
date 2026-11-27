@@ -1,7 +1,7 @@
 {
   "name": "billybot",
-  "version": "1.0.0",
-  "description": "Use your flooring business’s saved drawings and prices to prepare and revise a first quote in BillyBot.",
+  "version": "1.1.0",
+  "description": "Ask Billy about your flooring jobs and due actions, read room measurements, and prepare or revise a first quote using your business’s prices.",
   "author": {
     "name": "BillyBot"
   },
