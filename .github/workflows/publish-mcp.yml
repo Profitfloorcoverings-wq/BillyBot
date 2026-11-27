@@ -27,3 +27,4 @@ jobs:
         run: |
           "$RUNNER_TEMP/mcp-publisher" login github-oidc
           "$RUNNER_TEMP/mcp-publisher" publish
+          "$RUNNER_TEMP/mcp-publisher" status --status deprecated --message "Find BillyBot at io.github.Profitfloorcoverings-wq/billybot-flooring. Connect at https://app.billybot.ai/api/mcp." io.github.Profitfloorcoverings-wq/billybot 1.0.0

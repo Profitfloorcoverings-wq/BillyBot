@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Profitfloorcoverings-wq/billybot",
+  "name": "io.github.Profitfloorcoverings-wq/billybot-flooring",
   "title": "BillyBot for flooring businesses",
   "description": "Find flooring drawings, read room measurements and prepare or revise a first quote in BillyBot.",
   "version": "1.0.0",
