@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Connect Grok Bot and other AI assistants to BillyBot for flooring</title>
-  <meta name="description" content="Connect an AI assistant to BillyBot. Review flooring jobs and the work due today, read saved drawings and prepare a first quote draft with the owner’s permission.">
+  <meta name="description" content="Connect your AI assistant to BillyBot. Ask Billy about saved flooring work, follow up on his reply, read drawings and prepare quote drafts with the owner’s permission.">
   <link rel="canonical" href="https://billybot.ai/ai-assistants/">
   <link rel="alternate" type="application/json" href="/ai-assistants/server.json" title="BillyBot MCP server manifest">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@
   </header>
   <main>
     <h1>Connect your AI assistant to BillyBot</h1>
-    <p class="lead">Ask your assistant which flooring jobs need attention today. It can also find a saved drawing, check room measurements or prepare a first quote using your business’s prices. The job and draft stay in Billy.</p>
+    <p class="lead">Use your own assistant to look up a saved flooring fact or ask Billy a question. Billy can read the records you share, reply in your assistant and pick up a follow-up in the same conversation.</p>
     <div class="endpoint"><span>Remote MCP server address</span><code>https://app.billybot.ai/api/mcp</code></div>
     <section>
       <h2>Connect Grok Bot</h2>
@@ -52,19 +52,20 @@
         <li>In the Grok Bot desktop app, open <strong>Connect apps → Add a custom connector</strong>.</li>
         <li>Enter <strong>BillyBot</strong> as the name, select <strong>Remote HTTPS</strong>, paste the server address above and choose <strong>Add plugin</strong>. Open BillyBot and select <strong>Connect</strong>.</li>
         <li>Check the business name and signed-in email on Billy’s approval page. Grok’s connector name is a label you choose. Billy uses the account shown on its own page. Grok’s requesting domain can appear as <strong>www.cursor.com</strong>.</li>
-        <li>Approve drawing access and choose whether to share job briefings, allow quote drafts or stay connected for up to 90 days. To add briefings to an older connection, authorise a new connection and select <strong>Read job briefings</strong>.</li>
+        <li>Check the permissions you want. <strong>Talk to Billy</strong> lets the assistant pass your questions and follow-ups to Billy. You can also share job briefings, allow quote drafts or keep access for up to 90 days. To add permissions to an older connection, authorise a new connection and choose them on Billy’s consent screen.</li>
       </ol>
-      <p>Try asking <em>“Use BillyBot to find my saved drawing called Oak Avenue.”</em> Substitute the name of a drawing from your own business. You can disconnect the assistant in Billy under <strong>Settings → Connected apps → Your AI assistants</strong>.</p>
+      <p>Try <em>“Ask Billy which rooms are on my Oak Avenue drawing.”</em> Then ask <em>“Give me the job link for that drawing.”</em> Use a drawing name from your business. You can disconnect an assistant under <strong>Settings → Connected apps → Your AI assistants</strong>.</p>
     </section>
     <section>
       <h2>What you can ask Billy to do</h2>
       <ul>
+        <li><strong>Ask Billy in your own words.</strong> With conversation access, Billy answers from the records this connection can read. You can follow up, or open the same saved exchange in Billy. The assistant’s conversation has its own history.</li>
         <li><strong>Catch up on your jobs.</strong> With briefing access, ask “Which jobs need my attention today?” or “What stage is Oak Avenue at?” Billy returns saved job stages, links and the titles and due dates of flagged job, sales and materials actions. The daily list includes overdue actions.</li>
-        <li><strong>Find and read a saved drawing.</strong> Search plans by name and read the saved version, rooms, flooring selections and available measurements.</li>
+        <li><strong>Find and read a saved drawing.</strong> Search by name to preview its rooms, flooring selections and available measurements. Open the linked job in Billy for the priced quote.</li>
         <li><strong>Prepare a first quote.</strong> With draft access, give the job scope, such as fitting only or supply and fit. Billy uses the saved drawing and business prices and returns the draft or the checks it still needs.</li>
         <li><strong>Check progress or revise the draft.</strong> The assistant can amend its open proposal until the owner takes it over in Billy. Existing quotes and tenders have their own review in Billy.</li>
       </ul>
-      <p>The owner reviews and issues the quote in Billy. Customer sends, accounting, the inbox and the diary are outside the connector’s current tool set.</p>
+      <p>Conversation access is read-only. Quote drafting and revision use Billy’s separate draft operations. Owners review and issue quotes in Billy. Inbox, diary, contact directory and supplier price-list access are planned separately.</p>
     </section>
     <section>
       <h2>Other assistants and account access</h2>

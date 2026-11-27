@@ -1,7 +1,7 @@
 {
   "name": "billybot",
-  "version": "1.1.0",
-  "description": "Ask Billy about your flooring jobs and due actions, read room measurements, and prepare or revise a first quote using your business’s prices.",
+  "version": "1.2.0",
+  "description": "Bring Billy, your flooring office assistant, into your conversation. Look up approved job records and floor plans, ask Billy follow-up questions, or prepare and revise a first quote using your business’s prices.",
   "author": {
     "name": "BillyBot"
   },
