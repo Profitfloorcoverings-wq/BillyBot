@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect Grok Bot and other AI assistants to BillyBot for flooring</title>
+  <meta name="description" content="Connect a flooring business to BillyBot’s remote MCP server. Find saved job drawings, read measurements and prepare a first quote draft with the owner’s permission.">
+  <link rel="canonical" href="https://billybot.ai/ai-assistants/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Connect your AI assistant to BillyBot">
+  <meta property="og:description" content="Use your flooring business’s saved drawings, measurements and prices from a compatible assistant.">
+  <meta property="og:url" content="https://billybot.ai/ai-assistants/">
+  <meta property="og:type" content="article">
+  <style>
+    @font-face{font-family:Inter;src:url('/fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+    @font-face{font-family:Sora;src:url('/fonts/sora-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+    *{box-sizing:border-box}
+    html{color-scheme:dark}
+    body{margin:0;background:#0b0f1a;color:#e9eef9;font:1rem/1.65 Inter,system-ui,sans-serif}
+    header,main,footer{max-width:780px;margin:auto;padding-inline:clamp(20px,5vw,45px)}
+    header{display:flex;align-items:center;justify-content:space-between;padding-block:20px;border-bottom:1px solid #293344}
+    a{color:#92c7ff;text-underline-offset:.18em}
+    a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    .brand{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:700 1.15rem Sora,system-ui,sans-serif}
+    .brand img{border-radius:8px}
+    h1,h2{font-family:Sora,system-ui,sans-serif;line-height:1.18;letter-spacing:-.045em}
+    h1{font-size:clamp(2rem,6vw,3.4rem);max-width:20ch;margin:clamp(35px,7vw,66px) 0 12px}
+    h2{font-size:clamp(1.25rem,3vw,1.6rem);margin:0 0 12px}
+    p{margin:0 0 12px;color:#c6d2e3}
+    .lead{font-size:1.1rem}
+    .endpoint{margin:24px 0 32px;padding:15px 18px;background:#141e2d;border:1px solid #354359;border-radius:12px}
+    .endpoint span{display:block;color:#b3c4d9;font-size:.8rem;font-weight:650}
+    code{overflow-wrap:anywhere;font-size:.96em;color:#def0ff}
+    section{border-top:1px solid #293344;padding:25px 0 15px}
+    ol,ul{margin:0 0 12px;padding-left:1.3em} li+li{margin-top:.5em}
+    footer{border-top:1px solid #293344;padding-block:20px 35px}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/apple-touch-icon.png" width="32" height="32" alt="">BillyBot</a>
+    <a href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Open Billy settings</a>
+  </header>
+  <main>
+    <h1>Connect your AI assistant to BillyBot</h1>
+    <p class="lead">Ask your assistant to find a saved flooring job drawing, check room measurements or prepare a first quote using your business’s prices. Billy keeps the drawing and the quote draft with the job.</p>
+    <div class="endpoint"><span>Remote MCP server address</span><code>https://app.billybot.ai/api/mcp</code></div>
+    <section>
+      <h2>Connect Grok Bot</h2>
+      <ol>
+        <li>In the Grok Bot desktop app, open <strong>Connect apps → Add a custom connector</strong>.</li>
+        <li>Enter <strong>BillyBot</strong> as the name, select <strong>Remote HTTPS</strong>, paste the server address above and choose <strong>Add plugin</strong>. Open BillyBot and select <strong>Connect</strong>.</li>
+        <li>Sign in as the BillyBot business owner. Review the requesting domain and business. Approve drawing access and choose whether to allow quote drafts or keep the assistant connected for up to 90 days. Grok Bot uses Cursor’s connector service, so its request can show <strong>www.cursor.com</strong>.</li>
+      </ol>
+      <p>Try asking <em>“Use BillyBot to find my saved drawing called Oak Avenue.”</em> Substitute the name of a drawing from your own business. You can disconnect the assistant in Billy under <strong>Settings → Connected apps → Your AI assistants</strong>.</p>
+    </section>
+    <section>
+      <h2>What you can ask Billy to do</h2>
+      <ul>
+        <li><strong>Find and read a saved drawing.</strong> Search plans by name and read the saved version, rooms, flooring selections and available measurements.</li>
+        <li><strong>Prepare a first quote.</strong> With draft access, give the job scope, such as fitting only or supply and fit. Billy uses the saved drawing and business prices and returns the draft or the checks it still needs.</li>
+        <li><strong>Check progress or revise the draft.</strong> The assistant can amend its open proposal until the owner takes it over in Billy. Existing quotes and tenders have their own review in Billy.</li>
+      </ul>
+      <p>The owner reviews and issues the quote in Billy. Customer sends, accounting, the inbox and the diary are outside the connector’s current tool set.</p>
+    </section>
+    <section>
+      <h2>Other assistants and account access</h2>
+      <p>Clients that support remote MCP over Streamable HTTP and OAuth can use the same address. A signed-in owner of an eligible BillyBot business approves access, including when the business has a team. Each connection belongs to that business. Staff and standalone FloorCut accounts cannot authorise the connector.</p>
+      <p>Clients can read Billy’s <a href="https://app.billybot.ai/.well-known/oauth-protected-resource/api/mcp">public connection metadata</a>. After sign-in, MCP tool discovery lists the operations available under the owner’s grant. New to Billy? <a href="https://app.billybot.ai/auth/signup">Set up your BillyBot account</a>.</p>
+    </section>
+  </main>
+  <footer><a href="/resources/">BillyBot resources</a></footer>
+</body>
+</html>

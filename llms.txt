@@ -33,6 +33,8 @@ UK flooring businesses and contractors: flooring firms, carpet and floor fitters
 
 ## Integrations & platforms
 
+- **External AI assistants:** [Connect an AI assistant to BillyBot](https://billybot.ai/ai-assistants/). The remote MCP endpoint is https://app.billybot.ai/api/mcp. Grok Bot and Claude Code have connected to it. Eligible business owners authorise access to saved job drawings and room measurements, with separate options for preparing and revising a first quote draft and keeping the connection between sessions. Customer sends and accounting approvals stay in Billy. The connector currently covers drawings and first quote drafts.
+
 - **Email:** Gmail and Microsoft Outlook (secure OAuth — no password sharing; tokens encrypted; 256-bit SSL).
 - **Accounting:** Xero, Sage and QuickBooks (BillyBot feeds into your existing accounting system rather than replacing it). Accounting software is optional — BillyBot also produces standalone PDF quotes and invoices.
 - **Apps:** Web app at https://app.billybot.ai and apps for iPhone and Android.
