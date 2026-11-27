@@ -1,0 +1,12 @@
+{
+  "name": "billybot",
+  "owner": {
+    "name": "BillyBot"
+  },
+  "plugins": [
+    {
+      "name": "billybot",
+      "source": "ai-assistants/plugin"
+    }
+  ]
+}

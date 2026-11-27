@@ -1,0 +1,17 @@
+{
+  "name": "billybot",
+  "version": "1.0.0",
+  "description": "Use your flooring business’s saved drawings and prices to prepare and revise a first quote in BillyBot.",
+  "author": {
+    "name": "BillyBot"
+  },
+  "homepage": "https://billybot.ai/ai-assistants/",
+  "logo": "assets/billybot.png",
+  "keywords": [
+    "flooring",
+    "estimating",
+    "quoting",
+    "floor-plans"
+  ],
+  "mcpServers": "mcp.json"
+}

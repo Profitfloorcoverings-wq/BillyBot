@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "BillyBot": {
+      "url": "https://app.billybot.ai/api/mcp"
+    }
+  }
+}

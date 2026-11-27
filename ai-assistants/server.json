@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.profitfloorcoverings-wq/billybot",
+  "title": "BillyBot for flooring businesses",
+  "description": "Find flooring drawings, read room measurements and prepare or revise a first quote in BillyBot.",
+  "version": "1.0.0",
+  "websiteUrl": "https://billybot.ai/ai-assistants/",
+  "repository": {
+    "url": "https://github.com/Profitfloorcoverings-wq/BillyBot",
+    "source": "github",
+    "subfolder": "ai-assistants"
+  },
+  "icons": [
+    {
+      "src": "https://app.billybot.ai/billybot-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.billybot.ai/api/mcp"
+    }
+  ]
+}
