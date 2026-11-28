@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connect Grok Bot and other AI assistants to BillyBot for flooring</title>
+  <title>Connect your AI assistant to BillyBot for flooring</title>
   <meta name="description" content="Connect your AI assistant to BillyBot. Ask Billy about flooring work, read bookings and drawings, review fitting moves and prepare quote drafts with the owner’s permission.">
   <link rel="canonical" href="https://billybot.ai/ai-assistants/">
   <link rel="alternate" type="application/json" href="/ai-assistants/server.json" title="BillyBot MCP server manifest">
@@ -29,7 +29,11 @@
     h2{font-size:clamp(1.25rem,3vw,1.6rem);margin:0 0 12px}
     p{margin:0 0 12px;color:#c6d2e3}
     .lead{font-size:1.1rem}
-    .endpoint{margin:24px 0 32px;padding:15px 18px;background:#141e2d;border:1px solid #354359;border-radius:12px}
+    .assistants{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 32px}
+    .assistants a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #354359;border-radius:8px;background:#141e2d;color:#ebf4ff;text-decoration:none;font-weight:600}
+    .assistants a:hover{border-color:#92c7ff}
+    .pilot{font:500 .8rem Inter,system-ui,sans-serif;color:#b3c4d9}
+    .endpoint{margin:13px 0 16px;padding:12px 16px;background:#141e2d;border:1px solid #354359;border-radius:10px}
     .endpoint span{display:block;color:#b3c4d9;font-size:.8rem;font-weight:650}
     code{overflow-wrap:anywhere;font-size:.96em;color:#def0ff}
     section{border-top:1px solid #293344;padding:25px 0 15px}
@@ -44,13 +48,27 @@
   </header>
   <main>
     <h1>Connect your AI assistant to BillyBot</h1>
-    <p class="lead">Use your own assistant to look up a saved flooring fact or ask Billy a question. Billy can read the records you share, reply in your assistant and pick up a follow-up in the same conversation.</p>
-    <div class="endpoint"><span>Remote MCP server address</span><code>https://app.billybot.ai/api/mcp</code></div>
-    <section>
-      <h2>Connect Grok Bot</h2>
+    <p class="lead">Choose the assistant you use. You’ll sign in to Billy, check your business name and choose which records to share.</p>
+    <nav class="assistants" aria-label="Choose your assistant">
+      <a href="#chatgpt">ChatGPT <span class="pilot">Private pilot</span></a>
+      <a href="#grok">Grok Bot</a>
+      <a href="#other">Another assistant</a>
+    </nav>
+    <section aria-labelledby="chatgpt">
+      <h2 id="chatgpt">ChatGPT</h2>
+      <p>BillyBot is in private testing on ChatGPT. A public install link will appear here once the plugin is available to other businesses.</p>
+      <p>If you already have the pilot plugin, open <strong>Plugins → Installed → BillyBot</strong> in ChatGPT and start its setup. When Billy asks for access, check the business name and choose the permissions you want. Return to ChatGPT and ask <em>“Show me my latest saved floor plan.”</em></p>
+      <details>
+        <summary>Help with the pilot connection</summary>
+        <p>If ChatGPT asks for cloud-browser access, open BillyBot’s plugin settings and connect its server. Billy’s own approval screen names your business. If it shows another business, cancel and sign in to the right Billy account in that browser before connecting again.</p>
+        <p>If you’ve already approved access, open a new chat with BillyBot selected. You can check which business authorised the connection under <strong>Settings → Connected apps → Your AI assistants</strong> in Billy.</p>
+      </details>
+    </section>
+    <section aria-labelledby="grok">
+      <h2 id="grok">Grok Bot</h2>
       <ol>
         <li>In the Grok Bot desktop app, open <strong>Connect apps → Add a custom connector</strong>.</li>
-        <li>Enter <strong>BillyBot</strong> as the name, select <strong>Remote HTTPS</strong>, paste the server address above and choose <strong>Add plugin</strong>. Open BillyBot and select <strong>Connect</strong>.</li>
+        <li>Enter <strong>BillyBot</strong> as the name and select <strong>Remote HTTPS</strong>. Paste <code>https://app.billybot.ai/api/mcp</code>, choose <strong>Add plugin</strong>, then open BillyBot and select <strong>Connect</strong>.</li>
         <li>Check the business name and signed-in email on Billy’s approval page. Grok’s connector name is a label you choose. Billy uses the account shown on its own page. Grok’s requesting domain can appear as <strong>www.cursor.com</strong>.</li>
         <li>Check the permissions you want. <strong>Talk to Billy</strong> lets the assistant pass your questions and follow-ups to Billy. You can also share job briefings or your work diary, allow quote drafts or keep access for up to 90 days. To add permissions to an older connection, authorise a new connection and choose them on Billy’s consent screen.</li>
       </ol>
@@ -69,8 +87,9 @@
       </ul>
       <p>You approve fitting moves and issue quotes in Billy. Inbox, contact directory and supplier price-list access are planned.</p>
     </section>
-    <section>
-      <h2>Other assistants and account access</h2>
+    <section aria-labelledby="other">
+      <h2 id="other">Another assistant</h2>
+      <div class="endpoint"><span>Remote MCP server address</span><code>https://app.billybot.ai/api/mcp</code></div>
       <p>Clients that support remote MCP over Streamable HTTP and OAuth can use the same address. A signed-in owner of an eligible BillyBot business approves access, including when the business has a team. Each connection belongs to that business. Staff and standalone FloorCut accounts cannot authorise the connector.</p>
       <p>Find BillyBot in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Profitfloorcoverings-wq%2Fbillybot-flooring/versions/latest">official MCP Registry</a> or read Billy’s <a href="https://app.billybot.ai/.well-known/oauth-protected-resource/api/mcp">public connection metadata</a>. After sign-in, the assistant can list the tools the owner has approved. New to Billy? <a href="https://app.billybot.ai/auth/signup">Set up your BillyBot account</a>.</p>
     </section>
