@@ -21,7 +21,7 @@
     header,main,footer{max-width:780px;margin:auto;padding-inline:clamp(20px,5vw,45px)}
     header{display:flex;align-items:center;justify-content:space-between;padding-block:20px;border-bottom:1px solid #293344}
     a{color:#92c7ff;text-underline-offset:.18em}
-    a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:4px}
     .brand{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:700 1.15rem Sora,system-ui,sans-serif}
     .brand img{border-radius:8px}
     h1,h2{font-family:Sora,system-ui,sans-serif;line-height:1.18;letter-spacing:-.045em}
@@ -32,9 +32,10 @@
     .assistants{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 32px}
     .assistants a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #354359;border-radius:8px;background:#141e2d;color:#ebf4ff;text-decoration:none;font-weight:600}
     .assistants a:hover{border-color:#92c7ff}
-    .pilot{font:500 .8rem Inter,system-ui,sans-serif;color:#b3c4d9}
     .endpoint{margin:13px 0 16px;padding:12px 16px;background:#141e2d;border:1px solid #354359;border-radius:10px}
     .endpoint span{display:block;color:#b3c4d9;font-size:.8rem;font-weight:650}
+    .address-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .address-row button{padding:6px 12px;border:1px solid #59667a;border-radius:7px;background:transparent;color:#def0ff;font:inherit;cursor:pointer}
     code{overflow-wrap:anywhere;font-size:.96em;color:#def0ff}
     section{border-top:1px solid #293344;padding:25px 0 15px}
     ol,ul{margin:0 0 12px;padding-left:1.3em} li+li{margin-top:.5em}
@@ -50,19 +51,27 @@
     <h1>Connect your AI assistant to BillyBot</h1>
     <p class="lead">Choose the assistant you use. You’ll sign in to Billy, check your business name and choose which records to share.</p>
     <nav class="assistants" aria-label="Choose your assistant">
-      <a href="#chatgpt">ChatGPT <span class="pilot">Private pilot</span></a>
+      <a href="#chatgpt">ChatGPT</a>
       <a href="#grok">Grok Bot</a>
       <a href="#other">Another assistant</a>
     </nav>
     <section aria-labelledby="chatgpt">
       <h2 id="chatgpt">ChatGPT</h2>
-      <p>BillyBot is in private testing on ChatGPT. A public install link will appear here once the plugin is available to other businesses.</p>
-      <p>Already have the pilot? <a href="https://chatgpt.com/plugins">Open ChatGPT Plugins</a> and select <strong>Installed → BillyBot</strong>. Under <strong>MCP servers</strong>, open the gear beside <strong>Billybot</strong> to manage sign-in.</p>
-      <p>On Billy’s approval screen, check the business name and choose what to share. Select <strong>Work diary</strong> for booking questions. Return to ChatGPT and ask your original question again.</p>
+      <p>If you already have BillyBot installed, select it in a new chat and ask your question. For a first connection, copy Billy’s address below.</p>
+      <div class="endpoint">
+        <span>BillyBot server address</span>
+        <div class="address-row"><code id="billy-address">https://app.billybot.ai/api/mcp</code><button id="copy-address" type="button" hidden>Copy address</button></div>
+        <span id="copy-status" role="status"></span>
+      </div>
+      <ol>
+        <li><a href="https://chatgpt.com/plugins">Open ChatGPT Plugins</a>, choose <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+        <li>Name it <strong>BillyBot</strong>, paste the address in the server URL field and choose <strong>OAuth</strong> for sign-in. Review ChatGPT’s notice, choose <strong>Create as a plugin</strong> and install it when prompted.</li>
+        <li>When Billy asks you to sign in, check the business name and choose what to share. Select <strong>Work diary</strong> for bookings. In a new ChatGPT chat, select <strong>@BillyBot</strong> and ask <em>“What’s in my diary tomorrow?”</em></li>
+      </ol>
       <details>
-        <summary>Help with the pilot connection</summary>
-        <p>If a chat opens this guide or asks for cloud-browser access, use the ChatGPT Plugins link above to reach the connection controls. If BillyBot’s details show only a skill, check for the latest plugin version and reopen it. If Billy’s approval screen shows another business, cancel and sign in to the right Billy account before connecting again.</p>
-        <p>If you’ve already approved access, open a new chat with BillyBot selected. You can check which business authorised the connection under <strong>Settings → Connected apps → Your AI assistants</strong> in Billy.</p>
+        <summary>Help connecting ChatGPT</summary>
+        <p>ChatGPT treats an address pasted into a conversation as a message. The server URL field in Plugins starts the connection. If the option is missing, check whether your ChatGPT account or workspace permits custom servers. <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT setup and workspace permissions</a></p>
+        <p>For an installed BillyBot plugin, open its details and the gear beside <strong>Billybot</strong> under <strong>MCP servers</strong> to manage sign-in. If Billy shows another business, cancel and sign in to the one you want. You can check access or disconnect under <strong>Settings → Connected apps → Your AI assistants</strong> in Billy.</p>
       </details>
     </section>
     <section aria-labelledby="grok">
@@ -91,10 +100,30 @@
     <section aria-labelledby="other">
       <h2 id="other">Another assistant</h2>
       <div class="endpoint"><span>Remote MCP server address</span><code>https://app.billybot.ai/api/mcp</code></div>
+      <p>If your assistant supports setup by chat, ask <em>“Connect my BillyBot account using https://app.billybot.ai/api/mcp and open Billy’s sign-in so I can choose permissions.”</em> Otherwise, paste the address in its custom connector settings and select OAuth.</p>
       <p>Clients that support remote MCP over Streamable HTTP and OAuth can use the same address. A signed-in owner of an eligible BillyBot business approves access, including when the business has a team. Each connection belongs to that business. Staff and standalone FloorCut accounts cannot authorise the connector.</p>
       <p>Find BillyBot in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Profitfloorcoverings-wq%2Fbillybot-flooring/versions/latest">official MCP Registry</a> or read Billy’s <a href="https://app.billybot.ai/.well-known/oauth-protected-resource/api/mcp">public connection metadata</a>. After sign-in, the assistant can list the tools the owner has approved. New to Billy? <a href="https://app.billybot.ai/auth/signup">Set up your BillyBot account</a>.</p>
     </section>
   </main>
-  <footer><a href="/resources/">BillyBot resources</a> · <a href="https://app.billybot.ai/terms">Terms</a> · <a href="https://app.billybot.ai/privacy">Privacy</a></footer>
+  <footer>BillyBot Ltd · <a href="/#contact">Contact support</a> · <a href="/resources/">Resources</a> · <a href="https://app.billybot.ai/terms">Terms</a> · <a href="https://app.billybot.ai/privacy">Privacy</a></footer>
+  <script>
+    const address = document.getElementById('billy-address');
+    const copyButton = document.getElementById('copy-address');
+    const copyStatus = document.getElementById('copy-status');
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        copyStatus.textContent = 'Address copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyStatus.textContent = 'Address selected. Use your device’s Copy command.';
+      }
+    });
+  </script>
 </body>
 </html>
