@@ -32,6 +32,9 @@
     h3{font-size:1.14rem;letter-spacing:-.03em}
     p{margin:0;color:#bdc9de}
     .lead{font-size:1.08rem;margin-bottom:32px;max-width:70ch}
+    .choose{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0 0 28px;font-weight:600;font-size:.93rem}
+    .choose a{padding-block:7px}
+    .example{font-weight:600;font-size:.93rem}
     .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
     section{--accent:#aeb4ff;background:#131b2c;border:1px solid #2d394f;border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
     section+section{--accent:#78dbff}
@@ -57,10 +60,10 @@
     "name": "Flooring plans and quotes",
     "url": "https://billybot.ai/flooring-tools/",
     "itemListElement": [
-      {"@type":"Offer","name":"FloorCut","url":"https://floorcut.co.uk/","priceSpecification":{"@type":"UnitPriceSpecification","price":35,"priceCurrency":"GBP","unitText":"named user per month"},"itemOffered":{"@type":"Service","name":"Floor plans, roll cutting plans and PDF export"}},
-      {"@type":"Offer","name":"BillyBot","url":"https://billybot.ai/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":149,"priceCurrency":"GBP","unitText":"office seat per month","valueAddedTaxIncluded":false},"itemOffered":{"@type":"Service","name":"Flooring quotes, job management and invoicing"}},
-      {"@type":"Offer","name":"Floor plan and cutting plan API","url":"https://app.billybot.ai/developers","itemOffered":{"@type":"Service","name":"Cutting plans in your software","description":"Free test key. Contact BillyBot for live access and pricing."}},
-      {"@type":"Offer","name":"BillyBot for AI assistants","url":"https://billybot.ai/ai-assistants/","itemOffered":{"@type":"Service","name":"BillyBot owner connection","description":"Included with eligible BillyBot accounts. Draft a first quote from a saved drawing through an authorised assistant."}}
+      {"@type":"Offer","@id":"https://billybot.ai/flooring-tools/#cutting-plans","name":"FloorCut","url":"https://floorcut.co.uk/","priceSpecification":{"@type":"UnitPriceSpecification","price":35,"priceCurrency":"GBP","unitText":"named user per month"},"itemOffered":{"@type":"Service","name":"Floor plans, roll cutting plans and PDF export"}},
+      {"@type":"Offer","@id":"https://billybot.ai/flooring-tools/#flooring-quotes","name":"BillyBot","url":"https://billybot.ai/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":149,"priceCurrency":"GBP","unitText":"office seat per month","valueAddedTaxIncluded":false},"itemOffered":{"@type":"Service","name":"Flooring quotes, job management and invoicing"}},
+      {"@type":"Offer","@id":"https://billybot.ai/flooring-tools/#api","name":"Floor plan and cutting plan API","url":"https://app.billybot.ai/developers","itemOffered":{"@type":"Service","name":"Cutting plans in your software","description":"Free test key. Contact BillyBot for live access and pricing."}},
+      {"@type":"Offer","@id":"https://billybot.ai/flooring-tools/#assistant","name":"BillyBot for AI assistants","url":"https://billybot.ai/ai-assistants/","itemOffered":{"@type":"Service","name":"BillyBot owner connection","description":"Included with eligible BillyBot accounts. Draft a first quote from a saved drawing through an authorised assistant."}}
     ]
   }
   </script>
@@ -72,7 +75,13 @@
   </header>
   <main>
     <h1>Cutting plans and flooring quotes</h1>
-    <p class="lead">Use a standalone planner, let Billy handle the job from quote to invoice, or connect the tools you already use.</p>
+    <p class="lead">Start with a cutting plan or ask Billy to handle the job from quote to invoice. You can also connect your own software or AI assistant.</p>
+    <nav class="choose" aria-label="Choose where to work">
+      <a href="#cutting-plans">Standalone planner</a>
+      <a href="#api">Cutting plan API</a>
+      <a href="#flooring-quotes">BillyBot office</a>
+      <a href="#assistant">My AI assistant</a>
+    </nav>
     <div class="choices">
       <section id="cutting-plans" aria-labelledby="cut">
         <div class="direct">
@@ -86,6 +95,7 @@
           </div>
           <h2 id="cut">Plan the cuts</h2>
           <p>Enter the bedroom and landing sizes, choose a carpet roll width and see what to order. Download the cutting plan as a PDF for the fitter.</p>
+          <a class="example" href="/cutting-plan-software/#example">See how two rooms fit on one roll →</a>
           <p class="price"><strong>£35</strong> per named user per month<br>Unlimited plans for up to five users.</p>
           <a class="start" href="https://floorcut.co.uk/plans/signup?utm_content=flooring-tools-cuts">Try FloorCut free for 14 days</a>
         </div>
@@ -93,6 +103,7 @@
           <h3>Need cuts in your own software?</h3>
           <p>Send measurements to the floor plan API and get roll lengths and individual cuts back. You can also embed the plan editor.</p>
           <p>Request a free test key by email. The default allowance is 100 calls a month, up to 60 a minute. Contact BillyBot for live access and pricing.</p>
+          <p><a href="/cutting-plan-software/#api">Try the sample API request</a></p>
           <a href="https://app.billybot.ai/developers">Get a test key and see the API →</a>
         </div>
       </section>
@@ -108,12 +119,13 @@
           </div>
           <h2 id="quote">Quote and invoice the job</h2>
           <p>Give Billy the room sizes and your rates. Ask him to price the work, change the hall to LVT and prepare an invoice for the agreed job.</p>
+          <a class="example" href="/flooring-quoting-software/#example">See what switching the hall to click LVT costs →</a>
           <p class="price"><strong>£149</strong> per office seat per month + VAT<br>Fitters are free. Planning tools included.</p>
           <a class="start" href="https://app.billybot.ai/auth/signup?utm_content=flooring-tools-quote" data-app-signup>Try BillyBot free for 14 days</a>
         </div>
         <div class="connected" id="assistant">
           <h3>Already use an AI assistant?</h3>
-          <p>Owners of eligible BillyBot accounts can connect a compatible assistant. To draft quotes, share business records, prices and finances and allow the assistant to ask Billy to do work.</p>
+          <p>Eligible BillyBot owners can connect a compatible assistant at no extra subscription cost from BillyBot. To draft quotes, share business records, prices and finances and allow the assistant to ask Billy to do work.</p>
           <p>Draft a first quote from a saved drawing and revise that connection’s open draft. Finish other revisions, issue the quote and invoice in Billy.</p>
           <a href="/ai-assistants/">Connect your assistant to Billy →</a>
         </div>

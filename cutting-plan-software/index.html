@@ -24,8 +24,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===== Primary SEO ===== -->
-  <title>Flooring Cutting Plan Software UK: Cut Waste | BillyBot</title>
-  <meta name="description" content="Flooring cutting plan software for UK fitters: every carpet and vinyl drop nested to real roll widths, so you order right and waste less. Try it free." />
+  <title>Carpet cutting plans for fitters | FloorCut &amp; BillyBot API</title>
+  <meta name="description" content="Plan carpet cuts on a roll and export a PDF with FloorCut for £35 per user per month. See the worked layout or get a free cutting plan API test key." />
   <link rel="canonical" href="https://billybot.ai/cutting-plan-software/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0B0F1A" />
@@ -36,8 +36,8 @@
   <!-- ===== Open Graph ===== -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BillyBot" />
-  <meta property="og:title" content="Flooring Cutting Plan Software That Nests Every Roll — BillyBot™" />
-  <meta property="og:description" content="Upload a floor plan or enter measurements — BillyBot lays out every drop and seam, drives the waste down, and tells you exactly how much material to order." />
+  <meta property="og:title" content="Carpet cutting plans for fitters | FloorCut &amp; BillyBot API" />
+  <meta property="og:description" content="Plan carpet cuts on a roll and export a PDF with FloorCut for £35 per user per month. See the worked layout or get a free cutting plan API test key." />
   <meta property="og:url" content="https://billybot.ai/cutting-plan-software/" />
   <meta property="og:image" content="https://billybot.ai/images/cutting-plan-oak-avenue.png" />
   <meta property="og:image:secure_url" content="https://billybot.ai/images/cutting-plan-oak-avenue.png" />
@@ -49,8 +49,8 @@
 
   <!-- ===== Twitter / X ===== -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Flooring Cutting Plan Software That Nests Every Roll — BillyBot™" />
-  <meta name="twitter:description" content="Upload a floor plan or enter measurements — BillyBot lays out every drop and seam, drives the waste down, and tells you exactly how much material to order." />
+  <meta name="twitter:title" content="Carpet cutting plans for fitters | FloorCut &amp; BillyBot API" />
+  <meta name="twitter:description" content="Plan carpet cuts on a roll and export a PDF with FloorCut for £35 per user per month. See the worked layout or get a free cutting plan API test key." />
   <meta name="twitter:image" content="https://billybot.ai/images/cutting-plan-oak-avenue.png" />
   <meta name="twitter:image:alt" content="BillyBot — cutting plan software for flooring" />
 
@@ -212,14 +212,15 @@
     /* FAQ */
     .faq-list { display: grid; gap: 12px; max-width: 820px; margin: 40px auto 0; }
     .faq-item { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.02); }
+    .faq-question::-webkit-details-marker { display:none; }
     .faq-question {
+      display:block; list-style:none;
       width: 100%; text-align: left; background: none; border: 0; color: var(--text); cursor: pointer;
-      font-family: Sora, Inter; font-weight: 600; font-size: 16px; padding: 18px 24px; position: relative;
+      font-family: Sora, Inter; font-weight: 600; font-size: 16px; padding: 18px 50px 18px 24px; position: relative;
     }
     .faq-question::after { content: "+"; position: absolute; right: 24px; top: 16px; font-size: 22px; color: var(--cyan); transition: transform 0.2s; }
-    .faq-item.active .faq-question::after { transform: rotate(45deg); }
-    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s ease; padding: 0 24px; }
-    .faq-item.active .faq-answer { max-height: 560px; padding: 0 24px 20px; }
+    .faq-item[open] .faq-question::after { transform: rotate(45deg); }
+    .faq-answer { padding: 0 24px 20px; }
     .faq-answer p { color: #C3D0EA; font-size: 15px; }
 
     /* CTA band */
@@ -249,6 +250,9 @@
     }
   </style>
 
+  <link rel="stylesheet" href="/flooring-tools/examples.css">
+  <link rel="alternate" type="application/json" href="https://billybot.ai/flooring-tools/offers.json" title="Prices, eligibility and example jobs">
+  <link rel="alternate" type="application/json" href="https://billybot.ai/flooring-tools/cutting-plan-example.json" title="Worked example">
   <!-- ===== Structured data (rich results + AI understanding) ===== -->
   <script type="application/ld+json">
   {
@@ -266,16 +270,19 @@
         "@id": "https://billybot.ai/cutting-plan-software/#webpage",
         "primaryImageOfPage": { "@type": "ImageObject", "url": "https://billybot.ai/images/cutting-plan-oak-avenue.png", "width": 900, "height": 612 },
         "url": "https://billybot.ai/cutting-plan-software/",
-        "name": "Flooring Cutting Plan Software UK: Cut Waste | BillyBot",
-        "description": "Cutting plan software for flooring that nests every drop from your floor plan or measurements, minimising waste and ordering the exact material.",
+        "name": "Carpet cutting plans for fitters | FloorCut & BillyBot API",
+        "description": "Plan carpet cuts on a roll and export a PDF with FloorCut for £35 per user per month. See the worked layout or get a free cutting plan API test key.",
         "inLanguage": "en-GB",
         "isPartOf": { "@id": "https://billybot.ai/#website" },
         "about": { "@id": "https://billybot.ai/#software" },
-        "primaryImageOfPage": "https://billybot.ai/images/og-image.png"
+        "mentions": [{"@id": "https://billybot.ai/flooring-tools/#cutting-plans"}, {"@id": "https://billybot.ai/flooring-tools/#api"}, {"@id": "https://billybot.ai/flooring-tools/#flooring-quotes"}],
+        "hasPart": {"@type":"WebPageElement","@id":"https://billybot.ai/cutting-plan-software/#example","name":"Lounge and hall on one 4 m carpet roll","subjectOf":{"@type":"DigitalDocument","encodingFormat":"application/json","url":"https://billybot.ai/flooring-tools/cutting-plan-example.json"}}
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {"@type": "Question", "name": "Can I buy just the cutting planner?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FloorCut costs £35 per named user per month for up to five users, with a 14-day free trial. BillyBot office seats already include planning tools. Use BillyBot if you also need quotes and invoices."}},
+          {"@type": "Question", "name": "Can my estimating software request a cutting plan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A developer can request a free test key and send room measurements to the cutting plan API. Live usage and pricing are by arrangement. The API covers planning. It cannot issue quotes or invoices."}},
           {
             "@type": "Question",
             "name": "How does BillyBot work out a flooring cutting plan?",
@@ -294,7 +301,7 @@
           {
             "@type": "Question",
             "name": "Will it reduce waste and stop me over-ordering?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. BillyBot chooses the least-waste drop layout and tells you the exact material to order, so you stop guessing and over-ordering 'just in case' — which protects your margin on every job." }
+            "acceptedAnswer": { "@type": "Answer", "text": "The layout shows where pieces can share a drop and how much of the roll is left over. Check the room measurements, joins and pattern requirements before ordering." }
           },
           {
             "@type": "Question",
@@ -308,8 +315,8 @@
           },
           {
             "@type": "Question",
-            "name": "Does the cutting plan feed into my quote?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The material the cutting plan works out flows straight into your quote, so you price the real material required rather than a rough estimate — quoting and ordering stay in sync." }
+            "name": "Can I quote from a cutting plan in BillyBot?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. In BillyBot you can use a saved drawing to prepare a quote at your rates. A standalone FloorCut account is for planning and PDF export. It does not include quoting." }
           }
         ]
       }
@@ -347,11 +354,11 @@
       <a href="/#features">Features</a>
       <a href="/#how">How it works</a>
       <a href="/#watch">Watch</a>
-      <a href="/#pricing">Pricing</a>
+      <a href="#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
       <a class="login-link" href="https://app.billybot.ai/auth/login" rel="noopener" data-app-login>Log in</a>
-      <a class="btn glow" href="https://app.billybot.ai/auth/signup" data-app-signup>Start free trial</a>
+      <a class="btn" href="#pricing">Compare options</a>
     </div>
   </div>
 </header>
@@ -364,15 +371,34 @@
 </div>
 
 <!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="container">
-    <span class="eyebrow">Flooring Cutting Plan Software</span>
-    <h1>Cutting plan software that <span class="grad">nests every roll for you</span></h1>
-    <p class="lede">Stop working out cuts on graph paper and over-ordering "just in case". Upload a floor plan or enter your measurements — BillyBot lays out every drop and seam, drives the waste down, and tells you exactly how much material to order.</p>
-    <div class="cta-row">
-      <a class="btn glow" href="https://app.billybot.ai/auth/signup" data-app-signup>Try it free for 14 days</a>
+<section class="container workflow" aria-labelledby="job">
+  <div>
+    <p class="eyebrow">Carpet &amp; vinyl cutting plans</p>
+    <h1 id="job">See where every cut fits <span>on the roll.</span></h1>
+    <p class="lede">Enter your room sizes and roll width in FloorCut. See which pieces can share a drop, how much to order and where to cut. Give your fitter the plan as a PDF.</p>
+    <div class="actions">
+      <a class="btn" href="https://floorcut.co.uk/plans/signup?utm_content=cutting-plan-floorcut">Try FloorCut free</a>
+      <a href="https://app.billybot.ai/developers">Get a free API test key →</a>
     </div>
-    <p class="disclaimer">14 days free · Fitters always free · Cancel anytime</p>
+    <p class="terms">14 days free, then £35 per named user per month. Up to five users.</p>
+    <p class="alternative">Quoting the job too? <a href="/flooring-quoting-software/">BillyBot includes planning</a> with your office seat.</p>
+  </div>
+  <div class="job-example" id="example">
+    <p class="example-kicker">Worked example · 4 m carpet roll</p>
+    <h2>The hall fits beside the lounge filler</h2>
+    <div class="dimension">8.70 m to order</div>
+    <div class="roll" role="img" aria-label="Cutting layout. The first 4.35 metres use the full width. The second 4.35 metres hold the lounge filler and hall side by side. The striped area is unused.">
+      <span class="main-drop">1 · Lounge</span>
+      <span class="filler">2 · Filler</span>
+      <span class="hall">3 · Hall</span>
+    </div>
+    <dl class="cut-list" aria-label="Width across the roll by length along the roll">
+      <div><dt>1 · Lounge</dt><dd>4.00 × 4.35 m</dd></div>
+      <div><dt>2 · Lounge filler</dt><dd>1.10 × 4.35 m</dd></div>
+      <div><dt>3 · Hall</dt><dd>1.30 × 3.75 m</dd></div>
+    </dl>
+    <p class="note">The lounge measures 5 × 4.2 m and the hall 1.2 × 3.6 m. These cuts include fitting allowances. Check pile direction, joins and pattern repeat for your own job.</p>
+    <a class="example-link" href="#api">Try the same layout in your software ↓</a>
   </div>
 </section>
 
@@ -380,7 +406,7 @@
 <section class="container">
   <figure class="glass shot">
     <img src="/images/cutting-plan-oak-avenue.png" width="900" height="612" alt="BillyBot cutting plan for a three-room job: living room and hall in Wool Twist carpet, kitchen in Karndean LVT, with the material summary showing 34.2 m² ordered against 31.00 m² of floor and 9.4% overall waste" loading="eager" fetchpriority="high" decoding="async" />
-    <figcaption>A cutting plan in BillyBot for a three-room job: each drop laid out against the roll, and the material summary showing what to order and the waste it carries.</figcaption>
+    <figcaption>A different three-room job in BillyBot shows the cuts, quantities to order and waste.</figcaption>
   </figure>
 </section>
 
@@ -428,7 +454,7 @@
       <div class="step glass">
         <div class="n">4</div>
         <h3>Straight into the quote</h3>
-        <p>The material flows into your quote and order, so you price and buy exactly what the job needs.</p>
+        <p>In BillyBot, use the calculated material quantities to prepare your quote and check what to order.</p>
       </div>
     </div>
     <div class="demo-embed"><div class="web-stage"><iframe src="/demos-app.html?demo=cutting&amp;embed=1" loading="lazy" title="BillyBot cutting plan for a three-room job (live demo of the app)"></iframe></div></div>
@@ -450,7 +476,7 @@
       <div class="feature glass"><div class="ic">🪜</div><h3>Stairs, winders &amp; landings</h3><p>Works out treads, risers, winders and landings — including the real gripper lengths you'll actually use.</p></div>
       <div class="feature glass"><div class="ic">♻️</div><h3>Waste driven down</h3><p>Picks the least-waste option and shows the offcuts, so you stop over-ordering and protect your margin.</p></div>
       <div class="feature glass"><div class="ic">🗺️</div><h3>Visual cutting plan</h3><p>A clear layout you and your fitters can view and cut from — on the web or in the mobile app on site.</p></div>
-      <div class="feature glass"><div class="ic">🧾</div><h3>Feeds your quote</h3><p>The exact material flows into your quote and order, so quoting, cutting and buying all stay in sync.</p></div>
+      <div class="feature glass"><div class="ic">🧾</div><h3>Feeds your quote</h3><p>Use the layout in BillyBot to price the materials for the job.</p></div>
     </div>
   </div>
 </section>
@@ -491,13 +517,34 @@
 <!-- ===== PRICING STRIP ===== -->
 <section class="block" id="pricing">
   <div class="container">
-    <h2 class="section-title">Simple, transparent pricing</h2>
-    <p class="section-sub">One price per office seat. Your fitters are always free.<br><a href="/flooring-tools/#cutting-plans" style="color:#7dd3fc">Compare standalone FloorCut, BillyBot and the cutting plan API →</a></p>
-    <div class="pricestrip glass">
-      <div class="big">£149<span>/seat / month</span></div>
-      <p>Everything included — cutting plans, quoting, invoicing and more. Unlimited fitters free. 14-day free trial. Cancel anytime. Prices exclude VAT.</p>
-      <div style="margin-top:22px;"><a class="btn glow" href="https://app.billybot.ai/auth/signup" data-app-signup>Start your free trial</a></div>
+    <h2 class="section-title">How do you want to plan the cuts?</h2>
+    <p class="section-sub"><a href="/flooring-tools/#cutting-plans" style="color:#8ad9ff">Compare all four ways to work with BillyBot →</a></p>
+    <div class="offers">
+      <article class="glass" id="floorcut">
+        <h3>FloorCut</h3>
+        <strong>£35 per named user per month</strong>
+        <p>Make unlimited plans and export PDFs for your fitters. A separate planning account for up to five users.</p>
+        <a href="https://floorcut.co.uk/">See FloorCut</a>
+        <a class="btn" href="https://floorcut.co.uk/plans/signup?utm_content=cutting-plan-floorcut">Start a 14-day trial</a>
+      </article>
+      <article class="glass" id="api">
+        <h3>Cutting plan API</h3>
+        <strong>Free test key</strong>
+        <p>Send dimensions from your own software. Get roll lengths, cut positions and drawings back. Test up to 100 calls a month and 60 a minute by default. Arrange pricing for live use with BillyBot.</p>
+        <p>Try the lounge and hall above, plus a kitchen in LVT.</p>
+        <a download href="/flooring-tools/cutting-plan-request.json">Download the JSON request</a>
+        <a href="/flooring-tools/cutting-plan-example.json">See the sample result</a>
+        <a class="btn" href="https://app.billybot.ai/developers">Request a test key</a>
+      </article>
+      <article class="glass" id="office">
+        <h3>BillyBot</h3>
+        <strong>£149 per office seat per month + VAT</strong>
+        <p>Plan, price, quote and invoice the job in one place. Cutting plans are included with BillyBot. Fitters are free.</p>
+        <a href="/flooring-quoting-software/#example">See a quote change</a>
+        <a class="btn" href="https://app.billybot.ai/auth/signup?utm_content=cutting-plan-software" data-app-signup>Try BillyBot for 14 days</a>
+      </article>
     </div>
+
   </div>
 </section>
 
@@ -506,13 +553,15 @@
   <div class="container">
     <h2 class="section-title">Cutting plan software — FAQ</h2>
     <div class="faq-list">
-      <div class="faq-item"><button class="faq-question">How does BillyBot work out a flooring cutting plan?</button><div class="faq-answer"><p>Upload a floor plan or enter your room measurements and BillyBot nests every drop across your roll width, places the seams sensibly, and outputs the cutting layout along with the exact material needed — for carpet, vinyl, LVT, tiles and more.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Does it handle pattern repeats and pattern matching?</button><div class="faq-answer"><p>Yes. BillyBot accounts for pattern matching so patterned carpet, vinyl or LVT lines up correctly, factoring the repeat into the cutting layout and the material quantity so you order enough to match the pattern.</p></div></div>
-      <div class="faq-item"><button class="faq-question">How does it deal with roll widths and sheet goods?</button><div class="faq-answer"><p>Roll goods such as sheet vinyl, safety flooring, lino and broadloom carpet are bought as fixed-width drops, so the material needed is more than the net floor area. BillyBot sizes material off the least-waste drops plus a trim allowance — the way you actually buy it — while LVT and tiles are calculated by net area.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Will it reduce waste and stop me over-ordering?</button><div class="faq-answer"><p>Yes. BillyBot chooses the least-waste drop layout and tells you the exact material to order, so you stop guessing and over-ordering "just in case" — which protects your margin on every job.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Can it work out cutting plans for stairs?</button><div class="faq-answer"><p>Yes. BillyBot handles treads, risers, winders and landings, and works out the real gripper lengths needed, not just a rough perimeter figure.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Can I see the cutting layout?</button><div class="faq-answer"><p>Yes. BillyBot produces a visual cutting plan you and your fitters can view and work from, on the web or in the mobile app.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Does the cutting plan feed into my quote?</button><div class="faq-answer"><p>Yes. The material the cutting plan works out flows straight into your quote, so you price the real material required rather than a rough estimate — quoting and ordering stay in sync.</p></div></div>
+      <details class="faq-item" name="faq"><summary class="faq-question">Can I buy just the cutting planner?</summary><div class="faq-answer"><p>Yes. FloorCut costs £35 per named user per month for up to five users, with a 14-day free trial. BillyBot office seats already include planning tools. Use BillyBot if you also need quotes and invoices.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Can my estimating software request a cutting plan?</summary><div class="faq-answer"><p>Yes. A developer can request a free test key and send room measurements to the cutting plan API. Live usage and pricing are by arrangement. The API covers planning. It cannot issue quotes or invoices.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">How does BillyBot work out a flooring cutting plan?</summary><div class="faq-answer"><p>Upload a floor plan or enter your room measurements and BillyBot nests every drop across your roll width, places the seams sensibly, and outputs the cutting layout along with the exact material needed — for carpet, vinyl, LVT, tiles and more.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Does it handle pattern repeats and pattern matching?</summary><div class="faq-answer"><p>Yes. BillyBot accounts for pattern matching so patterned carpet, vinyl or LVT lines up correctly, factoring the repeat into the cutting layout and the material quantity so you order enough to match the pattern.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">How does it deal with roll widths and sheet goods?</summary><div class="faq-answer"><p>Roll goods such as sheet vinyl, safety flooring, lino and broadloom carpet are bought as fixed-width drops, so the material needed is more than the net floor area. BillyBot sizes material off the least-waste drops plus a trim allowance — the way you actually buy it — while LVT and tiles are calculated by net area.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Will it reduce waste and stop me over-ordering?</summary><div class="faq-answer"><p>The layout shows where pieces can share a drop and how much of the roll is left over. Check the room measurements, joins and pattern requirements before ordering.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Can it work out cutting plans for stairs?</summary><div class="faq-answer"><p>Yes. BillyBot handles treads, risers, winders and landings, and works out the real gripper lengths needed, not just a rough perimeter figure.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Can I see the cutting layout?</summary><div class="faq-answer"><p>Yes. BillyBot produces a visual cutting plan you and your fitters can view and work from, on the web or in the mobile app.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Can I quote from a cutting plan in BillyBot?</summary><div class="faq-answer"><p>Yes. In BillyBot you can use a saved drawing to prepare a quote at your rates. A standalone FloorCut account is for planning and PDF export. It does not include quoting.</p></div></details>
     </div>
   </div>
 </section>
@@ -521,9 +570,13 @@
 <section class="block">
   <div class="container">
     <div class="ctaband glass">
-      <h2>Plan your next job with zero guesswork</h2>
-      <p>Let Billy nest the rolls, match the pattern and tell you exactly what to order. 14 days free, fitters always free, cancel anytime.</p>
-      <a class="btn glow" href="https://app.billybot.ai/auth/signup" data-app-signup>Try the cutting plan software — free</a>
+      <h2>Try a job you’ve already measured</h2>
+      <p>Start with the roll width and room sizes. Check the joins and the cut list before you order.</p>
+      <div class="cta-routes">
+        <a class="btn glow" href="https://floorcut.co.uk/plans/signup?utm_content=cutting-plan-floorcut">Try FloorCut free for 14 days</a>
+        <a href="https://app.billybot.ai/developers">Test the API</a>
+      </div>
+
     </div>
   </div>
 </section>
@@ -591,14 +644,6 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  document.querySelectorAll('.faq-question').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var item = btn.parentElement;
-      var wasActive = item.classList.contains('active');
-      document.querySelectorAll('.faq-item').forEach(function(other) { other.classList.remove('active'); });
-      if (!wasActive) item.classList.add('active');
-    });
-  });
 </script>
 
 </body>

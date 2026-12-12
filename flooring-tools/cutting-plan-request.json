@@ -1,0 +1,68 @@
+{
+  "defaults": {
+    "flooring_type": "carpet",
+    "roll_width_m": 4
+  },
+  "material_groups": [
+    {
+      "id": "carpet-a",
+      "name": "Group A",
+      "rooms": [
+        "lounge",
+        "hall"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "lounge",
+      "name": "Lounge",
+      "rectangle": {
+        "length_m": 5,
+        "width_m": 4.2
+      },
+      "doors": [
+        {
+          "wall_id": "w1",
+          "width_mm": 760
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Hall",
+      "rectangle": {
+        "length_m": 1.2,
+        "width_m": 3.6
+      },
+      "doors": [
+        {
+          "wall_id": "w1",
+          "width_mm": 760
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "flooring_type": "lvt",
+      "rectangle": {
+        "length_m": 3.6,
+        "width_m": 3
+      },
+      "tile_width_mm": 180,
+      "tile_length_mm": 1220,
+      "pack_size_m2": 3.34,
+      "doors": [
+        {
+          "wall_id": "w1",
+          "width_mm": 760
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    "png",
+    "csv"
+  ]
+}

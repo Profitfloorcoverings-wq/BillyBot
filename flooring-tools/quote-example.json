@@ -1,0 +1,48 @@
+{
+  "title": "What changes when the hall switches to click LVT?",
+  "kind": "Worked example with illustrative rates. No rates are offered or recommended.",
+  "guide": "https://billybot.ai/flooring-quoting-software/#example",
+  "currency": "GBP",
+  "vat_included": false,
+  "assumptions": "Measured areas are the billed quantities. Rates stay fixed. No other materials, waste allowance or extras in this example.",
+  "rooms": [
+    {
+      "name": "Lounge",
+      "area_m2": 10,
+      "initial": "glue_down",
+      "revised": "glue_down"
+    },
+    {
+      "name": "Hall",
+      "area_m2": 8,
+      "initial": "glue_down",
+      "revised": "click"
+    }
+  ],
+  "example_rates_per_m2": {
+    "lvt": 20,
+    "fitting": 20,
+    "adhesive": 3
+  },
+  "initial": {
+    "lvt": 360,
+    "fitting": 360,
+    "adhesive_m2": 18,
+    "adhesive": 54,
+    "total": 774
+  },
+  "revised": {
+    "lvt": 360,
+    "fitting": 360,
+    "adhesive_m2": 10,
+    "adhesive": 30,
+    "total": 750
+  },
+  "next_step": "Confirm actual products, pack sizes, measurements, rates and tax in BillyBot before issuing any quote.",
+  "owner_assistant": {
+    "requires": "Eligible owner, connected assistant, saved BillyBot drawing and permissions for business records, prices and finances, and asking Billy to do work.",
+    "example": "Use my saved lounge and hall drawing and my business rates. Prepare a quote for review and flag any missing sizes or rates.",
+    "limit": "Only revise this connection’s open draft. Issue the quote and invoice in BillyBot.",
+    "connect": "https://billybot.ai/ai-assistants/"
+  }
+}

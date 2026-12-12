@@ -1,0 +1,101 @@
+{
+  "title": "A lounge and hall on one carpet roll, plus a kitchen in LVT",
+  "kind": "Illustrative example with a public API response excerpt",
+  "guide": "https://billybot.ai/cutting-plan-software/#example",
+  "request": "https://billybot.ai/flooring-tools/cutting-plan-request.json",
+  "method": "POST",
+  "endpoint": "https://app.billybot.ai/api/embed/v1/cutting-plan-from-spec",
+  "authentication": "A developer needs a short-lived token from a test or production key. A FloorCut or BillyBot login does not grant API access.",
+  "setup": "https://app.billybot.ai/developers",
+  "response_excerpt": {
+    "totals": {
+      "rooms": 3,
+      "net_m2": 36.12,
+      "material_m2": 46.22,
+      "waste_percent": 21.9
+    },
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Carpet · 4m roll",
+        "rooms": [
+          "Lounge",
+          "Hall"
+        ],
+        "roll_length_required_m": 8.7,
+        "accessories": [
+          {
+            "description": "Gripper rod",
+            "quantity": 18,
+            "unit": "lengths (1.5m)"
+          },
+          {
+            "description": "Carpet underlay",
+            "quantity": 25.32,
+            "unit": "m²"
+          },
+          {
+            "description": "Door bar (type not selected)",
+            "quantity": 2,
+            "unit": "units"
+          }
+        ],
+        "rolls": [
+          {
+            "roll_width_mm": 4000,
+            "roll_length_mm": 8700,
+            "pieces": [
+              {
+                "ref": 1,
+                "room": "Lounge",
+                "label": "Lounge drop 1",
+                "across_mm": 4000,
+                "along_mm": 4350,
+                "x_mm": 0,
+                "y_mm": 0
+              },
+              {
+                "ref": 2,
+                "room": "Lounge",
+                "label": "Lounge filler",
+                "across_mm": 1100,
+                "along_mm": 4350,
+                "x_mm": 0,
+                "y_mm": 4350
+              },
+              {
+                "ref": 3,
+                "room": "Hall",
+                "label": "Hall filler",
+                "across_mm": 1300,
+                "along_mm": 3750,
+                "x_mm": 1100,
+                "y_mm": 4350,
+                "from_offcut_of": "Lounge filler"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "g2",
+        "label": "LVT · 180×1220mm",
+        "rooms": [
+          "Kitchen"
+        ],
+        "roll_length_required_m": null,
+        "material_m2": 11.42,
+        "per_room": [
+          {
+            "name": "Kitchen",
+            "pieces_to_order": {
+              "whole": 52,
+              "width_mm": 180,
+              "length_mm": 1220
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

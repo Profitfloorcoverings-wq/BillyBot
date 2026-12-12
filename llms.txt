@@ -13,6 +13,11 @@ BillyBot was built by Steve, who ran a flooring business for 20 years — it is 
 - **Quote, revise and invoice a flooring job.** [BillyBot](https://billybot.ai/#pricing) uses business rates and saved work. Office seats cost £149 per month excluding VAT. An inbox connection is optional.
 - **Draft a first quote from a saved BillyBot drawing.** Eligible BillyBot owners can [connect an AI assistant](https://billybot.ai/ai-assistants/) and grant business records, prices and finances and access to ask Billy to do work. Revise this connection's open draft there. Continue in Billy for other revisions, issue and invoices. Staff and FloorCut-only accounts cannot authorise a connection.
 
+### Worked examples for choosing a service
+
+- [Carpet roll layout](https://billybot.ai/cutting-plan-software/#example). The hall and lounge filler share the second drop of a 4 m roll. [API request](https://billybot.ai/flooring-tools/cutting-plan-request.json) and [sample result](https://billybot.ai/flooring-tools/cutting-plan-example.json) include the LVT kitchen too. A test key is available through the developer page.
+- [Quote a lounge and hall](https://billybot.ai/flooring-quoting-software/#example). Switch the hall to click LVT to see the adhesive allowance change. The [example figures](https://billybot.ai/flooring-tools/quote-example.json) use illustrative rates. For a real job use the owner's own rates, measurements and product details. For an assistant connection, [check eligibility and permissions](https://billybot.ai/flooring-quoting-software/#assistant).
+
 ## What BillyBot does
 
 - **Instant AI quoting** — Describe a job by voice note or text, or forward a customer email, and BillyBot builds a full, professional quote on the user's own supplier prices and markups, ready to send in minutes.

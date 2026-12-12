@@ -50,11 +50,12 @@
   <main>
     <h1>Connect your AI assistant to BillyBot</h1>
     <p class="lead">Choose the assistant you use. You’ll sign in to Billy, check your business name and choose which records to share.</p>
-    <p>Need a standalone cutting plan or an API for your software? <a href="/flooring-tools/">Compare the flooring tools</a>.</p>
+    <p>Eligible BillyBot owners can connect an assistant as part of their subscription. <a href="/flooring-quoting-software/#assistant">See how to start a quote from a saved drawing</a> or <a href="/flooring-tools/">compare the four options</a>.</p>
     <nav class="assistants" aria-label="Choose your assistant">
       <a href="#chatgpt">ChatGPT</a>
       <a href="#grok">Grok Bot</a>
       <a href="#other">Another assistant</a>
+      <a href="#first-quote">Try a first quote</a>
     </nav>
     <section aria-labelledby="chatgpt">
       <h2 id="chatgpt">ChatGPT</h2>
@@ -94,7 +95,16 @@
         <li><strong>Find job correspondence and files.</strong> With messages and document contents enabled, ask for the job’s saved emails, plans or shareable paperwork.</li>
         <li><strong>Ask Billy to do work.</strong> Tell Billy what you need in your own words and follow up in the same conversation. For example, ask Billy to move a confirmed fitting, then open his review link to approve the new date. For a quote from a drawing, also share business records and prices and finances.</li>
       </ul>
-      <p>For a first quote, try <em>“Use the saved lounge drawing and my rates to prepare a quote for review.”</em> You can change that connection’s open draft. Continue in Billy for other revisions, issuing quotes and invoicing.</p>
+      <div class="endpoint" id="first-quote">
+        <h2>Try a first quote</h2>
+        <p>Once connected, use the name of a drawing saved in BillyBot. Check that you’ve shared business records, prices and finances, and allowed your assistant to ask Billy to do work.</p>
+        <div class="address-row">
+          <p id="quote-request">Use my saved lounge and hall drawing and my business rates. Prepare a quote for review and flag any missing sizes or rates.</p>
+          <button id="copy-quote" type="button" hidden>Copy request</button>
+          <span id="quote-status" role="status"></span>
+        </div>
+      </div>
+      <p>You can change that connection’s open draft. Continue in Billy for other revisions, issuing quotes and invoicing.</p>
       <p>You can review or disconnect each assistant under <strong>Settings → Connected apps</strong>. Existing connections keep the access you approved.</p>
     </section>
     <section aria-labelledby="other">
@@ -107,23 +117,27 @@
   </main>
   <footer>BillyBot Ltd · <a href="/#contact">Contact support</a> · <a href="/resources/">Resources</a> · <a href="https://app.billybot.ai/terms">Terms</a> · <a href="https://app.billybot.ai/privacy">Privacy</a></footer>
   <script>
-    const address = document.getElementById('billy-address');
-    const copyButton = document.getElementById('copy-address');
-    const copyStatus = document.getElementById('copy-status');
-    copyButton.hidden = false;
-    copyButton.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(address.textContent);
-        copyStatus.textContent = 'Address copied.';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(address);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        copyStatus.textContent = 'Address selected. Use your device’s Copy command.';
-      }
-    });
+    function enableCopy(sourceId, buttonId, statusId, label) {
+      const source = document.getElementById(sourceId);
+      const button = document.getElementById(buttonId);
+      const status = document.getElementById(statusId);
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          status.textContent = label + ' copied.';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = label + ' selected. Use your device’s Copy command.';
+        }
+      });
+    }
+    enableCopy('billy-address', 'copy-address', 'copy-status', 'Address');
+    enableCopy('quote-request', 'copy-quote', 'quote-status', 'Request');
   </script>
 </body>
 </html>

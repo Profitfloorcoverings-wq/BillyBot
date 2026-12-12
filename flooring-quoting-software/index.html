@@ -24,8 +24,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===== Primary SEO ===== -->
-  <title>Flooring Quoting Software UK: Quotes in Minutes | BillyBot</title>
-  <meta name="description" content="UK flooring quoting software: describe the job by voice or forward the email and BillyBot builds the quote on your own supplier prices. Try it free." />
+  <title>AI flooring quotes at your rates | BillyBot &amp; AI assistants</title>
+  <meta name="description" content="Prepare flooring quotes at your rates, revise the job and invoice it with BillyBot. Eligible owners can draft a first quote from a saved drawing in a connected AI assistant." />
   <link rel="canonical" href="https://billybot.ai/flooring-quoting-software/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0B0F1A" />
@@ -36,8 +36,8 @@
   <!-- ===== Open Graph ===== -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BillyBot" />
-  <meta property="og:title" content="Flooring Quoting Software That Builds the Quote For You — BillyBot™" />
-  <meta property="og:description" content="Describe the job by voice or forward the email — BillyBot builds a professional flooring quote on your own supplier prices and markups, ready to send in minutes." />
+  <meta property="og:title" content="AI flooring quotes at your rates | BillyBot &amp; AI assistants" />
+  <meta property="og:description" content="Prepare flooring quotes at your rates, revise the job and invoice it with BillyBot. Eligible owners can draft a first quote from a saved drawing in a connected AI assistant." />
   <meta property="og:url" content="https://billybot.ai/flooring-quoting-software/" />
   <meta property="og:image" content="https://billybot.ai/images/quote-from-a-voice-note.png" />
   <meta property="og:image:secure_url" content="https://billybot.ai/images/quote-from-a-voice-note.png" />
@@ -49,8 +49,8 @@
 
   <!-- ===== Twitter / X ===== -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Flooring Quoting Software That Builds the Quote For You — BillyBot™" />
-  <meta name="twitter:description" content="Describe the job by voice or forward the email — BillyBot builds a professional flooring quote on your own supplier prices and markups, ready to send in minutes." />
+  <meta name="twitter:title" content="AI flooring quotes at your rates | BillyBot &amp; AI assistants" />
+  <meta name="twitter:description" content="Prepare flooring quotes at your rates, revise the job and invoice it with BillyBot. Eligible owners can draft a first quote from a saved drawing in a connected AI assistant." />
   <meta name="twitter:image" content="https://billybot.ai/images/quote-from-a-voice-note.png" />
   <meta name="twitter:image:alt" content="BillyBot — flooring quoting software for the trade" />
 
@@ -216,14 +216,15 @@
     /* FAQ */
     .faq-list { display: grid; gap: 12px; max-width: 820px; margin: 40px auto 0; }
     .faq-item { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.02); }
+    .faq-question::-webkit-details-marker { display:none; }
     .faq-question {
+      display:block; list-style:none;
       width: 100%; text-align: left; background: none; border: 0; color: var(--text); cursor: pointer;
-      font-family: Sora, Inter; font-weight: 600; font-size: 16px; padding: 18px 24px; position: relative;
+      font-family: Sora, Inter; font-weight: 600; font-size: 16px; padding: 18px 50px 18px 24px; position: relative;
     }
     .faq-question::after { content: "+"; position: absolute; right: 24px; top: 16px; font-size: 22px; color: var(--cyan); transition: transform 0.2s; }
-    .faq-item.active .faq-question::after { transform: rotate(45deg); }
-    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s ease; padding: 0 24px; }
-    .faq-item.active .faq-answer { max-height: 520px; padding: 0 24px 20px; }
+    .faq-item[open] .faq-question::after { transform: rotate(45deg); }
+    .faq-answer { padding: 0 24px 20px; }
     .faq-answer p { color: #C3D0EA; font-size: 15px; }
 
     /* CTA band */
@@ -253,6 +254,9 @@
     }
   </style>
 
+  <link rel="stylesheet" href="/flooring-tools/examples.css">
+  <link rel="alternate" type="application/json" href="https://billybot.ai/flooring-tools/offers.json" title="Prices, eligibility and example jobs">
+  <link rel="alternate" type="application/json" href="https://billybot.ai/flooring-tools/quote-example.json" title="Worked example">
   <!-- ===== Structured data (rich results + AI understanding) ===== -->
   <script type="application/ld+json">
   {
@@ -270,25 +274,27 @@
         "@id": "https://billybot.ai/flooring-quoting-software/#webpage",
         "primaryImageOfPage": { "@type": "ImageObject", "url": "https://billybot.ai/images/quote-from-a-voice-note.png", "width": 410, "height": 806 },
         "url": "https://billybot.ai/flooring-quoting-software/",
-        "name": "Flooring Quoting Software UK: Quotes in Minutes | BillyBot",
-        "description": "AI flooring quoting software that builds accurate quotes from a voice note or email, on your own supplier prices and markups.",
+        "name": "AI flooring quotes at your rates | BillyBot & AI assistants",
+        "description": "Prepare flooring quotes at your rates, revise the job and invoice it with BillyBot. Eligible owners can draft a first quote from a saved drawing in a connected AI assistant.",
         "inLanguage": "en-GB",
         "isPartOf": { "@id": "https://billybot.ai/#website" },
         "about": { "@id": "https://billybot.ai/#software" },
-        "primaryImageOfPage": "https://billybot.ai/images/og-image.png"
+        "mentions": [{"@id": "https://billybot.ai/flooring-tools/#flooring-quotes"}, {"@id": "https://billybot.ai/flooring-tools/#assistant"}],
+        "hasPart": {"@type":"WebPageElement","@id":"https://billybot.ai/flooring-quoting-software/#example","name":"Changing the hall to click LVT","subjectOf":{"@type":"DigitalDocument","encodingFormat":"application/json","url":"https://billybot.ai/flooring-tools/quote-example.json"}}
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {"@type": "Question", "name": "Can my AI assistant prepare a flooring quote?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you own an eligible BillyBot account. Connect a compatible assistant with your permission to use business records, prices and finances, and to ask Billy to do work. Start with a saved BillyBot drawing. You can revise the open draft from that connection. Issue the quote and invoice in BillyBot."}},
           {
             "@type": "Question",
             "name": "How long does it take to create a flooring quote with BillyBot?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Minutes. Describe the rooms in plain English by voice note, type a few lines, or forward the customer's email — BillyBot builds the full priced quote on your own rates and markups, ready for you to review and send before you've left the driveway." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Give Billy the rooms, measurements and work required by voice or text. With your rates and product details in place he can prepare the draft in minutes. Missing sizes or prices may need your input." }
           },
           {
             "@type": "Question",
             "name": "Does it quote on my own supplier prices and markups?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Forward your supplier price lists once and BillyBot stores them, then applies your own markups and volume breakpoints to every quote automatically. Your net prices and margins stay private and encrypted." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upload your supplier price lists, review the matches and set your selling prices or markups. Billy uses your saved rates when he prepares the quote." }
           },
           {
             "@type": "Question",
@@ -298,12 +304,12 @@
           {
             "@type": "Question",
             "name": "Can it send quotes straight to Xero, Sage or QuickBooks?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. BillyBot pushes quotes directly into Xero, Sage or QuickBooks, or generates a professional branded PDF if you don't use accounting software. You don't need any accounting software to get started." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. You confirm before Billy sends a quote to Xero, Sage or QuickBooks. You can also generate a branded PDF without connecting accounting software." }
           },
           {
             "@type": "Question",
             "name": "Is there free flooring quoting software?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Most free quoting tools are generic and don't understand flooring. BillyBot is built specifically for the flooring trade and starts with a 14-day free trial. Office seats are £149 per month and every fitter gets the mobile app free, always." }
+            "acceptedAnswer": { "@type": "Answer", "text": "BillyBot offers a 14-day free trial. After that it costs £149 per office seat per month plus VAT. Fitters are free." }
           },
           {
             "@type": "Question",
@@ -313,7 +319,7 @@
           {
             "@type": "Question",
             "name": "Will the covering email sound like me?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. BillyBot learns your writing style from your sent emails and drafts the covering note in your voice — formal for architects, friendly for homeowners. You review and edit before anything is sent." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Billy can draft a covering email in your style. Check your sending settings. If automatic sending is off, customer messages wait for your approval." }
           }
         ]
       }
@@ -351,11 +357,11 @@
       <a href="/#features">Features</a>
       <a href="/#how">How it works</a>
       <a href="/#watch">Watch</a>
-      <a href="/#pricing">Pricing</a>
+      <a href="#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
       <a class="login-link" href="https://app.billybot.ai/auth/login" rel="noopener" data-app-login>Log in</a>
-      <a class="btn glow" href="https://app.billybot.ai/auth/signup" data-app-signup>Start free trial</a>
+      <a class="btn glow" href="https://app.billybot.ai/auth/signup?utm_content=flooring-quoting-software" data-app-signup>Try BillyBot</a>
     </div>
   </div>
 </header>
@@ -368,15 +374,41 @@
 </div>
 
 <!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="container">
-    <span class="eyebrow">Flooring Quoting Software</span>
-    <h1>Flooring quoting software that <span class="grad">builds the quote for you</span></h1>
-    <p class="lede">Stop losing your evenings to quoting. Describe the job by voice, or forward the customer's email — BillyBot builds a professional flooring quote on your own supplier prices and markups, ready to send in minutes.</p>
-    <div class="cta-row">
-      <a class="btn glow" href="https://app.billybot.ai/auth/signup" data-app-signup>Try it free for 14 days</a>
+<section class="container workflow" aria-labelledby="job">
+  <div>
+    <p class="eyebrow">Flooring quotes &amp; invoices</p>
+    <h1 id="job">Describe the job. <span>Billy quotes it at your rates.</span></h1>
+    <p class="lede">Give Billy your room sizes and flooring choices. He prepares a quote using your business rates. Ask him to change one room, check the revised figures and invoice the agreed work.</p>
+    <div class="actions">
+      <a class="btn" href="https://app.billybot.ai/auth/signup?utm_content=flooring-quoting-software" data-app-signup>Try BillyBot free</a>
+      <a href="/ai-assistants/">Connect my AI assistant →</a>
     </div>
-    <p class="disclaimer">14 days free · Fitters always free · Cancel anytime</p>
+    <p class="terms">14 days free, then £149 per office seat per month + VAT. Fitters are free.</p>
+    <p class="alternative">Already use an assistant? Eligible BillyBot owners can start with a <a href="#assistant">saved drawing and their own rates</a>.</p>
+  </div>
+  <div class="job-example" id="example">
+    <p class="example-kicker">Worked example · 18 m² of LVT</p>
+    <h2>Change just the hall</h2>
+    <p class="note">The 10 m² lounge stays glue-down. Choose a fitting method for the 8 m² hall.</p>
+    <fieldset class="rate-example">
+      <legend>Hall fitting method</legend>
+      <div class="method">
+        <label><input id="hall-glue" type="radio" name="method">Glue-down</label>
+        <label><input id="hall-click" type="radio" name="method" checked>Click</label>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <table class="rates" aria-label="Illustrative quote excluding VAT">
+          <tbody>
+            <tr><th scope="row">LVT</th><td>18 m² × £20</td><td>£360</td></tr>
+            <tr><th scope="row">Fitting</th><td>18 m² × £20</td><td>£360</td></tr>
+            <tr><th scope="row">Adhesive</th><td><span data-click>10</span><span data-both>18</span> m² × £3</td><td><span data-click>£30</span><span data-both>£54</span></td></tr>
+          </tbody>
+          <tfoot><tr><th colspan="2" scope="row">Total before VAT</th><td><span data-click>£750</span><span data-both>£774</span></td></tr></tfoot>
+        </table>
+        <p class="delta"><span data-click>£24 less than glue-down in both rooms. Only the lounge needs adhesive.</span><span data-both>Both rooms need adhesive. Switch the hall to click to remove 8 m² of adhesive.</span></p>
+      </div>
+    </fieldset>
+    <p class="note">Sample rates only. Both products and fitting cost the same per m² here. No allowance for waste or other extras. Check products, pack sizes and rates before issuing a quote.</p>
   </div>
 </section>
 
@@ -432,7 +464,7 @@
       <div class="step glass">
         <div class="n">4</div>
         <h3>Send &amp; sync</h3>
-        <p>Send a branded PDF, or push it straight into Xero, Sage or QuickBooks. The job lands in your pipeline automatically.</p>
+        <p>Use a branded PDF or approve the quote for Xero, Sage or QuickBooks. The quote stays with the job.</p>
       </div>
     </div>
     <div class="demo-embed"><div class="phone-stage"><iframe src="/demos-app.html?demo=quote&amp;embed=1" loading="lazy" title="BillyBot building a flooring quote from a message (live demo of the app)"></iframe></div></div>
@@ -451,7 +483,7 @@
       <div class="feature glass"><div class="ic">🧵</div><h3>Every flooring type</h3><p>Carpet, LVT, laminate, vinyl, tiles, engineered wood, safety flooring, Whiterock and more.</p></div>
       <div class="feature glass"><div class="ic">📐</div><h3><a href="/cutting-plan-software/" style="color:inherit;">Cutting plans &amp; waste</a></h3><p>Roll widths, pattern matching and seams worked out, so you order the right materials with minimal waste.</p></div>
       <div class="feature glass"><div class="ic">🔧</div><h3>Real trade detailing</h3><p>Door bars (singles &amp; doubles), running cove, coved skirting, latex, ply, uplift and disposal — all understood.</p></div>
-      <div class="feature glass"><div class="ic">🧾</div><h3>PDF or accounts</h3><p>Professional branded PDFs, or push quotes straight into Xero, Sage or QuickBooks. No re-keying.</p></div>
+      <div class="feature glass"><div class="ic">🧾</div><h3>PDF or accounts</h3><p>Get a branded PDF or confirm the quote for Xero, Sage or QuickBooks.</p></div>
       <div class="feature glass"><div class="ic">✉️</div><h3>Covering email in your voice</h3><p>The quote arrives with a covering note that sounds like you — ready to review and send.</p></div>
       <div class="feature glass"><div class="ic">📱</div><h3>Quote from anywhere</h3><p>On the web or the iPhone and Android apps — quote from the van, the site or the office. Fitters get the app free.</p></div>
       <div class="feature glass"><div class="ic">🔒</div><h3>Your prices stay private</h3><p>Net prices and markups are encrypted. Only you and your automation can see them — 256-bit SSL.</p></div>
@@ -496,13 +528,31 @@
 <!-- ===== PRICING STRIP ===== -->
 <section class="block" id="pricing">
   <div class="container">
-    <h2 class="section-title">Simple, transparent pricing</h2>
-    <p class="section-sub">One price per office seat. Your fitters are always free.<br><a href="/flooring-tools/#flooring-quotes" style="color:#7dd3fc">See how to draft a quote in Billy or through your AI assistant →</a></p>
-    <div class="pricestrip glass">
-      <div class="big">£149<span>/seat / month</span></div>
-      <p>Everything included — no feature tiers. Unlimited fitters free. 14-day free trial. Cancel anytime. Prices exclude VAT.</p>
-      <div style="margin-top:22px;"><a class="btn glow" href="https://app.billybot.ai/auth/signup" data-app-signup>Start your free trial</a></div>
+    <h2 class="section-title">Where do you want to start your quote?</h2>
+    <p class="section-sub"><a href="/flooring-tools/#flooring-quotes" style="color:#8ad9ff">Compare all four ways to work with BillyBot →</a></p>
+    <div class="offers">
+      <article class="glass" id="office">
+        <h3>In BillyBot</h3>
+        <strong>£149 per office seat per month + VAT</strong>
+        <p>Save your rates, describe the job and review the draft. Billy can revise the quote and prepare the invoice. Inbox connection is optional and fitters are free.</p>
+        <p>You approve accounting changes. Your email settings control customer sends.</p>
+        <details><summary>Try a request in Billy</summary>
+          <blockquote>“Quote supply and fit for a 10 m² lounge in glue-down LVT and an 8 m² hall in click LVT. Use my saved prices, show the adhesive separately and flag anything you need me to check.”</blockquote>
+        </details>
+        <a class="btn" href="https://app.billybot.ai/auth/signup?utm_content=flooring-quoting-software" data-app-signup>Try BillyBot for 14 days</a>
+      </article>
+      <article class="glass" id="assistant">
+        <h3>In your AI assistant</h3>
+        <strong>Included for eligible BillyBot owners</strong>
+        <p>Connect a compatible assistant to BillyBot. Authorise business records, prices and finances, and permission to ask Billy to do work.</p>
+        <p>Draft a first quote from a saved BillyBot drawing. You can revise this connection’s open draft. Continue in Billy for other revisions, issuing and invoicing.</p>
+        <details><summary>Try a request in your assistant</summary>
+          <blockquote>“Use my saved lounge and hall drawing and my business rates. Prepare a quote for review and flag any missing sizes or rates.”</blockquote>
+        </details>
+        <a class="btn" href="/ai-assistants/">Connect your assistant</a>
+      </article>
     </div>
+
   </div>
 </section>
 
@@ -511,13 +561,14 @@
   <div class="container">
     <h2 class="section-title">Flooring quoting software — FAQ</h2>
     <div class="faq-list">
-      <div class="faq-item"><button class="faq-question">How long does it take to create a flooring quote with BillyBot?</button><div class="faq-answer"><p>Minutes. Describe the rooms in plain English by voice note, type a few lines, or forward the customer's email — BillyBot builds the full priced quote on your own rates and markups, ready for you to review and send before you've left the driveway.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Does it quote on my own supplier prices and markups?</button><div class="faq-answer"><p>Yes. Forward your supplier price lists once and BillyBot stores them, then applies your own markups and volume breakpoints to every quote automatically. Your net prices and margins stay private and encrypted.</p></div></div>
-      <div class="faq-item"><button class="faq-question">What types of flooring can it quote?</button><div class="faq-answer"><p>Carpet, LVT, laminate, vinyl, tiles, engineered wood, safety flooring, Whiterock and more. It understands real trade detailing too — singles and doubles for door bars, running cove, coved skirting, latex, ply, uplift and waste disposal.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Can it send quotes straight to Xero, Sage or QuickBooks?</button><div class="faq-answer"><p>Yes. BillyBot pushes quotes directly into Xero, Sage or QuickBooks, or generates a professional branded PDF if you don't use accounting software. You don't need any accounting software to get started.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Is there free flooring quoting software?</button><div class="faq-answer"><p>Most free quoting tools are generic and don't understand flooring. BillyBot is built specifically for the flooring trade and starts with a 14-day free trial. Office seats are £149 per month and every fitter gets the mobile app free, always.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Can it work out material quantities and cutting plans?</button><div class="faq-answer"><p>Yes. BillyBot calculates the optimal cutting layout and material quantities — accounting for roll widths, pattern matching and seam placement — so your quote orders the right amount of material with minimal waste.</p></div></div>
-      <div class="faq-item"><button class="faq-question">Will the covering email sound like me?</button><div class="faq-answer"><p>Yes. BillyBot learns your writing style from your sent emails and drafts the covering note in your voice — formal for architects, friendly for homeowners. You review and edit before anything is sent.</p></div></div>
+      <details class="faq-item" name="faq"><summary class="faq-question">Can my AI assistant prepare a flooring quote?</summary><div class="faq-answer"><p>Yes, if you own an eligible BillyBot account. Connect a compatible assistant with your permission to use business records, prices and finances, and to ask Billy to do work. Start with a saved BillyBot drawing. You can revise the open draft from that connection. Issue the quote and invoice in BillyBot.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">How long does it take to create a flooring quote with BillyBot?</summary><div class="faq-answer"><p>Give Billy the rooms, measurements and work required by voice or text. With your rates and product details in place he can prepare the draft in minutes. Missing sizes or prices may need your input.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Does it quote on my own supplier prices and markups?</summary><div class="faq-answer"><p>Yes. Upload your supplier price lists, review the matches and set your selling prices or markups. Billy uses your saved rates when he prepares the quote.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">What types of flooring can it quote?</summary><div class="faq-answer"><p>Carpet, LVT, laminate, vinyl, tiles, engineered wood, safety flooring, Whiterock and more. It understands real trade detailing too — singles and doubles for door bars, running cove, coved skirting, latex, ply, uplift and waste disposal.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Can it send quotes straight to Xero, Sage or QuickBooks?</summary><div class="faq-answer"><p>Yes. You confirm before Billy sends a quote to Xero, Sage or QuickBooks. You can also generate a branded PDF without connecting accounting software.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Is there free flooring quoting software?</summary><div class="faq-answer"><p>BillyBot offers a 14-day free trial. After that it costs £149 per office seat per month plus VAT. Fitters are free.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Can it work out material quantities and cutting plans?</summary><div class="faq-answer"><p>Yes. BillyBot calculates the optimal cutting layout and material quantities — accounting for roll widths, pattern matching and seam placement — so your quote orders the right amount of material with minimal waste.</p></div></details>
+      <details class="faq-item" name="faq"><summary class="faq-question">Will the covering email sound like me?</summary><div class="faq-answer"><p>Billy can draft a covering email in your style. Check your sending settings. If automatic sending is off, customer messages wait for your approval.</p></div></details>
     </div>
   </div>
 </section>
@@ -528,7 +579,10 @@
     <div class="ctaband glass">
       <h2>Quote your next flooring job in minutes</h2>
       <p>Let Billy handle the quoting while you win the work. 14 days free, fitters always free, cancel anytime.</p>
-      <a class="btn glow" href="https://app.billybot.ai/auth/signup" data-app-signup>Let Billy do your quoting — free</a>
+      <div class="cta-routes">
+        <a class="btn glow" href="https://app.billybot.ai/auth/signup?utm_content=flooring-quoting-software" data-app-signup>Try BillyBot free for 14 days</a>
+        <a href="/ai-assistants/">Connect an assistant</a>
+      </div>
     </div>
   </div>
 </section>
@@ -596,14 +650,6 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  document.querySelectorAll('.faq-question').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var item = btn.parentElement;
-      var wasActive = item.classList.contains('active');
-      document.querySelectorAll('.faq-item').forEach(function(other) { other.classList.remove('active'); });
-      if (!wasActive) item.classList.add('active');
-    });
-  });
 </script>
 
 </body>

@@ -179,6 +179,19 @@
     }
     .nav-links a { color: var(--muted); font-weight: 600; transition: color 0.15s; }
     .nav-links a:hover { color: var(--text); }
+    .job-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 24px; }
+    .job-links a, .other-options a { color: #8ad9ff; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+    .job-links a:hover, .other-options a:hover { color: white; }
+    .job-links { margin: 22px auto 30px; font-size: .94rem; }
+    .other-options { margin: 26px auto 0; max-width: 840px; color: #b9cae4; text-align: center; font-size: .98rem; line-height: 1.7; }
+    .other-options p { margin: 8px 0; }
+    @media (max-width: 1060px) { .nav .nav-links { display: none; } }
+    @media (max-width: 460px) {
+      .nav { gap: 8px; }
+      .nav .logo { gap: 5px; font-size: 1rem; }
+      .nav .logo svg { width: 29px; height: 29px; }
+      .nav .btn { padding: 11px 13px; font-size: .81rem; }
+    }
     .nav-cta { display: flex; align-items: center; gap: 14px; margin-left: auto; }
     .login-link { color: var(--muted); font-weight: 700; }
     .login-link:hover { color: var(--text); }
@@ -249,8 +262,8 @@
     }
     .hero-disclaimer {
       font-size: 13px;
-      color: #475569;
-      margin-bottom: 40px;
+      color: #a8b8d4;
+      margin-bottom: 0;
     }
     .hero-chips {
       display: flex;
@@ -986,6 +999,7 @@
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#watch">Watch</a>
+      <a href="/flooring-tools/">Plans &amp; quotes</a>
       <a href="#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
@@ -1006,6 +1020,10 @@
       <a class="btn glow hero-cta" href="https://app.billybot.ai/auth/signup" data-app-signup>Let Billy do your admin — free</a>
     </div>
     <p class="hero-disclaimer">14 days free &middot; Fitters always free &middot; Cancel anytime</p>
+    <nav class="job-links" aria-label="See an example job">
+      <a href="/cutting-plan-software/">See a carpet cutting plan</a>
+      <a href="/flooring-quoting-software/">Try a quote revision</a>
+    </nav>
     <div class="hero-chips">
       <span class="chip">📐 Cutting Plans</span>
       <span class="chip">💷 Your Supplier Prices</span>
@@ -1445,7 +1463,7 @@
       <div class="price-card glass featured">
         <div>
           <p class="price-popular">Pay only for the office</p>
-          <h3>Per seat</h3>
+          <h3>BillyBot office seat</h3>
           <div class="price-money money" data-month="£149/mo" data-annual="£1,490/yr">£149/mo</div>
           <p class="price-period" data-month="per seat, billed monthly" data-annual="per seat, billed annually">per seat, billed monthly</p>
           <ul>
@@ -1485,7 +1503,11 @@
 
     </div>
     <p class="pricing-footer">14-day free trial on every seat. Unlimited fitters free. Prices exclude VAT.</p>
-    <p style="text-align:center;margin-top:16px"><a href="/flooring-tools/" style="color:#7dd3fc">Only need cutting plans, or want to use your own software? Compare the options →</a></p>
+    <div class="other-options">
+      <p>Planning is included with BillyBot. Only need cutting plans? <a href="/cutting-plan-software/#floorcut">FloorCut is £35 per named user per month</a>.</p>
+      <p>Building your own software? <a href="/cutting-plan-software/#api">Test the cutting plan API free</a>. Eligible BillyBot owners can <a href="/flooring-quoting-software/#assistant">connect an AI assistant</a> as part of their subscription.</p>
+      <p><a href="/flooring-tools/">Compare all four options →</a></p>
+    </div>
   </div>
 </section>
 
