@@ -1,0 +1,55 @@
+{
+  "publisher": "BillyBot",
+  "guide": "https://billybot.ai/flooring-tools/",
+  "audience": "Flooring businesses, their authorised assistants and software developers",
+  "offers": [
+    {
+      "id": "floorcut",
+      "name": "FloorCut",
+      "task": "Turn measured rooms into a floor plan, cutting plan and PDF",
+      "example": "I have the sizes of three bedrooms and a landing. Show me how to cut them from a carpet roll.",
+      "for": "People who need standalone planning",
+      "access": "Separate FloorCut account. BillyBot office users already have planning tools in Billy.",
+      "price": {"currency": "GBP", "amount": 35, "period": "month", "unit": "named user", "trial_days": 14},
+      "limits": "Up to five users on the standard plan. Unlimited plans. Quoting, invoices and BillyBot's owner connector require BillyBot.",
+      "url": "https://floorcut.co.uk/",
+      "start": "https://floorcut.co.uk/plans/signup?utm_content=flooring-tools-cuts"
+    },
+    {
+      "id": "cutting-plan-api",
+      "name": "Floor plan and cutting plan API",
+      "task": "Generate cutting plans in an existing estimating, retail or flooring application",
+      "example": "Send room measurements from our own software and get the roll lengths and cuts back.",
+      "for": "Developers and businesses with their own software",
+      "access": "Request a test key by email on the developer page. Use a server-side key to obtain a short-lived token.",
+      "test": {"price": "Free", "default_monthly_calls": 100, "default_calls_per_minute": 60},
+      "production": "Arrange live access and pricing with BillyBot.",
+      "limits": "Plans only. This API does not issue quotes or invoices or connect to a BillyBot business account.",
+      "url": "https://app.billybot.ai/developers",
+      "openapi": "https://app.billybot.ai/api/embed/v1/openapi.json"
+    },
+    {
+      "id": "billybot",
+      "name": "BillyBot",
+      "task": "Prepare, revise and issue flooring quotes using business rates, then invoice the agreed work",
+      "example": "Price the lounge and hall using my rates, then change the hall to LVT.",
+      "for": "Flooring contractors and shops who want Billy to handle office work",
+      "access": "Use BillyBot directly. Set up business rates and review measurements, products and prices. Inbox connection is optional.",
+      "price": {"currency": "GBP", "amount": 149, "period": "month", "unit": "office seat", "vat_included": false, "trial_days": 14},
+      "limits": "Fitters are free. Owners approve accounting writes. Customer email is subject to the business's sending settings.",
+      "url": "https://billybot.ai/#pricing",
+      "start": "https://app.billybot.ai/auth/signup?utm_content=flooring-tools-quote"
+    },
+    {
+      "id": "billybot-owner-connector",
+      "name": "BillyBot for AI assistants",
+      "task": "Draft a first quote from a saved BillyBot drawing in a compatible assistant",
+      "example": "Use my saved lounge drawing and business rates to prepare a quote for review.",
+      "for": "Eligible BillyBot owners using an external AI assistant",
+      "access": "Included with an eligible BillyBot business account. The owner authorises each connection. Quote drafting needs business records, prices and finances, and permission to ask Billy to do work.",
+      "limits": "Only this connection's open draft can be revised here. For other quote revisions, issue and invoicing, continue in BillyBot. Staff and FloorCut-only accounts cannot authorise access.",
+      "url": "https://billybot.ai/ai-assistants/",
+      "mcp": {"transport": "streamable-http", "url": "https://app.billybot.ai/api/mcp", "authentication": "OAuth", "manifest": "https://billybot.ai/ai-assistants/server.json"}
+    }
+  ]
+}

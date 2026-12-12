@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flooring cutting plans and AI quotes | FloorCut &amp; BillyBot</title>
+  <meta name="description" content="Choose a carpet cutting plan, a quote using your own rates, a floor plan API for your software or a connection to BillyBot from an AI assistant.">
+  <link rel="canonical" href="https://billybot.ai/flooring-tools/">
+  <link rel="alternate" type="application/json" href="https://billybot.ai/flooring-tools/offers.json" title="Available flooring tools, prices and access requirements">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Cutting plans and flooring quotes">
+  <meta property="og:description" content="Start with your measurements. Choose the tools for your business, your software or your AI assistant.">
+  <meta property="og:url" content="https://billybot.ai/flooring-tools/">
+  <meta property="og:type" content="website">
+  <style>
+    @font-face{font-family:Inter;src:url('/fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+    @font-face{font-family:Sora;src:url('/fonts/sora-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+    *{box-sizing:border-box}
+    html{background:#0b0f1a;color:#f4f7ff;color-scheme:dark;scroll-padding-top:24px}
+    body{margin:0;font:1rem/1.58 Inter,system-ui,sans-serif}
+    header,main,footer{width:min(1080px,91%);margin:auto}
+    header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:23px;font-size:.9rem}
+    header{border-bottom:1px solid #293344}
+    a{color:#86d9ff;text-underline-offset:.2em}
+    a:focus-visible{outline:3px solid #fdb765;outline-offset:5px}
+    a:hover{text-decoration-thickness:2px}
+    .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 1.18rem Sora,system-ui,sans-serif}
+    .brand img{border-radius:9px}
+    h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.04em;margin:0;line-height:1.17}
+    h1{font-size:clamp(2.05rem,4.45vw,3.4rem);margin-block:clamp(32px,6vw,62px) 13px}
+    h2{font-size:clamp(1.5rem,2.6vw,1.85rem)}
+    h3{font-size:1.14rem;letter-spacing:-.03em}
+    p{margin:0;color:#bdc9de}
+    .lead{font-size:1.08rem;margin-bottom:32px;max-width:70ch}
+    .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    section{--accent:#aeb4ff;background:#131b2c;border:1px solid #2d394f;border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+    section+section{--accent:#78dbff}
+    .direct,.connected{display:flex;flex-direction:column;align-items:flex-start;gap:15px;padding:clamp(22px,3.1vw,32px)}
+    .top{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--accent);font-weight:700}
+    .top svg{width:92px;height:60px}
+    .price{color:#eff5ff;font-size:.94rem;margin-top:3px}
+    .price strong{font-size:1.22rem}
+    .start{display:inline-block;border-radius:9px;background:var(--accent);color:#091427;padding:12px 18px;font-weight:700;text-decoration:none}
+    .start:hover{background:#fff}
+    .connected{background:#101727;border-top:1px solid #2d394f;font-size:.95rem}
+    .connected p:last-of-type{margin-bottom:7px}
+    .connected a{margin-top:auto;color:var(--accent);font-weight:650}
+    .detail{margin-block:24px 32px;max-width:88ch;font-size:.94rem}
+    footer{border-top:1px solid #293344;color:#94a7c5;padding-bottom:40px}
+    footer nav{display:flex;gap:18px;flex-wrap:wrap}
+    @media(max-width:760px){.choices{grid-template-columns:1fr}header{font-size:.82rem;gap:12px}.lead{font-size:1rem;margin-bottom:24px}.top svg{width:78px;height:49px}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "name": "Flooring plans and quotes",
+    "url": "https://billybot.ai/flooring-tools/",
+    "itemListElement": [
+      {"@type":"Offer","name":"FloorCut","url":"https://floorcut.co.uk/","priceSpecification":{"@type":"UnitPriceSpecification","price":35,"priceCurrency":"GBP","unitText":"named user per month"},"itemOffered":{"@type":"Service","name":"Floor plans, roll cutting plans and PDF export"}},
+      {"@type":"Offer","name":"BillyBot","url":"https://billybot.ai/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":149,"priceCurrency":"GBP","unitText":"office seat per month","valueAddedTaxIncluded":false},"itemOffered":{"@type":"Service","name":"Flooring quotes, job management and invoicing"}},
+      {"@type":"Offer","name":"Floor plan and cutting plan API","url":"https://app.billybot.ai/developers","itemOffered":{"@type":"Service","name":"Cutting plans in your software","description":"Free test key. Contact BillyBot for live access and pricing."}},
+      {"@type":"Offer","name":"BillyBot for AI assistants","url":"https://billybot.ai/ai-assistants/","itemOffered":{"@type":"Service","name":"BillyBot owner connection","description":"Included with eligible BillyBot accounts. Draft a first quote from a saved drawing through an authorised assistant."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/apple-touch-icon.png" width="32" height="32" alt="">BillyBot</a>
+    <a href="/ai-assistants/">Connect an assistant</a>
+  </header>
+  <main>
+    <h1>Cutting plans and flooring quotes</h1>
+    <p class="lead">Use a standalone planner, let Billy handle the job from quote to invoice, or connect the tools you already use.</p>
+    <div class="choices">
+      <section id="cutting-plans" aria-labelledby="cut">
+        <div class="direct">
+          <div class="top">FloorCut
+            <svg viewBox="0 0 94 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+              <path d="M4 8h86v44H4zM3 3h88M3 1v4m88-4v4" opacity=".6"/>
+              <path d="M8 12h39v21H30v15H8z" fill="currentColor" fill-opacity=".19"/>
+              <path d="M51 12h35v36H34V37h17z" fill="currentColor" fill-opacity=".08"/>
+              <path d="M49 9v26H32v16" stroke-dasharray="2 3"/>
+            </svg>
+          </div>
+          <h2 id="cut">Plan the cuts</h2>
+          <p>Enter the bedroom and landing sizes, choose a carpet roll width and see what to order. Download the cutting plan as a PDF for the fitter.</p>
+          <p class="price"><strong>£35</strong> per named user per month<br>Unlimited plans for up to five users.</p>
+          <a class="start" href="https://floorcut.co.uk/plans/signup?utm_content=flooring-tools-cuts">Try FloorCut free for 14 days</a>
+        </div>
+        <div class="connected" id="api">
+          <h3>Need cuts in your own software?</h3>
+          <p>Send measurements to the floor plan API and get roll lengths and individual cuts back. You can also embed the plan editor.</p>
+          <p>Request a free test key by email. The default allowance is 100 calls a month, up to 60 a minute. Contact BillyBot for live access and pricing.</p>
+          <a href="https://app.billybot.ai/developers">Get a test key and see the API →</a>
+        </div>
+      </section>
+      <section id="flooring-quotes" aria-labelledby="quote">
+        <div class="direct">
+          <div class="top">BillyBot
+            <svg viewBox="0 0 94 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+              <path d="M25 11h-6v44h40v-5" opacity=".6"/>
+              <path d="M27 4h30l9 9v35H27zM57 4v10h9" fill="currentColor" fill-opacity=".1"/>
+              <path d="M34 15h14M34 23h24M34 29h19M34 40h12"/>
+              <circle cx="67" cy="43" r="12" fill="#131b2c"/><path d="m61 43 4 4 8-9" stroke-width="2.3"/>
+            </svg>
+          </div>
+          <h2 id="quote">Quote and invoice the job</h2>
+          <p>Give Billy the room sizes and your rates. Ask him to price the work, change the hall to LVT and prepare an invoice for the agreed job.</p>
+          <p class="price"><strong>£149</strong> per office seat per month + VAT<br>Fitters are free. Planning tools included.</p>
+          <a class="start" href="https://app.billybot.ai/auth/signup?utm_content=flooring-tools-quote" data-app-signup>Try BillyBot free for 14 days</a>
+        </div>
+        <div class="connected" id="assistant">
+          <h3>Already use an AI assistant?</h3>
+          <p>Owners of eligible BillyBot accounts can connect a compatible assistant. To draft quotes, share business records, prices and finances and allow the assistant to ask Billy to do work.</p>
+          <p>Draft a first quote from a saved drawing and revise that connection’s open draft. Finish other revisions, issue the quote and invoice in Billy.</p>
+          <a href="/ai-assistants/">Connect your assistant to Billy →</a>
+        </div>
+      </section>
+    </div>
+    <p class="detail">Already use BillyBot? You can <a href="/cutting-plan-software/">make cutting plans in Billy</a> without a second subscription. <a href="https://floorcut.co.uk/">FloorCut</a> is a separate planning account. For <a href="/flooring-quoting-software/">quotes</a>, invoices or the owner connection, choose BillyBot. You can start without connecting your inbox.</p>
+  </main>
+  <footer>
+    <span>BillyBot Ltd</span>
+    <nav aria-label="More information"><a href="/#pricing">Office pricing</a><a href="offers.json">Offers in JSON</a><a href="https://app.billybot.ai/api/embed/v1/openapi.json">OpenAPI</a><a href="/#contact">Contact</a></nav>
+  </footer>
+  <script>
+    // Retain incoming campaigns on Billy signups. The default content labels
+    // distinguish the two trials, without attributing visits to a particular AI.
+    try {
+      const incoming = new URLSearchParams(location.search);
+      const signup = document.querySelector('[data-app-signup]');
+      const target = new URL(signup.href);
+      for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid']) {
+        if (incoming.get(key)) target.searchParams.set(key, incoming.get(key).slice(0, 200));
+      }
+      if (document.referrer) {
+        const host = new URL(document.referrer).hostname;
+        if (host && host !== location.hostname) target.searchParams.set('ref', host);
+      }
+      signup.href = target.href;
+    } catch {}
+  </script>
+</body>
+</html>
