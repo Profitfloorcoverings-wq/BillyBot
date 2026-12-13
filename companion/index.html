@@ -85,6 +85,8 @@
     .example:has(#w10:checked) .changed{display:flex}
     .example:has(#w10:checked) .base{display:none}
     .example .more{display:inline-block;margin-top:15px;font-weight:600;font-size:14px}
+    .example .revised-link,.example:has(#w10:checked) .original-link{display:none}
+    .example:has(#w10:checked) .revised-link{display:inline-block}
     .section{padding-block:clamp(42px,6vw,72px);border-top:1px solid var(--line2)}
     .section>p{margin-top:12px;max-width:66ch}
     .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,44px);margin-top:30px;padding:0;list-style:none;counter-reset:step}
@@ -319,7 +321,8 @@
         </div>
       </div>
       <p>Billy checks the exact product and rounds up to whole packs. <a href="https://www.karndean.com/en-gb/floors/products/lime-washed-oak-kp99/">See the UK pack size at Karndean</a>.</p>
-      <a class="more" href="https://app.billybot.ai/chat/companion?start=packs">Open this question in Billy →</a>
+      <a class="more original-link" href="https://app.billybot.ai/chat/companion?start=packs">Open this question in Billy →</a>
+      <a class="more revised-link" href="https://app.billybot.ai/chat/companion?start=packs10">Open this question in Billy →</a>
     </section>
   </section>
 

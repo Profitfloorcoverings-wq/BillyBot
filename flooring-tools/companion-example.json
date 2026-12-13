@@ -20,6 +20,7 @@
   },
   "revision": {
     "request": "Change only the waste to 10%.",
+    "try": "https://app.billybot.ai/chat/companion?start=packs10",
     "waste_percent": 10,
     "required_m2": 34.98,
     "whole_packs": 11,

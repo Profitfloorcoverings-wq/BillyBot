@@ -195,6 +195,12 @@ test('both worked revisions use the verified variant and round up once', () => {
   assert.equal(sample.product.installation,'gluedown');
   assert.equal(sample.product.market,'UK');
   assert.equal(sample.product.code,'KP99');
+  assert.equal(sample.try,'https://app.billybot.ai/chat/companion?start=packs');
+  assert.equal(sample.revision.try,'https://app.billybot.ai/chat/companion?start=packs10');
+  assert(html.includes('class="more original-link" href="' + sample.try + '"'));
+  assert(html.includes('class="more revised-link" href="' + sample.revision.try + '"'));
+  assert(html.includes('.example:has(#w10:checked) .original-link{display:none}'));
+  assert(html.includes('.example:has(#w10:checked) .revised-link{display:inline-block}'));
   for (const stage of [sample.initial,sample.revision]) {
     assert.equal(+(sample.area_m2*(1+stage.waste_percent/100)).toFixed(3),stage.required_m2);
     assert.equal(Math.ceil(stage.required_m2/sample.product.coverage_m2_per_pack),stage.whole_packs);
