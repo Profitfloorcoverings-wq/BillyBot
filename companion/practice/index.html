@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Kitchen fitting note | Billy Companion practice job</title>
+  <meta name="description" content="Try Billy Companion on an example kitchen. Select the flooring brief, check the number of packs and practise inserting a fitting note without a customer account or vendor connection.">
+  <link rel="canonical" href="https://billybot.ai/companion/practice/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="practice.css">
+  <script defer src="practice.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/companion/" class="brand"><img src="/apple-touch-icon.png" width="34" height="34" alt="">Billy Companion</a>
+    <a href="/companion/#apps">Setup guide</a>
+  </header>
+  <main>
+    <div class="label">Practice job</div>
+    <h1>Kitchen fitting note</h1>
+    <p class="intro">Try Billy beside this sample job. You can use the browser extension or copy and paste. No customer details or connection to another system needed.</p>
+    <div class="links">
+      <a class="primary" href="https://app.billybot.ai/chat/companion" target="_blank" rel="noopener noreferrer">Open Billy in a new tab <span aria-hidden="true">↗</span></a>
+      <a href="https://app.billybot.ai/chat/companion?start=browser" target="_blank" rel="noopener noreferrer">Set up the extension <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="hint">Sign in or start a free trial to ask Billy. The extension needs desktop Chrome or Edge.</p>
+    <div class="grid">
+      <section aria-labelledby="pick">
+        <h2 id="pick"><span>1</span> Select the job brief</h2>
+        <p>Select the brief below, then click Billy in your browser toolbar. Choose <strong>Use selected text</strong> and ask Billy to check the packs and draft a fitting note.</p>
+        <blockquote tabindex="-1" id="brief">Kitchen, 31.8 m² net. UK Karndean Knight Tile KP99 gluedown. Allow 5% waste. Check the pack size and write a one-sentence fitting note with the number of whole packs.</blockquote>
+        <div class="actions">
+          <button type="button" id="select" hidden>Select brief</button>
+          <button type="button" id="copy" hidden>Copy brief</button>
+        </div>
+        <p class="hint" id="selection" role="status">On a phone or without the extension, copy the brief and paste it into Billy.</p>
+      </section>
+      <section aria-labelledby="insert">
+        <h2 id="insert"><span>2</span> Add the fitting note</h2>
+        <p>Click in the box below, then click Billy in the toolbar again. Check the destination and text before choosing <strong>Insert text</strong>. You can also paste or drag the note here.</p>
+        <label for="note">Fitting note</label>
+        <textarea id="note" rows="4" placeholder="Put the practice note here…" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="privacy"></textarea>
+        <div class="actions">
+          <span id="placed" role="status">Waiting for a note</span>
+          <button type="button" id="clear" hidden disabled>Clear note</button>
+        </div>
+        <p class="hint" id="privacy">Use the example only. This page has no save or send button. Leaving clears your note.</p>
+      </section>
+    </div>
+    <details>
+      <summary>Check the answer and try a revision</summary>
+      <p>At 5% waste, the kitchen needs 33.39 m². With 3.345 m² per pack, that’s <strong>10 packs</strong>. Ask Billy to change only the waste to 10%. You should now see <strong>11 packs</strong>.</p>
+      <p>To replace the old note, select it in the box and click Billy. Choose <strong>Use as destination only</strong>, then <strong>Review for billybot.ai</strong>. Check the new text before inserting it. <a href="/companion/#worked" target="_blank" rel="noopener noreferrer">See the working and manufacturer source</a>.</p>
+    </details>
+    <footer>In your own software, check the field before inserting. Some apps save changes immediately. <a href="https://app.billybot.ai/privacy" target="_blank" rel="noopener noreferrer">How Billy handles your data</a></footer>
+  </main>
+</body>
+</html>

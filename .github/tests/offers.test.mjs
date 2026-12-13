@@ -86,6 +86,29 @@ test('recorded API example fits the order and the room dimensions agree', () => 
   }
 });
 
+test('the same practice job works with no vendor and keeps the note in the page', () => {
+  const offer = catalogue.offers.find(o => o.id === 'companion');
+  const sample = json('companion-example');
+  assert.equal(offer.practice_job, 'https://billybot.ai/companion/practice/');
+  assert.equal(sample.practice_job, offer.practice_job);
+  const folder = new URL(offer.practice_job).pathname;
+  assert(read('companion/index.html').includes('href="' + folder + '"'));
+  assert(read('llms.txt').includes(offer.practice_job));
+  assert(read('sitemap.xml').includes('<loc>' + offer.practice_job + '</loc>'));
+  const page = read(folder.slice(1) + 'index.html');
+  const script = read(folder.slice(1) + 'practice.js');
+  assert(page.includes(offer.open) && page.includes(offer.integrations.find(x=>x.setup.endsWith('?start=browser')).setup));
+  assert.match(page, /<textarea id="note"[^>]*spellcheck="false" autocomplete="off"/);
+  assert.match(page, /connect-src 'none'; form-action 'none'/);
+  assert.doesNotMatch(page, /<form|<iframe|<script[^>]*https?:/);
+  assert.doesNotMatch(script, /fetch\(|Storage|indexedDB|sendBeacon|innerHTML|postMessage|readText\(/);
+  assert.match(script, /clipboard\.writeText\(brief\.textContent\)/);
+  assert.match(script, /window\.addEventListener\('pagehide', reset\)/);
+  for (const value of [sample.product.code, sample.product.installation, sample.area_m2 + ' m²',
+    sample.initial.waste_percent + '%', sample.initial.whole_packs + ' packs', sample.revision.waste_percent + '%',
+    sample.revision.whole_packs + ' packs', sample.product.coverage_m2_per_pack + ' m²']) assert(page.includes(value),value);
+});
+
 test('Grok Bot opens the visible example as a draft and offers a manual fallback', () => {
   const html=read('ai-assistants/index.html');
   const text=html.match(/<p id="grok-request">([^<]+)<\/p>/)[1];

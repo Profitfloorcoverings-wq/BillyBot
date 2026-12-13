@@ -27,5 +27,6 @@
     "ordered_m2": 36.795
   },
   "use": "This example illustrates the shared product passport and pack calculator. Check the current UK product, format and evidence for your own order. No order has been placed.",
+  "practice_job": "https://billybot.ai/companion/practice/",
   "try": "https://app.billybot.ai/chat/companion?start=packs"
 }

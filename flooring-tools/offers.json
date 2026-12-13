@@ -116,6 +116,7 @@
       "when_to_choose": "Choose this for temporary flooring advice or drafts alongside existing software. If the business wants Billy to run a saved office workflow, choose BillyBot.",
       "worked_example": "https://billybot.ai/flooring-tools/companion-example.json",
       "example_chat": "https://app.billybot.ai/chat/companion?start=packs",
+      "practice_job": "https://billybot.ai/companion/practice/",
       "assistant_setup": {
         "ChatGPT": "https://billybot.ai/ai-assistants/#chatgpt",
         "Grok Bot": "https://billybot.ai/ai-assistants/#grok",
