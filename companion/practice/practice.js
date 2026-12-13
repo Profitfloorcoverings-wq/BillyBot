@@ -10,6 +10,8 @@ const note = document.getElementById('note');
 const placed = document.getElementById('placed');
 const clear = document.getElementById('clear');
 
+const copyTip = statusLine.textContent;
+let highlighted = false;
 function selectBrief() {
   brief.focus({ preventScroll: true });
   const range = document.createRange();
@@ -17,15 +19,23 @@ function selectBrief() {
   const selection = window.getSelection();
   selection.removeAllRanges();
   selection.addRange(range);
-  statusLine.textContent = selection.toString() === brief.textContent
+  highlighted = selection.toString() === brief.textContent;
+  statusLine.textContent = highlighted
     ? 'Brief selected. Click Billy in the toolbar or copy the selection.'
     : 'Select the brief above to use it with Billy.';
 }
 
+document.addEventListener('selectionchange', () => {
+  if (highlighted && window.getSelection().toString() !== brief.textContent) {
+    highlighted = false;
+    statusLine.textContent = copyTip;
+  }
+});
 select.addEventListener('click', selectBrief);
 copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(brief.textContent);
+    highlighted = false;
     statusLine.textContent = 'Brief copied. Open Billy, paste it into the question box and ask.';
   } catch {
     selectBrief();
