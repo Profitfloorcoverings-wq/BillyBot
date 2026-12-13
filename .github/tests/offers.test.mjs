@@ -11,6 +11,24 @@ const cuts = read('cutting-plan-software/index.html');
 const quotes = read('flooring-quoting-software/index.html');
 const guide = read('flooring-tools/index.html');
 
+test('the assistant setup guide offers a pack check without access to office records', () => {
+  const page = read('ai-assistants/index.html');
+  const section = id => page.split('<section aria-labelledby="' + id + '">')[1]?.split('</section>')[0] || '';
+  for (const app of ['chatgpt','grok']) {
+    assert.match(section(app), /Use flooring tools/);
+    assert.match(section(app), /href="#flooring"/);
+  }
+  const pack = section('flooring');
+  assert.match(pack, /Use flooring tools/);
+  assert.match(pack, /Include my products/);
+  assert.match(pack, /id="pack-request"[^>]*>[^<]*KP99/);
+  assert.match(pack, /id="copy-pack" type="button" hidden/);
+  assert(page.includes("enableCopy('pack-request', 'copy-pack', 'pack-status'"));
+  assert.match(pack, /https:\/\/app\.billybot\.ai\/chat\/companion/);
+  assert.match(pack, /Connected apps/);
+  assert.doesNotMatch(pack, /Look up business records|Ask Billy to do work/);
+});
+
 test('each route has a visible price or eligibility, an example and a working destination', () => {
   const entries = schema(guide).itemListElement;
   assert.equal(catalogue.offers.length, 4);

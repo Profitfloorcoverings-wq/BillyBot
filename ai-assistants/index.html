@@ -49,17 +49,18 @@
   </header>
   <main>
     <h1>Connect your AI assistant to BillyBot</h1>
-    <p class="lead">Choose the assistant you use. You’ll sign in to Billy, check your business name and choose which records to share.</p>
+    <p class="lead">Check packs, cuts and manufacturer guides from your own assistant. You can use Billy’s flooring tools without giving it access to your jobs, emails or price list.</p>
     <p>Eligible BillyBot owners can connect an assistant as part of their subscription. <a href="/flooring-quoting-software/#assistant">See how to start a quote from a saved drawing</a> or <a href="/flooring-tools/">compare the four options</a>.</p>
     <nav class="assistants" aria-label="Choose your assistant">
       <a href="#chatgpt">ChatGPT</a>
       <a href="#grok">Grok Bot</a>
       <a href="#other">Another assistant</a>
+      <a href="#flooring">Try a pack check</a>
       <a href="#first-quote">Try a first quote</a>
     </nav>
     <section aria-labelledby="chatgpt">
       <h2 id="chatgpt">ChatGPT</h2>
-      <p>If you already have BillyBot installed, select it in a new chat and ask your question. For a first connection, copy Billy’s address below.</p>
+      <p>For a first connection, copy Billy’s address below. If you already have BillyBot installed, select it in a new chat. Reconnect to change the permissions you approved.</p>
       <div class="endpoint">
         <span>BillyBot server address</span>
         <div class="address-row"><code id="billy-address">https://app.billybot.ai/api/mcp</code><button id="copy-address" type="button" hidden>Copy address</button></div>
@@ -68,7 +69,7 @@
       <ol>
         <li><a href="https://chatgpt.com/plugins">Open ChatGPT Plugins</a>, choose <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
         <li>Name it <strong>BillyBot</strong>, paste the address in the server URL field and choose <strong>OAuth</strong> for sign-in. Review ChatGPT’s notice, choose <strong>Create as a plugin</strong> and install it when prompted.</li>
-        <li>When Billy asks you to sign in, check the business name and choose what to share. Select <strong>Look up business records</strong> for bookings. In a new ChatGPT chat, select <strong>@BillyBot</strong> and ask <em>“What’s in my diary tomorrow?”</em></li>
+        <li>Sign in to Billy and check the business name. Choose just <strong>Use flooring tools</strong> for a <a href="#flooring">pack check</a>. Select <strong>@BillyBot</strong> in a new ChatGPT chat. For saved bookings, also allow <strong>Look up business records</strong> and ask <em>“What’s in my diary tomorrow?”</em></li>
       </ol>
       <details>
         <summary>Help connecting ChatGPT</summary>
@@ -82,12 +83,26 @@
         <li>In the Grok Bot desktop app, open <strong>Connect apps → Add a custom connector</strong>.</li>
         <li>Enter <strong>BillyBot</strong> as the name and select <strong>Remote HTTPS</strong>. Paste <code>https://app.billybot.ai/api/mcp</code>, choose <strong>Add plugin</strong>, then open BillyBot and select <strong>Connect</strong>.</li>
         <li>Check the business name and signed-in email on Billy’s approval page. Grok’s connector name is a label you choose. Billy uses the account shown on its own page. Grok’s requesting domain can appear as <strong>www.cursor.com</strong>.</li>
-        <li>Choose <strong>Look up business records</strong> for saved information, <strong>Ask Billy to do work</strong> to pass requests to Billy, or both. Under <strong>Share additional information</strong> you can include prices and finances, or messages and document contents. To give an older connection more access, connect again and choose it on Billy’s approval page.</li>
+        <li>For a <a href="#flooring">pack check</a>, choose just <strong>Use flooring tools</strong>. For saved work, choose <strong>Look up business records</strong>, <strong>Ask Billy to do work</strong>, or both. Share prices, finances or messages only if you need them.</li>
       </ol>
-      <p>Try <em>“Ask Billy which rooms are on my Oak Avenue drawing.”</em> Then ask <em>“Give me the job link for that drawing.”</em> Use a drawing name from your business. You can disconnect an assistant under <strong>Settings → Connected apps → Your AI assistants</strong>.</p>
+      <p>With business records enabled, try <em>“Ask Billy which rooms are on my Oak Avenue drawing.”</em> Then ask <em>“Give me the job link for that drawing.”</em> Use a drawing name from your business. You can disconnect an assistant under <strong>Settings → Connected apps → Your AI assistants</strong>.</p>
+    </section>
+    <section aria-labelledby="flooring">
+      <h2 id="flooring">Try a pack check</h2>
+      <p>Choose <strong>Use flooring tools</strong> on Billy’s approval page. Leave the other data permissions off. Try this example in your assistant.</p>
+      <div class="endpoint">
+        <p id="pack-request">Use Billy to check the UK pack size for Karndean Knight Tile KP99 gluedown. I have 31.8 m² to cover. Allow 5% waste, calculate whole packs and show the manufacturer source.</p>
+        <div class="address-row">
+          <button id="copy-pack" type="button" hidden>Copy pack request</button>
+          <span id="pack-status" role="status"></span>
+        </div>
+      </div>
+      <p>Ask <em>“Change just the waste to 10%.”</em> Check the code and source before ordering. Only include the details you need. This permission alone creates no saved Billy job or chat. Your assistant has its own history and data settings.</p>
+      <p><strong>Include my products</strong> adds your business’s product documents, sell rates and pack sizes. Reconnect to request new permissions. Check any previous connections too. You can review or revoke access in <a href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Connected apps</a>.</p>
+      <p>To ask Billy directly, <a href="https://app.billybot.ai/chat/companion">open Billy Companion on the web</a> with an office account. Use the temporary chat beside your job. Billy processes what you choose with an AI provider, which may retain data. Companion saves no job, file or chat history in Billy. Copy any work you want to keep before closing.</p>
     </section>
     <section>
-      <h2>What you can ask Billy to do</h2>
+      <h2>Working with saved BillyBot records</h2>
       <ul>
         <li><strong>Find where your fitters are working.</strong> Ask “Where are my fitters tomorrow?” Business records include work bookings, site addresses and crew assignments.</li>
         <li><strong>Look up a customer or job.</strong> Ask for a saved phone number, a job’s stage, or the rooms and flooring on a saved drawing.</li>
@@ -137,6 +152,7 @@
       });
     }
     enableCopy('billy-address', 'copy-address', 'copy-status', 'Address');
+    enableCopy('pack-request', 'copy-pack', 'pack-status', 'Pack request');
     enableCopy('quote-request', 'copy-quote', 'quote-status', 'Request');
   </script>
 </body>
