@@ -7,51 +7,91 @@
   <meta name="description" content="Choose a carpet cutting plan, a quote using your own rates, a floor plan API for your software or a connection to BillyBot from an AI assistant.">
   <link rel="canonical" href="https://billybot.ai/flooring-tools/">
   <link rel="alternate" type="application/json" href="https://billybot.ai/flooring-tools/offers.json" title="Available flooring tools, prices and access requirements">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <meta property="og:title" content="Cutting plans and flooring quotes">
   <meta property="og:description" content="Start with your measurements. Choose the tools for your business, your software or your AI assistant.">
   <meta property="og:url" content="https://billybot.ai/flooring-tools/">
   <meta property="og:type" content="website">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face{font-family:Inter;src:url('/fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
-    @font-face{font-family:Sora;src:url('/fonts/sora-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
-    *{box-sizing:border-box}
-    html{background:#0b0f1a;color:#f4f7ff;color-scheme:dark;scroll-padding-top:24px}
-    body{margin:0;font:1rem/1.58 Inter,system-ui,sans-serif}
-    header,main,footer{width:min(1080px,91%);margin:auto}
-    header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:23px;font-size:.9rem}
-    header{border-bottom:1px solid #293344}
-    a{color:#86d9ff;text-underline-offset:.2em}
-    a:focus-visible{outline:3px solid #fdb765;outline-offset:5px}
-    a:hover{text-decoration-thickness:2px}
-    .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 1.18rem Sora,system-ui,sans-serif}
-    .brand img{border-radius:9px}
-    h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.04em;margin:0;line-height:1.17}
-    h1{font-size:clamp(2.05rem,4.45vw,3.4rem);margin-block:clamp(32px,6vw,62px) 13px}
-    h2{font-size:clamp(1.5rem,2.6vw,1.85rem)}
-    h3{font-size:1.14rem;letter-spacing:-.03em}
-    p{margin:0;color:#bdc9de}
-    .lead{font-size:1.08rem;margin-bottom:32px;max-width:70ch}
-    .choose{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0 0 28px;font-weight:600;font-size:.93rem}
-    .choose a{padding-block:7px}
-    .example{font-weight:600;font-size:.93rem}
-    .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-    section{--accent:#aeb4ff;background:#131b2c;border:1px solid #2d394f;border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-    section+section{--accent:#78dbff}
-    .direct,.connected{display:flex;flex-direction:column;align-items:flex-start;gap:15px;padding:clamp(22px,3.1vw,32px)}
-    .top{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--accent);font-weight:700}
-    .top svg{width:92px;height:60px}
-    .price{color:#eff5ff;font-size:.94rem;margin-top:3px}
-    .price strong{font-size:1.22rem}
-    .start{display:inline-block;border-radius:9px;background:var(--accent);color:#091427;padding:12px 18px;font-weight:700;text-decoration:none}
-    .start:hover{background:#fff}
-    .connected{background:#101727;border-top:1px solid #2d394f;font-size:.95rem}
-    .connected p:last-of-type{margin-bottom:7px}
-    .connected a{margin-top:auto;color:var(--accent);font-weight:650}
-    .detail{margin-block:24px 32px;max-width:88ch;font-size:.94rem}
-    footer{border-top:1px solid #293344;color:#94a7c5;padding-bottom:40px}
-    footer nav{display:flex;gap:18px;flex-wrap:wrap}
-    @media(max-width:760px){.choices{grid-template-columns:1fr}header{font-size:.82rem;gap:12px}.lead{font-size:1rem;margin-bottom:24px}.top svg{width:78px;height:49px}}
+    @font-face{font-family:'Sora';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/sora-latin.woff2) format('woff2')}
+    @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}
+    :root{
+      --brand1:#2563EB;--cyan:#38BDF8;--accent1:#F97316;--accent2:#FB923C;
+      --text:#E6ECF9;--soft:#C3D0EA;--muted:#98A3B8;
+      --line:rgba(255,255,255,0.08);--line2:rgba(255,255,255,0.14);--radius:20px;--max:1160px;
+      --plans:#38BDF8;--office:#8EA2FF;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{color-scheme:dark;scroll-padding-top:96px}
+    html,body{color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0B0F1A 0%,#0F1526 40%,#0C1221 80%,#0B0F1A 100%);background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    :is(a,button):focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+    .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .btn{display:inline-block;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;font:800 15px/1.2 Sora,Inter,sans-serif;letter-spacing:-0.01em;padding:14px 24px;border-radius:999px;border:0;transition:transform .18s ease;text-align:center}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.ghost{background:rgba(255,255,255,0.04);border:1px solid var(--line2);color:var(--text)}
+    .btn.small{padding:10px 18px;font-size:14px}
+    @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+    header.site{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(13,17,28,0.92),rgba(13,17,28,0.6) 70%,rgba(13,17,28,0));backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;gap:28px}
+    .logo{display:flex;align-items:center;gap:12px;font:800 20px Sora,Inter}
+    .logo svg{width:34px;height:34px}
+    .nav-links{display:flex;gap:26px;margin-left:8px;font-weight:600;font-size:15px;color:var(--muted)}
+    .nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+    .nav-cta{margin-left:auto;display:flex;align-items:center;gap:18px}
+
+    .intro{padding:clamp(44px,7vw,80px) 0 clamp(28px,4vw,40px);max-width:760px}
+    h1{font:800 clamp(36px,5.6vw,58px)/1.05 Sora,Inter;letter-spacing:-1.5px}
+    .lede{color:#AFC3FF;font-size:clamp(17px,2vw,20px);margin-top:18px}
+
+    /* Two families (plans, office) by two ways in (yourself, from your own tools) */
+    .matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:auto auto auto;gap:18px 22px}
+    .family{display:contents}
+    .family-head{padding:6px 4px 0;border-top:2px solid var(--tone)}
+    .family-head h2{font:800 clamp(22px,2.6vw,28px)/1.2 Sora,Inter;letter-spacing:-0.5px;margin-top:14px}
+    .family-head p{color:var(--muted);font-size:15px;margin-top:4px}
+    .plans{--tone:var(--plans)}
+    .office{--tone:var(--office)}
+    .option{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,30px);border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.015))}
+    .option.own{background:linear-gradient(180deg,rgba(255,255,255,0.025),rgba(255,255,255,0.008));border-style:dashed;border-color:var(--line2)}
+    .option-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--tone)}
+    .option-top strong{font:700 15px Sora,Inter;letter-spacing:-0.01em}
+    .option-top svg{width:94px;height:60px;flex:none}
+    .option h3{font:700 22px/1.25 Sora,Inter;letter-spacing:-0.4px}
+    .who{color:var(--tone);font-size:14px;font-weight:600;margin-top:-8px}
+    .option p{color:var(--soft);font-size:15.5px}
+    .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-top:14px;border-top:1px solid var(--line)}
+    .option .price{color:var(--muted);font-size:14px}
+    .price strong{font:800 30px/1.1 Sora,Inter;letter-spacing:-0.8px;color:var(--text)}
+    .facts{list-style:none;display:grid;gap:6px;color:var(--soft);font-size:14.5px}
+    .facts li{position:relative;padding-left:20px}
+    .facts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--tone);opacity:.75}
+    .actions{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+    .example{color:var(--tone);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+    .example:hover{text-decoration-thickness:2px}
+
+    .already{margin:clamp(36px,5vw,56px) 0 clamp(48px,7vw,72px);padding:clamp(22px,3vw,30px);border-radius:var(--radius);border:1px solid var(--line);background:rgba(255,255,255,0.02);display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:10px 32px}
+    .already h2{font:800 22px/1.25 Sora,Inter;letter-spacing:-0.4px}
+    .already p{color:var(--soft);font-size:15.5px}
+    .already p+p{margin-top:10px}
+    .already a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+
+    footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:15px}
+    .footer-links{display:flex;gap:24px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+    .footer-links a{color:#64748B;font-size:14px}
+    .footer-links a:hover{color:var(--text)}
+
+    @media (max-width:860px){
+      .matrix{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}
+      .family-head{margin-top:18px}
+      .already{grid-template-columns:1fr}
+    }
+    @media (max-width:768px){.nav-links{display:none}.nav{gap:16px}.option-top svg{width:78px;height:50px}}
   </style>
   <script type="application/ld+json">
   {
@@ -69,74 +109,183 @@
   </script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="/"><img src="/apple-touch-icon.png" width="32" height="32" alt="">BillyBot</a>
-    <a href="/ai-assistants/">Connect an assistant</a>
-  </header>
-  <main>
-    <h1>Cutting plans and flooring quotes</h1>
-    <p class="lead">Start with a cutting plan or ask Billy to handle the job from quote to invoice. You can also connect your own software or AI assistant.</p>
-    <nav class="choose" aria-label="Choose where to work">
-      <a href="#cutting-plans">Standalone planner</a>
-      <a href="#api">Cutting plan API</a>
-      <a href="#flooring-quotes">BillyBot office</a>
-      <a href="#assistant">My AI assistant</a>
+
+<header class="site">
+  <div class="container nav">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="tbBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+        <circle cx="48" cy="66" r="16" fill="none" stroke="url(#tbBlue)" stroke-width="10"/>
+        <g fill="url(#tbBlue)">
+          <rect x="45" y="34" width="6" height="14" rx="3"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(45 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(90 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(135 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(180 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(225 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(270 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(315 48 66)"/>
+        </g>
+        <circle cx="48" cy="66" r="8" fill="#0B0F1A"/>
+        <path d="M20 52c0-15 12-26 28-26s26 10 28 24v8H20v-6z" fill="url(#tbBlue)" stroke="#1E3A8A" stroke-width="2"/>
+        <path d="M44 28h12a3 3 0 0 1 3 3v4H44z" fill="#1E3A8A"/>
+        <rect x="62" y="54" width="22" height="6" rx="3" fill="#1E3A8A"/>
+      </svg>
+      BillyBot™
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/#features">Features</a>
+      <a href="/#how">How it works</a>
+      <a href="/flooring-tools/" aria-current="page">Plans &amp; quotes</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
-    <div class="choices">
-      <section id="cutting-plans" aria-labelledby="cut">
-        <div class="direct">
-          <div class="top">FloorCut
-            <svg viewBox="0 0 94 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
-              <path d="M4 8h86v44H4zM3 3h88M3 1v4m88-4v4" opacity=".6"/>
-              <path d="M8 12h39v21H30v15H8z" fill="currentColor" fill-opacity=".19"/>
-              <path d="M51 12h35v36H34V37h17z" fill="currentColor" fill-opacity=".08"/>
-              <path d="M49 9v26H32v16" stroke-dasharray="2 3"/>
-            </svg>
-          </div>
-          <h2 id="cut">Plan the cuts</h2>
-          <p>Enter the bedroom and landing sizes, choose a carpet roll width and see what to order. Download the cutting plan as a PDF for the fitter.</p>
-          <a class="example" href="/cutting-plan-software/#example">See how two rooms fit on one roll →</a>
-          <p class="price"><strong>£35</strong> per named user per month<br>Unlimited plans for up to five users.</p>
-          <a class="start" href="https://floorcut.co.uk/plans/signup?utm_content=flooring-tools-cuts">Try FloorCut free for 14 days</a>
-        </div>
-        <div class="connected" id="api">
-          <h3>Need cuts in your own software?</h3>
-          <p>Send measurements to the floor plan API and get roll lengths and individual cuts back. You can also embed the plan editor.</p>
-          <p>Request a free test key by email. The default allowance is 100 calls a month, up to 60 a minute. Contact BillyBot for live access and pricing.</p>
-          <p><a href="/cutting-plan-software/#api">Try the sample API request</a></p>
-          <a href="https://app.billybot.ai/developers">Get a test key and see the API →</a>
-        </div>
-      </section>
-      <section id="flooring-quotes" aria-labelledby="quote">
-        <div class="direct">
-          <div class="top">BillyBot
-            <svg viewBox="0 0 94 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
-              <path d="M25 11h-6v44h40v-5" opacity=".6"/>
-              <path d="M27 4h30l9 9v35H27zM57 4v10h9" fill="currentColor" fill-opacity=".1"/>
-              <path d="M34 15h14M34 23h24M34 29h19M34 40h12"/>
-              <circle cx="67" cy="43" r="12" fill="#131b2c"/><path d="m61 43 4 4 8-9" stroke-width="2.3"/>
-            </svg>
-          </div>
-          <h2 id="quote">Quote and invoice the job</h2>
-          <p>Give Billy the room sizes and your rates. Ask him to price the work, change the hall to LVT and prepare an invoice for the agreed job.</p>
-          <a class="example" href="/flooring-quoting-software/#example">See what switching the hall to click LVT costs →</a>
-          <p class="price"><strong>£149</strong> per office seat per month + VAT<br>Fitters are free. Planning tools included.</p>
-          <a class="start" href="https://app.billybot.ai/auth/signup?utm_content=flooring-tools-quote" data-app-signup>Try BillyBot free for 14 days</a>
-        </div>
-        <div class="connected" id="assistant">
-          <h3>Already use an AI assistant?</h3>
-          <p>Eligible BillyBot owners can connect a compatible assistant at no extra subscription cost from BillyBot. To draft quotes, share business records, prices and finances and allow the assistant to ask Billy to do work.</p>
-          <p>Draft a first quote from a saved drawing and revise that connection’s open draft. Finish other revisions, issue the quote and invoice in Billy.</p>
-          <a href="/ai-assistants/">Connect your assistant to Billy →</a>
-        </div>
-      </section>
+    <div class="nav-cta">
+      <a class="btn ghost small" href="https://app.billybot.ai/auth/login" rel="noopener">Log in</a>
     </div>
-    <p class="detail">Already use BillyBot? You can <a href="/cutting-plan-software/">make cutting plans in Billy</a> without a second subscription. <a href="https://floorcut.co.uk/">FloorCut</a> is a separate planning account. For <a href="/flooring-quoting-software/">quotes</a>, invoices or the owner connection, choose BillyBot. You can start without connecting your inbox.</p>
-  </main>
-  <footer>
-    <span>BillyBot Ltd</span>
-    <nav aria-label="More information"><a href="/#pricing">Office pricing</a><a href="offers.json">Offers in JSON</a><a href="https://app.billybot.ai/api/embed/v1/openapi.json">OpenAPI</a><a href="/#contact">Contact</a></nav>
-  </footer>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro">
+    <h1>Cutting plans and flooring quotes</h1>
+    <p class="lede">Plan the cuts on their own, or let Billy handle the job from quote to invoice. Each also works from your own software or AI assistant.</p>
+  </div>
+
+  <div class="matrix">
+    <div class="family plans">
+      <div class="family-head">
+        <h2>Cutting plans</h2>
+        <p>Measurements in, roll lengths and cuts out.</p>
+      </div>
+
+      <article class="option" id="cutting-plans" aria-labelledby="cut">
+        <div class="option-top"><strong>FloorCut</strong>
+          <svg viewBox="0 0 94 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+            <path d="M4 8h86v44H4zM3 3h88M3 1v4m88-4v4" opacity=".6"/>
+            <path d="M8 12h39v21H30v15H8z" fill="currentColor" fill-opacity=".19"/>
+            <path d="M51 12h35v36H34V37h17z" fill="currentColor" fill-opacity=".08"/>
+            <path d="M49 9v26H32v16" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        <h3 id="cut">Plan the cuts</h3>
+        <p class="who">For planning on its own</p>
+        <p>Enter the bedroom and landing sizes, choose a carpet roll width and see what to order. Download the cutting plan as a PDF for the fitter.</p>
+        <p class="price"><strong>£35</strong> per named user per month</p>
+        <ul class="facts">
+          <li>Unlimited plans for up to five users</li>
+          <li>Free for 14 days</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="https://floorcut.co.uk/plans/signup?utm_content=flooring-tools-cuts">Try FloorCut free for 14 days</a>
+          <a class="example" href="/cutting-plan-software/#example">See how two rooms fit on one roll</a>
+        </div>
+      </article>
+
+      <article class="option own" id="api" aria-labelledby="api-title">
+        <div class="option-top"><strong>Floor plan API</strong>
+          <svg viewBox="0 0 94 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+            <path d="M16 8c-6 0-7 3-7 8v6c0 4-2 7-6 8 4 1 6 4 6 8v6c0 5 1 8 7 8M78 8c6 0 7 3 7 8v6c0 4 2 7 6 8-4 1-6 4-6 8v6c0 5-1 8-7 8" opacity=".6"/>
+            <path d="M24 14h46v32H24z" fill="currentColor" fill-opacity=".08"/>
+            <path d="M24 14h24v20H24z" fill="currentColor" fill-opacity=".19"/>
+            <path d="M48 14v32M48 30h22" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        <h3 id="api-title">Cuts in your own software</h3>
+        <p class="who">For developers and businesses with their own software</p>
+        <p>Send measurements to the floor plan API and get roll lengths and individual cuts back. You can also embed the plan editor.</p>
+        <p class="price"><strong>Free</strong> test key</p>
+        <ul class="facts">
+          <li>100 calls a month, up to 60 a minute</li>
+          <li>Contact BillyBot for live access and pricing</li>
+          <li>Plans only, with no quotes or invoices</li>
+        </ul>
+        <div class="actions">
+          <a class="btn ghost" href="https://app.billybot.ai/developers">Get a test key and see the API</a>
+          <a class="example" href="/cutting-plan-software/#api">Try the sample API request</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="family office">
+      <div class="family-head">
+        <h2>Quotes and office work</h2>
+        <p>Your rates in, quotes and invoices out.</p>
+      </div>
+
+      <article class="option" id="flooring-quotes" aria-labelledby="quote">
+        <div class="option-top"><strong>BillyBot</strong>
+          <svg viewBox="0 0 94 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+            <path d="M25 11h-6v44h40v-5" opacity=".6"/>
+            <path d="M27 4h30l9 9v35H27zM57 4v10h9" fill="currentColor" fill-opacity=".1"/>
+            <path d="M34 15h14M34 23h24M34 29h19M34 40h12"/>
+            <circle cx="67" cy="43" r="12" fill="#121a2c"/><path d="m61 43 4 4 8-9" stroke-width="2.3"/>
+          </svg>
+        </div>
+        <h3 id="quote">Quote and invoice the job</h3>
+        <p class="who">For flooring contractors and shops</p>
+        <p>Give Billy the room sizes and your rates. Ask him to price the work, change the hall to LVT and prepare an invoice for the agreed job.</p>
+        <p class="price"><strong>£149</strong> per office seat per month + VAT</p>
+        <ul class="facts">
+          <li>Fitters are free</li>
+          <li>Cutting plans included</li>
+          <li>Free for 14 days</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="https://app.billybot.ai/auth/signup?utm_content=flooring-tools-quote" data-app-signup>Try BillyBot free for 14 days</a>
+          <a class="example" href="/flooring-quoting-software/#example">See what switching the hall to click LVT costs</a>
+        </div>
+      </article>
+
+      <article class="option own" id="assistant" aria-labelledby="assistant-title">
+        <div class="option-top"><strong>BillyBot for AI assistants</strong>
+          <svg viewBox="0 0 94 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+            <path d="M9 9h40a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H27l-9 8v-8H9a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6z" fill="currentColor" fill-opacity=".08" opacity=".8"/>
+            <path d="M12 19h30M12 27h20"/>
+            <path d="M55 24h11" stroke-dasharray="2 3"/>
+            <path d="M68 12h16l6 6v30H68z" fill="currentColor" fill-opacity=".19"/>
+            <path d="M73 24h11M73 31h8"/>
+          </svg>
+        </div>
+        <h3 id="assistant-title">Start quotes from your AI assistant</h3>
+        <p class="who">For BillyBot owners who use ChatGPT, Grok or another assistant</p>
+        <p>Draft a first quote from a saved drawing and revise that connection’s open draft. Finish other revisions, issue the quote and invoice in Billy.</p>
+        <p class="price"><strong>Included</strong> with eligible BillyBot accounts</p>
+        <ul class="facts">
+          <li>No extra subscription from BillyBot</li>
+          <li>To draft quotes, share business records, prices and finances and allow the assistant to ask Billy to do work</li>
+        </ul>
+        <div class="actions">
+          <a class="btn ghost" href="/ai-assistants/">Connect your assistant to Billy</a>
+          <a class="example" href="/ai-assistants/#first-quote">See the first quote request</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <section class="already" aria-labelledby="already-title">
+    <h2 id="already-title">Already use BillyBot?</h2>
+    <div>
+      <p>You can <a href="/cutting-plan-software/">make cutting plans in Billy</a> without a second subscription. <a href="https://floorcut.co.uk/">FloorCut</a> is a separate planning account.</p>
+      <p>For <a href="/flooring-quoting-software/">quotes</a>, invoices or the owner connection, choose BillyBot. You can start without connecting your inbox.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year">2026</span> BillyBot™. All rights reserved.
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/#pricing">Office pricing</a>
+      <a href="offers.json">Offers in JSON</a>
+      <a href="https://app.billybot.ai/api/embed/v1/openapi.json">OpenAPI</a>
+      <a href="https://app.billybot.ai/terms">Terms</a>
+      <a href="https://app.billybot.ai/privacy">Privacy</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
   <script>
     // Retain incoming campaigns on Billy signups. The default content labels
     // distinguish the two trials, without attributing visits to a particular AI.
@@ -154,5 +303,6 @@
       signup.href = target.href;
     } catch {}
   </script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

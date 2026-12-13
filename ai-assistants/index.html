@@ -7,153 +7,435 @@
   <meta name="description" content="Connect your AI assistant to BillyBot. Ask Billy about flooring work, read bookings and drawings, review fitting moves and prepare quote drafts with the owner’s permission.">
   <link rel="canonical" href="https://billybot.ai/ai-assistants/">
   <link rel="alternate" type="application/json" href="/ai-assistants/server.json" title="BillyBot MCP server manifest">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <meta property="og:title" content="Connect your AI assistant to BillyBot">
-  <meta property="og:description" content="Use your flooring business’s saved drawings, measurements and prices from a compatible assistant.">
+  <meta property="og:description" content="Use Billy’s flooring tools from ChatGPT, Grok or another assistant, and share your business records only when you choose.">
   <meta property="og:url" content="https://billybot.ai/ai-assistants/">
   <meta property="og:type" content="article">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face{font-family:Inter;src:url('/fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
-    @font-face{font-family:Sora;src:url('/fonts/sora-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
-    *{box-sizing:border-box}
-    html{color-scheme:dark}
-    body{margin:0;background:#0b0f1a;color:#e9eef9;font:1rem/1.65 Inter,system-ui,sans-serif}
-    header,main,footer{max-width:780px;margin:auto;padding-inline:clamp(20px,5vw,45px)}
-    header{display:flex;align-items:center;justify-content:space-between;padding-block:20px;border-bottom:1px solid #293344}
-    a{color:#92c7ff;text-underline-offset:.18em}
-    :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:4px}
-    .brand{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:700 1.15rem Sora,system-ui,sans-serif}
-    .brand img{border-radius:8px}
-    h1,h2{font-family:Sora,system-ui,sans-serif;line-height:1.18;letter-spacing:-.045em}
-    h1{font-size:clamp(2rem,6vw,3.4rem);max-width:20ch;margin:clamp(35px,7vw,66px) 0 12px}
-    h2{font-size:clamp(1.25rem,3vw,1.6rem);margin:0 0 12px}
-    p{margin:0 0 12px;color:#c6d2e3}
-    .lead{font-size:1.1rem}
-    .assistants{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 32px}
-    .assistants a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #354359;border-radius:8px;background:#141e2d;color:#ebf4ff;text-decoration:none;font-weight:600}
-    .assistants a:hover{border-color:#92c7ff}
-    .endpoint{margin:13px 0 16px;padding:12px 16px;background:#141e2d;border:1px solid #354359;border-radius:10px}
-    .endpoint span{display:block;color:#b3c4d9;font-size:.8rem;font-weight:650}
-    .address-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-    .address-row button{padding:6px 12px;border:1px solid #59667a;border-radius:7px;background:transparent;color:#def0ff;font:inherit;cursor:pointer}
-    code{overflow-wrap:anywhere;font-size:.96em;color:#def0ff}
-    section{border-top:1px solid #293344;padding:25px 0 15px}
-    ol,ul{margin:0 0 12px;padding-left:1.3em} li+li{margin-top:.5em}
-    footer{border-top:1px solid #293344;padding-block:20px 35px}
+    @font-face{font-family:'Sora';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/sora-latin.woff2) format('woff2')}
+    @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}
+    :root{
+      --brand1:#2563EB;--cyan:#38BDF8;--accent1:#F97316;--accent2:#FB923C;
+      --bg:#0B0F1A;--bg2:#0F1526;--text:#E6ECF9;--soft:#C3D0EA;--muted:#98A3B8;
+      --line:rgba(255,255,255,0.08);--line2:rgba(255,255,255,0.14);--radius:20px;--max:1160px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{color-scheme:dark;scroll-padding-top:96px}
+    html,body{color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0B0F1A 0%,#0F1526 40%,#0C1221 80%,#0B0F1A 100%);background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    :is(a,button,summary):focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+    img{max-width:100%;display:block}
+    code{font:0.92em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#DDEBFF;overflow-wrap:anywhere}
+    .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .glass{background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.015));border:1px solid var(--line);border-radius:var(--radius)}
+    .btn{display:inline-block;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;font:800 15px/1.2 Sora,Inter,sans-serif;letter-spacing:-0.01em;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;transition:transform .18s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.ghost{background:rgba(255,255,255,0.04);border:1px solid var(--line2);color:var(--text)}
+    .btn.small{padding:10px 18px;font-size:14px}
+    .link{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+    @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+    /* Header (shared with the other product pages) */
+    header.site{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(13,17,28,0.92),rgba(13,17,28,0.6) 70%,rgba(13,17,28,0));backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;gap:28px}
+    .logo{display:flex;align-items:center;gap:12px;font:800 20px Sora,Inter}
+    .logo svg{width:34px;height:34px}
+    .nav-links{display:flex;gap:26px;margin-left:8px;font-weight:600;font-size:15px;color:var(--muted)}
+    .nav-links a:hover,.login-link:hover{color:var(--text)}
+    .nav-cta{margin-left:auto;display:flex;align-items:center;gap:18px}
+    .login-link{font-weight:600;font-size:15px;color:var(--muted)}
+
+    /* Hero: the promise beside a real pack check */
+    .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(44px,7vw,84px) 0 clamp(40px,6vw,64px)}
+    h1{font:800 clamp(36px,5.6vw,60px)/1.04 Sora,Inter;letter-spacing:-1.5px}
+    .lede{color:#AFC3FF;font-size:clamp(17px,2vw,20px);margin-top:20px;max-width:34em}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .note{color:var(--muted);font-size:14px;margin-top:16px;max-width:36em}
+    .exchange{padding:clamp(20px,3vw,28px)}
+    .exchange h2{font:700 15px Sora,Inter;color:var(--muted);letter-spacing:-0.01em;margin-bottom:14px}
+    .ask{position:relative;padding:14px 16px;border-radius:16px 16px 16px 4px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);color:var(--text);font-size:15px}
+    .ask small,.result small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:4px}
+    .result{margin-top:14px;padding:16px;border-radius:16px;background:rgba(11,15,26,0.55);border:1px solid var(--line)}
+    .product{color:var(--soft);font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+    .product strong{color:var(--text)}
+    .packs{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;padding-top:12px}
+    .packs dt{color:var(--soft);font-size:14px}
+    .packs dd{font:800 22px/1.25 Sora,Inter;letter-spacing:-0.5px;text-align:right;white-space:nowrap}
+    .packs dd span{font:600 13px Inter;color:var(--muted);letter-spacing:0}
+    .then{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);color:var(--muted);font-size:13px}
+    .exchange .fine{color:var(--muted);font-size:13px;margin-top:14px}
+
+    /* Sections */
+    section.block,main>section{padding:clamp(48px,7vw,72px) 0}
+    .section-title{font:800 clamp(26px,3.6vw,38px)/1.15 Sora,Inter;letter-spacing:-0.5px}
+    .section-sub{color:var(--muted);font-size:17px;margin-top:12px;max-width:44em}
+    .section-head{margin-bottom:32px}
+
+    /* Permission ladder */
+    .ladder{list-style:none;display:grid;gap:12px}
+    .rung{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,0.9fr);gap:8px 28px;align-items:start;padding:22px 24px}
+    .rung h3{font:700 18px/1.3 Sora,Inter;letter-spacing:-0.3px}
+    .rung .level{display:flex;gap:4px;margin-top:10px}
+    .rung .level i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,0.1)}
+    .rung .level i.on{background:linear-gradient(90deg,var(--brand1),var(--cyan))}
+    .rung p{color:var(--soft);font-size:15px}
+    .rung .extra{margin-top:8px;color:var(--muted);font-size:14px}
+    .rung .extra strong{color:var(--soft)}
+    .try{color:var(--muted);font-size:14px}
+    .try q{display:block;color:var(--text);font-style:italic;margin-top:4px}
+    .try q::before,.try q::after{content:none}
+    .rung.base{border-color:rgba(56,189,248,0.35);background:linear-gradient(180deg,rgba(56,189,248,0.07),rgba(56,189,248,0.02))}
+    .ladder-note{color:var(--muted);font-size:14px;margin-top:16px}
+
+    /* Connect: one address, then the steps for your assistant */
+    .address{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 22px;margin-bottom:22px}
+    .address .label{color:var(--muted);font-size:13px;font-weight:700;width:100%}
+    .address code{font-size:clamp(15px,2.2vw,19px);color:#fff;flex:1;min-width:0}
+    .status{color:var(--muted);font-size:13px;min-height:1.2em}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .tabs[hidden]{display:none}
+    .tabs button{font:700 15px Sora,Inter;color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid var(--line2);border-radius:999px;padding:10px 18px;cursor:pointer}
+    .tabs button[aria-selected="true"]{color:#0B0F1A;background:linear-gradient(135deg,#7DD3FC,var(--cyan));border-color:transparent}
+    .setups{display:grid;gap:16px}
+    .setups>section{padding:clamp(22px,3vw,30px);background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.015));border:1px solid var(--line);border-radius:var(--radius)}
+    .setups>section>h3{font:700 22px Sora,Inter;letter-spacing:-0.4px;margin-bottom:14px}
+    .tabbed .setups>section>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .setups ol{list-style:none;counter-reset:step;display:grid;gap:14px}
+    .setups ol>li{position:relative;padding-left:46px;color:var(--soft);counter-increment:step}
+    .setups ol>li::before{content:counter(step);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 15px Sora,Inter;color:#fff;background:linear-gradient(135deg,var(--brand1),var(--cyan))}
+    .setups strong{color:var(--text)}
+    .setups p{color:var(--soft);margin-top:14px}
+    .setups a,.block a:not(.btn),.prose a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+    details.help{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,0.02)}
+    details.help summary{cursor:pointer;padding:14px 18px;font:600 15px Sora,Inter;color:var(--text)}
+    details.help p{padding:0 18px 4px;font-size:15px}
+    details.help p:last-child{padding-bottom:16px}
+
+    /* Try it */
+    .tryout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+    .prompt{padding:20px 22px;margin:18px 0}
+    .prompt>p:first-child{font-size:17px;color:var(--text);font-style:italic}
+    .prompt .copy-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .copy{font:700 14px Sora,Inter;color:var(--text);background:rgba(255,255,255,0.05);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;cursor:pointer}
+    .copy:hover{border-color:var(--cyan)}
+    .prose p{color:var(--soft);margin-top:14px;font-size:16px}
+    .prose p.small{font-size:14px;color:var(--muted)}
+    .uses{list-style:none;display:grid;gap:12px;margin-top:8px}
+    .uses li{padding:18px 20px;color:var(--soft);font-size:15px}
+    .uses li strong{display:block;color:var(--text);font:700 16px Sora,Inter;margin-bottom:4px}
+    .uses .needs{display:block;margin-top:8px;color:var(--muted);font-size:13px}
+    #first-quote{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:8px 32px;align-items:start;padding:clamp(22px,3vw,32px);margin-top:28px;border-color:rgba(249,115,22,0.35);background:linear-gradient(180deg,rgba(249,115,22,0.07),rgba(249,115,22,0.015))}
+    #first-quote h3{font:800 22px Sora,Inter;letter-spacing:-0.4px}
+    #first-quote p{color:var(--soft);margin-top:10px}
+    #first-quote .prompt{background:rgba(11,15,26,0.5);margin-top:0}
+
+    /* Control */
+    .control{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .control li{padding:22px 20px}
+    .control li>strong{display:block;font:700 17px/1.3 Sora,Inter;margin-bottom:8px}
+    .control span strong{color:var(--soft)}
+    .control span{color:var(--muted);font-size:14.5px}
+
+    footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:15px}
+    .footer-links{display:flex;gap:24px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+    .footer-links a{color:#64748B;font-size:14px}
+    .footer-links a:hover{color:var(--text)}
+
+    @media (max-width:1024px){.rung{grid-template-columns:180px minmax(0,1fr)}.rung .try{grid-column:2}.control{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:860px){.hero,.tryout,#first-quote{grid-template-columns:1fr}}
+    @media (max-width:768px){.nav-links,.login-link{display:none}.rung{grid-template-columns:1fr}.rung .try{grid-column:auto}.control{grid-template-columns:1fr}.nav{gap:16px}}
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="/"><img src="/apple-touch-icon.png" width="32" height="32" alt="">BillyBot</a>
-    <a href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Open Billy settings</a>
-  </header>
-  <main>
-    <h1>Connect your AI assistant to BillyBot</h1>
-    <p class="lead">Check packs, cuts and manufacturer guides from your own assistant. You can use Billy’s flooring tools without giving it access to your jobs, emails or price list.</p>
-    <p>Eligible BillyBot owners can connect an assistant as part of their subscription. <a href="/flooring-quoting-software/#assistant">See how to start a quote from a saved drawing</a> or <a href="/flooring-tools/">compare the four options</a>.</p>
-    <nav class="assistants" aria-label="Choose your assistant">
-      <a href="#chatgpt">ChatGPT</a>
-      <a href="#grok">Grok Bot</a>
-      <a href="#other">Another assistant</a>
-      <a href="#flooring">Try a pack check</a>
-      <a href="#first-quote">Try a first quote</a>
+
+<header class="site">
+  <div class="container nav">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="tbBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+        <circle cx="48" cy="66" r="16" fill="none" stroke="url(#tbBlue)" stroke-width="10"/>
+        <g fill="url(#tbBlue)">
+          <rect x="45" y="34" width="6" height="14" rx="3"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(45 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(90 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(135 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(180 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(225 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(270 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(315 48 66)"/>
+        </g>
+        <circle cx="48" cy="66" r="8" fill="#0B0F1A"/>
+        <path d="M20 52c0-15 12-26 28-26s26 10 28 24v8H20v-6z" fill="url(#tbBlue)" stroke="#1E3A8A" stroke-width="2"/>
+        <path d="M44 28h12a3 3 0 0 1 3 3v4H44z" fill="#1E3A8A"/>
+        <rect x="62" y="54" width="22" height="6" rx="3" fill="#1E3A8A"/>
+      </svg>
+      BillyBot™
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/#features">Features</a>
+      <a href="/#how">How it works</a>
+      <a href="/flooring-tools/">Plans &amp; quotes</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
-    <section aria-labelledby="chatgpt">
-      <h2 id="chatgpt">ChatGPT</h2>
-      <p>For a first connection, copy Billy’s address below. If you already have BillyBot installed, select it in a new chat. Reconnect to change the permissions you approved.</p>
-      <div class="endpoint">
-        <span>BillyBot server address</span>
-        <div class="address-row"><code id="billy-address">https://app.billybot.ai/api/mcp</code><button id="copy-address" type="button" hidden>Copy address</button></div>
-        <span id="copy-status" role="status"></span>
+    <div class="nav-cta">
+      <a class="login-link" href="https://app.billybot.ai/auth/signup">Start free trial</a>
+      <a class="btn small" href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Open Billy settings</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div>
+      <h1>Use Billy from your AI assistant</h1>
+      <p class="lede">Check packs, cuts and manufacturer guides from ChatGPT, Grok or another assistant. Billy’s flooring tools work without access to your jobs, emails or price list, and you share more only when you choose.</p>
+      <div class="cta-row">
+        <a class="btn" href="#connect">Connect your assistant</a>
+        <a class="btn ghost" href="#flooring">Try a pack check</a>
       </div>
-      <ol>
-        <li><a href="https://chatgpt.com/plugins">Open ChatGPT Plugins</a>, choose <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
-        <li>Name it <strong>BillyBot</strong>, paste the address in the server URL field and choose <strong>OAuth</strong> for sign-in. Review ChatGPT’s notice, choose <strong>Create as a plugin</strong> and install it when prompted.</li>
-        <li>Sign in to Billy and check the business name. Choose just <strong>Use flooring tools</strong> for a <a href="#flooring">pack check</a>. Select <strong>@BillyBot</strong> in a new ChatGPT chat. For saved bookings, also allow <strong>Look up business records</strong> and ask <em>“What’s in my diary tomorrow?”</em></li>
-      </ol>
-      <details>
-        <summary>Help connecting ChatGPT</summary>
-        <p>ChatGPT treats an address pasted into a conversation as a message. The server URL field in Plugins starts the connection. If the option is missing, check whether your ChatGPT account or workspace permits custom servers. <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT setup and workspace permissions</a></p>
-        <p>For an installed BillyBot plugin, open its details and the gear beside <strong>Billybot</strong> under <strong>MCP servers</strong> to manage sign-in. If Billy shows another business, cancel and sign in to the one you want. You can check access or disconnect under <strong>Settings → Connected apps → Your AI assistants</strong> in Billy.</p>
-      </details>
-    </section>
-    <section aria-labelledby="grok">
-      <h2 id="grok">Grok Bot</h2>
-      <ol>
-        <li>In the Grok Bot desktop app, open <strong>Connect apps → Add a custom connector</strong>.</li>
-        <li>Enter <strong>BillyBot</strong> as the name and select <strong>Remote HTTPS</strong>. Paste <code>https://app.billybot.ai/api/mcp</code>, choose <strong>Add plugin</strong>, then open BillyBot and select <strong>Connect</strong>.</li>
-        <li>Check the business name and signed-in email on Billy’s approval page. Grok’s connector name is a label you choose. Billy uses the account shown on its own page. Grok’s requesting domain can appear as <strong>www.cursor.com</strong>.</li>
-        <li>For a <a href="#flooring">pack check</a>, choose just <strong>Use flooring tools</strong>. For saved work, choose <strong>Look up business records</strong>, <strong>Ask Billy to do work</strong>, or both. Share prices, finances or messages only if you need them.</li>
-      </ol>
-      <p>With business records enabled, try <em>“Ask Billy which rooms are on my Oak Avenue drawing.”</em> Then ask <em>“Give me the job link for that drawing.”</em> Use a drawing name from your business. You can disconnect an assistant under <strong>Settings → Connected apps → Your AI assistants</strong>.</p>
-    </section>
+      <p class="note">Eligible BillyBot owners can connect an assistant as part of their subscription. <a class="link" href="/flooring-quoting-software/#assistant">Start a quote from a saved drawing</a> or <a class="link" href="/flooring-tools/">compare the four options</a>.</p>
+    </div>
+    <figure class="glass exchange" aria-labelledby="example-title">
+      <h2 id="example-title">Example pack check</h2>
+      <p class="ask"><small>You ask</small>Check the UK pack size for Karndean Knight Tile KP99 gluedown. I have 31.8 m² to cover. Allow 5% waste.</p>
+      <div class="result">
+        <small>Billy’s flooring tools return</small>
+        <p class="product"><strong>Knight Tile KP99 Lime Washed Oak, gluedown</strong><br>3.345 m² a pack, from Karndean’s UK product page</p>
+        <dl class="packs"><dt>31.8 m² + 5% waste = 33.39 m²</dt><dd>10 <span>packs</span></dd></dl>
+        <p class="then">You ask: “Change just the waste to 10%.”</p>
+        <dl class="packs"><dt>31.8 m² + 10% waste = 34.98 m²</dt><dd>11 <span>packs</span></dd></dl>
+      </div>
+      <p class="fine">Only <strong>Use flooring tools</strong> is needed. Check the code and source before ordering.</p>
+    </figure>
+  </div>
+
+  <section aria-labelledby="permissions-title" id="permissions">
+    <div class="section-head">
+      <h2 class="section-title" id="permissions-title">Choose what Billy shares</h2>
+      <p class="section-sub">When your assistant connects, Billy shows you these permissions on his own page, signed in as you. Tick only what you need. You can change them by reconnecting.</p>
+    </div>
+    <ol class="ladder">
+      <li class="glass rung base">
+        <div><h3>Use flooring tools</h3><div class="level" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+        <div>
+          <p>Quantities, cuts, totals and manufacturer guides. On its own this shares nothing from your business and creates no saved jobs or chats in Billy.</p>
+          <p class="extra"><strong>Include my products</strong> adds your product list, sell rates, pack sizes and confirmed product documents.</p>
+        </div>
+        <p class="try">Try<q>How many packs of KP99 for 31.8 m² with 5% waste?</q></p>
+      </li>
+      <li class="glass rung">
+        <div><h3>Look up business records</h3><div class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+        <div><p>Customers, products, jobs, saved drawings and work bookings, including site addresses and crew assignments.</p></div>
+        <p class="try">Try<q>What’s in my diary tomorrow?</q></p>
+      </li>
+      <li class="glass rung">
+        <div><h3>Ask Billy to do work</h3><div class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        <div><p>Send requests and follow-ups to Billy in your own words. He handles supported changes and asks for your approval when needed, for example through a review link before a fitting moves.</p></div>
+        <p class="try">Try<q>Move the Oak Avenue fitting to Thursday.</q></p>
+      </li>
+      <li class="glass rung">
+        <div><h3>Prices, finances, messages and documents</h3><div class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+        <div><p>Folded away on Billy’s page and off unless you tick them. Prices and finances share buying and selling prices, quotes, invoices, balances and reports. Messages and document contents share business correspondence and shareable documents, which can include prices and personal details.</p></div>
+        <p class="try">Try<q>What’s still outstanding on the Hughes job?</q></p>
+      </li>
+    </ol>
+    <p class="ladder-note"><strong>Stay connected</strong> keeps a connection for up to 90 days, so you don’t sign in each time. Staff and standalone FloorCut accounts cannot authorise a connection.</p>
+  </section>
+
+  <section aria-labelledby="connect-title" id="connect">
+    <div class="section-head">
+      <h2 class="section-title" id="connect-title">Connect your assistant</h2>
+      <p class="section-sub">Add Billy’s address to your assistant once. It opens Billy’s sign-in, where you check the business and choose permissions.</p>
+    </div>
+    <div class="glass address">
+      <p class="label">Billy’s address</p>
+      <code id="billy-address">https://app.billybot.ai/api/mcp</code>
+      <button class="copy" id="copy-address" type="button" hidden>Copy address</button>
+      <span class="status" id="copy-status" role="status"></span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Your assistant" hidden>
+      <button type="button" role="tab" data-panel="chatgpt">ChatGPT</button>
+      <button type="button" role="tab" data-panel="grok">Grok Bot</button>
+      <button type="button" role="tab" data-panel="other">Another assistant</button>
+    </div>
+    <div class="setups">
+      <section aria-labelledby="chatgpt">
+        <h3 id="chatgpt">ChatGPT</h3>
+        <ol>
+          <li><a href="https://chatgpt.com/plugins">Open ChatGPT Plugins</a>, choose <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+          <li>Name it <strong>BillyBot</strong>, paste the address in the server URL field and choose <strong>OAuth</strong> for sign-in. Review ChatGPT’s notice, choose <strong>Create as a plugin</strong> and install it when prompted.</li>
+          <li>Sign in to Billy and check the business name. Choose just <strong>Use flooring tools</strong> for a <a href="#flooring">pack check</a>. Select <strong>@BillyBot</strong> in a new ChatGPT chat. For saved bookings, also allow <strong>Look up business records</strong> and ask <em>“What’s in my diary tomorrow?”</em></li>
+        </ol>
+        <p>Already installed? Select BillyBot in a new chat. Reconnect to change the permissions you approved.</p>
+        <details class="help">
+          <summary>Help connecting ChatGPT</summary>
+          <p>ChatGPT treats an address pasted into a conversation as a message. The server URL field in Plugins starts the connection. If the option is missing, check whether your ChatGPT account or workspace permits custom servers. <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT setup and workspace permissions</a></p>
+          <p>For an installed BillyBot plugin, open its details and the gear beside <strong>Billybot</strong> under <strong>MCP servers</strong> to manage sign-in. If Billy shows another business, cancel and sign in to the one you want. You can check access or disconnect under <strong>Settings → Connected apps → Your AI assistants</strong> in Billy.</p>
+        </details>
+      </section>
+      <section aria-labelledby="grok">
+        <h3 id="grok">Grok Bot</h3>
+        <ol>
+          <li>In the Grok Bot desktop app, open <strong>Connect apps → Add a custom connector</strong>.</li>
+          <li>Enter <strong>BillyBot</strong> as the name and select <strong>Remote HTTPS</strong>. Paste <code>https://app.billybot.ai/api/mcp</code>, choose <strong>Add plugin</strong>, then open BillyBot and select <strong>Connect</strong>.</li>
+          <li>Check the business name and signed-in email on Billy’s approval page. Grok’s connector name is a label you choose. Billy uses the account shown on its own page. Grok’s requesting domain can appear as <strong>www.cursor.com</strong>.</li>
+          <li>For a <a href="#flooring">pack check</a>, choose just <strong>Use flooring tools</strong>. For saved work, choose <strong>Look up business records</strong>, <strong>Ask Billy to do work</strong>, or both. Share prices, finances or messages only if you need them.</li>
+        </ol>
+        <p>With business records enabled, try <em>“Ask Billy which rooms are on my Oak Avenue drawing.”</em> Then ask <em>“Give me the job link for that drawing.”</em> Use a drawing name from your business.</p>
+      </section>
+      <section aria-labelledby="other">
+        <h3 id="other">Another assistant</h3>
+        <p>If your assistant supports setup by chat, ask <em>“Connect my BillyBot account using https://app.billybot.ai/api/mcp and open Billy’s sign-in so I can choose permissions.”</em> Otherwise, paste the address in its custom connector settings and select OAuth.</p>
+        <p>Clients that support remote MCP over Streamable HTTP and OAuth can use the same address. A signed-in owner of an eligible BillyBot business approves access, including when the business has a team. Each connection belongs to that business. Staff and standalone FloorCut accounts cannot authorise the connector.</p>
+        <p>Find BillyBot in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Profitfloorcoverings-wq%2Fbillybot-flooring/versions/latest">official MCP Registry</a> or read Billy’s <a href="https://app.billybot.ai/.well-known/oauth-protected-resource/api/mcp">public connection metadata</a>. After sign-in, the assistant can list the tools the owner has approved. New to Billy? <a href="https://app.billybot.ai/auth/signup">Set up your BillyBot account</a>.</p>
+      </section>
+    </div>
+  </section>
+
+  <div class="tryout">
     <section aria-labelledby="flooring">
-      <h2 id="flooring">Try a pack check</h2>
-      <p>Choose <strong>Use flooring tools</strong> on Billy’s approval page. Leave the other data permissions off. Try this example in your assistant.</p>
-      <div class="endpoint">
+      <h2 class="section-title" id="flooring">Try a pack check</h2>
+      <div class="prose">
+        <p>Choose <strong>Use flooring tools</strong> on Billy’s approval page and leave the other data permissions off. Then try this in your assistant:</p>
+      </div>
+      <div class="glass prompt">
         <p id="pack-request">Use Billy to check the UK pack size for Karndean Knight Tile KP99 gluedown. I have 31.8 m² to cover. Allow 5% waste, calculate whole packs and show the manufacturer source.</p>
-        <div class="address-row">
-          <button id="copy-pack" type="button" hidden>Copy pack request</button>
-          <span id="pack-status" role="status"></span>
+        <div class="copy-row">
+          <button class="copy" id="copy-pack" type="button" hidden>Copy pack request</button>
+          <span class="status" id="pack-status" role="status"></span>
         </div>
       </div>
-      <p>Ask <em>“Change just the waste to 10%.”</em> Check the code and source before ordering. Only include the details you need. This permission alone creates no saved Billy job or chat. Your assistant has its own history and data settings.</p>
-      <p><strong>Include my products</strong> adds your business’s product documents, sell rates and pack sizes. Reconnect to request new permissions. Check any previous connections too. You can review or revoke access in <a href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Connected apps</a>.</p>
-      <p>To ask Billy directly, <a href="https://app.billybot.ai/chat/companion">open Billy Companion on the web</a> with an office account. Use the temporary chat beside your job. Billy processes what you choose with an AI provider, which may retain data. Companion saves no job, file or chat history in Billy. Copy any work you want to keep before closing.</p>
+      <div class="prose">
+        <p>Then ask <em>“Change just the waste to 10%.”</em> Check the code and source before ordering, and only include the details you need. This permission alone creates no saved Billy job or chat. Your assistant has its own history and data settings.</p>
+        <p><strong>Include my products</strong> adds your business’s product documents, sell rates and pack sizes. Reconnect to request new permissions, and check any previous connections too. You can review or revoke access in <a href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Connected apps</a>.</p>
+        <p class="small">Prefer to ask Billy directly? <a href="https://app.billybot.ai/chat/companion">Open Billy Companion on the web</a> with an office account and use the temporary chat beside your job. Billy processes what you choose with an AI provider, which may retain data. Companion saves no job, file or chat history in Billy, so copy any work you want to keep before closing.</p>
+      </div>
     </section>
-    <section>
-      <h2>Working with saved BillyBot records</h2>
-      <ul>
-        <li><strong>Find where your fitters are working.</strong> Ask “Where are my fitters tomorrow?” Business records include work bookings, site addresses and crew assignments.</li>
-        <li><strong>Look up a customer or job.</strong> Ask for a saved phone number, a job’s stage, or the rooms and flooring on a saved drawing.</li>
-        <li><strong>Check costs and balances.</strong> With prices and finances enabled, ask for a supplier price, an outstanding balance or a sales report.</li>
-        <li><strong>Find job correspondence and files.</strong> With messages and document contents enabled, ask for the job’s saved emails, plans or shareable paperwork.</li>
-        <li><strong>Ask Billy to do work.</strong> Tell Billy what you need in your own words and follow up in the same conversation. For example, ask Billy to move a confirmed fitting, then open his review link to approve the new date. For a quote from a drawing, also share business records and prices and finances.</li>
+
+    <div>
+      <h2 class="section-title">With your saved records</h2>
+      <ul class="uses">
+        <li class="glass"><strong>Find where your fitters are working</strong>Ask “Where are my fitters tomorrow?” Business records include work bookings, site addresses and crew assignments.<span class="needs">Needs business records</span></li>
+        <li class="glass"><strong>Look up a customer or job</strong>Ask for a saved phone number, a job’s stage, or the rooms and flooring on a saved drawing.<span class="needs">Needs business records</span></li>
+        <li class="glass"><strong>Check costs and balances</strong>Ask for a supplier price, an outstanding balance or a sales report.<span class="needs">Needs prices and finances</span></li>
+        <li class="glass"><strong>Find job correspondence and files</strong>Ask for the job’s saved emails, plans or shareable paperwork.<span class="needs">Needs messages and document contents</span></li>
       </ul>
-      <div class="endpoint" id="first-quote">
-        <h2>Try a first quote</h2>
-        <p>Once connected, use the name of a drawing saved in BillyBot. Check that you’ve shared business records, prices and finances, and allowed your assistant to ask Billy to do work.</p>
-        <div class="address-row">
-          <p id="quote-request">Use my saved lounge and hall drawing and my business rates. Prepare a quote for review and flag any missing sizes or rates.</p>
-          <button id="copy-quote" type="button" hidden>Copy request</button>
-          <span id="quote-status" role="status"></span>
+    </div>
+  </div>
+
+  <div class="glass" id="first-quote">
+    <div>
+      <h3>Try a first quote</h3>
+      <p>Once connected, use the name of a drawing saved in BillyBot. Check that you’ve shared business records, prices and finances, and allowed your assistant to ask Billy to do work.</p>
+    </div>
+    <div>
+      <div class="glass prompt">
+        <p id="quote-request">Use my saved lounge and hall drawing and my business rates. Prepare a quote for review and flag any missing sizes or rates.</p>
+        <div class="copy-row">
+          <button class="copy" id="copy-quote" type="button" hidden>Copy request</button>
+          <span class="status" id="quote-status" role="status"></span>
         </div>
       </div>
       <p>You can change that connection’s open draft. Continue in Billy for other revisions, issuing quotes and invoicing.</p>
-      <p>You can review or disconnect each assistant under <strong>Settings → Connected apps</strong>. Existing connections keep the access you approved.</p>
-    </section>
-    <section aria-labelledby="other">
-      <h2 id="other">Another assistant</h2>
-      <div class="endpoint"><span>Remote MCP server address</span><code>https://app.billybot.ai/api/mcp</code></div>
-      <p>If your assistant supports setup by chat, ask <em>“Connect my BillyBot account using https://app.billybot.ai/api/mcp and open Billy’s sign-in so I can choose permissions.”</em> Otherwise, paste the address in its custom connector settings and select OAuth.</p>
-      <p>Clients that support remote MCP over Streamable HTTP and OAuth can use the same address. A signed-in owner of an eligible BillyBot business approves access, including when the business has a team. Each connection belongs to that business. Staff and standalone FloorCut accounts cannot authorise the connector.</p>
-      <p>Find BillyBot in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Profitfloorcoverings-wq%2Fbillybot-flooring/versions/latest">official MCP Registry</a> or read Billy’s <a href="https://app.billybot.ai/.well-known/oauth-protected-resource/api/mcp">public connection metadata</a>. After sign-in, the assistant can list the tools the owner has approved. New to Billy? <a href="https://app.billybot.ai/auth/signup">Set up your BillyBot account</a>.</p>
-    </section>
-  </main>
-  <footer>BillyBot Ltd · <a href="/#contact">Contact support</a> · <a href="/resources/">Resources</a> · <a href="https://app.billybot.ai/terms">Terms</a> · <a href="https://app.billybot.ai/privacy">Privacy</a></footer>
-  <script>
-    function enableCopy(sourceId, buttonId, statusId, label) {
-      const source = document.getElementById(sourceId);
-      const button = document.getElementById(buttonId);
-      const status = document.getElementById(statusId);
-      button.hidden = false;
-      button.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(source.textContent);
-          status.textContent = label + ' copied.';
-        } catch {
-          const range = document.createRange();
-          range.selectNodeContents(source);
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-          status.textContent = label + ' selected. Use your device’s Copy command.';
-        }
+    </div>
+  </div>
+
+  <section aria-labelledby="control-title">
+    <div class="section-head">
+      <h2 class="section-title" id="control-title">You stay in control</h2>
+    </div>
+    <ul class="control">
+      <li class="glass"><strong>You approve each connection</strong><span>On Billy’s own page, signed in as the owner, with the business name shown before you allow anything.</span></li>
+      <li class="glass"><strong>Sends and accounting stay with you</strong><span>You control customer sends and accounting, as you do in Billy. Changes such as a fitting move wait for your approval.</span></li>
+      <li class="glass"><strong>Saved work stays in Billy</strong><span>Office permissions can create saved work in Billy, such as a quote draft. Flooring tools on their own create none.</span></li>
+      <li class="glass"><strong>Disconnect any time</strong><span>Under <strong>Settings → Connected apps → Your AI assistants</strong>. Disconnecting stops the assistant’s access. Existing connections keep the access you approved.</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year">2026</span> BillyBot™. All rights reserved.
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/flooring-tools/">Plans &amp; quotes</a>
+      <a href="/flooring-quoting-software/">Flooring Quoting Software</a>
+      <a href="/cutting-plan-software/">Cutting Plan Software</a>
+      <a href="/resources/">Resources</a>
+      <a href="https://app.billybot.ai/terms">Terms</a>
+      <a href="https://app.billybot.ai/privacy">Privacy</a>
+      <a href="/#contact">Contact support</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  function enableCopy(sourceId, buttonId, statusId, label) {
+    const source = document.getElementById(sourceId);
+    const button = document.getElementById(buttonId);
+    const status = document.getElementById(statusId);
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        status.textContent = label + ' copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = label + ' selected. Use your device’s Copy command.';
+      }
+    });
+  }
+  enableCopy('billy-address', 'copy-address', 'copy-status', 'Address');
+  enableCopy('pack-request', 'copy-pack', 'pack-status', 'Pack request');
+  enableCopy('quote-request', 'copy-quote', 'quote-status', 'Request');
+
+  // Without JavaScript every assistant's steps are shown. With it, one at a time,
+  // chosen by tab or by a link to #chatgpt, #grok or #other.
+  (function () {
+    const list = document.querySelector('.tabs');
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => document.querySelector('section[aria-labelledby="' + tab.dataset.panel + '"]'));
+    function select(index, focus) {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
       });
+      if (focus) tabs[index].focus();
     }
-    enableCopy('billy-address', 'copy-address', 'copy-status', 'Address');
-    enableCopy('pack-request', 'copy-pack', 'pack-status', 'Pack request');
-    enableCopy('quote-request', 'copy-quote', 'quote-status', 'Request');
-  </script>
+    tabs.forEach((tab, i) => {
+      tab.id = 'tab-' + tab.dataset.panel;
+      tab.setAttribute('aria-controls', 'panel-' + tab.dataset.panel);
+      panels[i].id = 'panel-' + tab.dataset.panel;
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', () => select(i, false));
+      tab.addEventListener('keydown', event => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (step) { event.preventDefault(); select((i + step + tabs.length) % tabs.length, true); }
+      });
+    });
+    function fromHash() {
+      const i = tabs.findIndex(tab => '#' + tab.dataset.panel === location.hash);
+      if (i >= 0) { select(i, false); document.getElementById('connect').scrollIntoView(); return true; }
+      return false;
+    }
+    list.hidden = false;
+    document.getElementById('connect').classList.add('tabbed');
+    if (!fromHash()) select(0, false);
+    window.addEventListener('hashchange', fromHash);
+  })();
+</script>
 </body>
 </html>
