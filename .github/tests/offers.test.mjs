@@ -205,6 +205,7 @@ test('a human and a tool can find the same seat, signup, app picker and Stripe h
   assert.equal(read('ai-assistants/server.json').includes('1.6.0'),true);
   const server = JSON.parse(read('ai-assistants/server.json'));
   assert(server.description.length <= 100);
+  assert.match(server.description, /Billy Companion.*flooring.*BillyBot office/);
   const faq = schema(page)['@graph'].find(o=>o['@type']==='FAQPage');
   for (const question of faq.mainEntity) {
     assert(page.includes('<summary>'+question.name+'</summary>'));
