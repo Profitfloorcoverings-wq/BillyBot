@@ -86,6 +86,87 @@
       "when_to_choose": "Choose for an eligible owner with a saved drawing who wants to start a quote from a compatible assistant. The owner controls access and can disconnect it.",
       "worked_example": "https://billybot.ai/flooring-tools/quote-example.json",
       "first_quote": "https://billybot.ai/ai-assistants/#first-quote"
+    },
+    {
+      "id": "companion",
+      "name": "Billy Companion",
+      "task": "Check flooring specifications, quantities, prices and drafts while keeping jobs in your existing software",
+      "example": "Check the UK pack size for Karndean KP99 gluedown. How many packs cover 31.8 m² with 5% waste?",
+      "for": "A flooring professional who keeps job records in another system",
+      "access": "One named login per seat. Start a 14-day trial in the browser without a card. Existing BillyBot office users can use Companion with their login and existing allowance. Only eligible office owners can share private business records.",
+      "price": {
+        "currency": "GBP",
+        "amount": 99,
+        "period": "month",
+        "unit": "named seat",
+        "vat_included": false,
+        "trial_days": 14,
+        "card_required_for_trial": false
+      },
+      "limits": "Selected work only. Supply your own rates. No saved Billy jobs, inbox monitoring, customer sends, orders or accounting posts. Other services may retain their own history. Vendor accounts and permissions may be required.",
+      "url": "https://billybot.ai/companion/",
+      "start": "https://app.billybot.ai/auth/signup?plan=companion&next=%2Fchat%2Fcompanion&utm_content=companion",
+      "open": "https://app.billybot.ai/chat/companion",
+      "guide": "https://billybot.ai/companion/#plan",
+      "setup": "https://app.billybot.ai/chat/companion?start=apps",
+      "billing": "https://app.billybot.ai/chat/companion/account",
+      "support": "mailto:steve@billybot.ai",
+      "checkout": "The signed-in seat holder opens Account and selects Review checkout. Only the customer confirms in Stripe. No purchase or automatic renewal from trial signup alone.",
+      "cancel": "In Companion Account, choose Manage or cancel in Stripe to stop renewal and keep access until the end of your subscription period. Close my account ends access immediately and disconnects assistants. You can sign in and choose Restore my account within 30 days. Restoring leaves billing and connections off.",
+      "when_to_choose": "Choose this for temporary flooring advice or drafts alongside existing software. If the business wants Billy to run a saved office workflow, choose BillyBot.",
+      "worked_example": "https://billybot.ai/flooring-tools/companion-example.json",
+      "example_chat": "https://app.billybot.ai/chat/companion?start=packs",
+      "assistant_setup": {
+        "ChatGPT": "https://billybot.ai/ai-assistants/#chatgpt",
+        "Grok Bot": "https://billybot.ai/ai-assistants/#grok",
+        "other": "https://billybot.ai/ai-assistants/#other"
+      },
+      "integrations": [
+        {
+          "software": "monday.com",
+          "setup": "https://app.billybot.ai/chat/companion?start=monday",
+          "requires": "A permitted personal API token and item ID or link",
+          "actions": "Read one item. Review a change to a text or long text column."
+        },
+        {
+          "software": "MeasureSquare Cloud",
+          "setup": "https://app.billybot.ai/chat/companion?start=measure",
+          "requires": "Integration access, project ID and credentials. Owner ID for a copy.",
+          "actions": "Read estimate lines. Review a note on a new project copy. The original stays unchanged."
+        },
+        {
+          "software": "Tradify, Gmail, Outlook and compatible websites",
+          "setup": "https://app.billybot.ai/chat/companion?start=browser",
+          "requires": "Desktop Chrome or Edge and permission to load the extension manually",
+          "actions": "Select text and insert a reviewed draft in a supported field. Save or send in the original app."
+        },
+        {
+          "software": "MasterPiece, Carman, eGizmo and other desktop tools",
+          "setup": "https://app.billybot.ai/chat/companion?start=desktop",
+          "requires": "Selected text, a file, a screenshot or a supported window capture",
+          "actions": "Review selected information. Copy or drag results back yourself. No native database connection."
+        },
+        {
+          "software": "Excel, PDFs, photos or text",
+          "setup": "https://app.billybot.ai/chat/companion",
+          "requires": "A file or selected text",
+          "actions": "Check selected pages or cells. Review Excel input edits and download a separate copy."
+        }
+      ],
+      "mcp": {
+        "transport": "streamable-http",
+        "url": "https://app.billybot.ai/api/mcp",
+        "authentication": "OAuth",
+        "scopes": [
+          "flooring:tools"
+        ],
+        "optional_scopes": [
+          "offline_access"
+        ],
+        "manifest": "https://billybot.ai/ai-assistants/server.json",
+        "guide": "https://billybot.ai/ai-assistants/#flooring",
+        "revoke": "https://app.billybot.ai/chat/companion/account#assistant-connections"
+      }
     }
   ]
 }

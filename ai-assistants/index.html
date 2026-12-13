@@ -101,7 +101,10 @@
     .tabs[hidden]{display:none}
     .tabs button{font:700 15px Sora,Inter;color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid var(--line2);border-radius:999px;padding:10px 18px;cursor:pointer}
     .tabs button[aria-selected="true"]{color:#0B0F1A;background:linear-gradient(135deg,#7DD3FC,var(--cyan));border-color:transparent}
-    .setups{display:grid;gap:16px}
+    .setups{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;overflow-wrap:anywhere}
+    .setups .prompt>p{margin-top:0}
+    .setups .prompt .btn{max-width:100%;text-align:center;text-decoration:none;color:var(--bg)}
+    @media (max-width:420px){.setups .prompt{padding:16px 14px;margin-inline:-8px}.setups .prompt .btn,.setups .prompt .copy{width:100%;padding:12px 8px;font-size:14px}}
     .setups>section{padding:clamp(22px,3vw,30px);background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.015));border:1px solid var(--line);border-radius:var(--radius)}
     .setups>section>h3{font:700 22px Sora,Inter;letter-spacing:-0.4px;margin-bottom:14px}
     .tabbed .setups>section>h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -110,7 +113,7 @@
     .setups ol>li::before{content:counter(step);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 15px Sora,Inter;color:#fff;background:linear-gradient(135deg,var(--brand1),var(--cyan))}
     .setups strong{color:var(--text)}
     .setups p{color:var(--soft);margin-top:14px}
-    .setups a,.block a:not(.btn),.prose a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+    .setups a:not(.btn),.block a:not(.btn),.prose a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
     details.help{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,0.02)}
     details.help summary{cursor:pointer;padding:14px 18px;font:600 15px Sora,Inter;color:var(--text)}
     details.help p{padding:0 18px 4px;font-size:15px}
@@ -183,8 +186,8 @@
       <a href="/#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
-      <a class="login-link" href="https://app.billybot.ai/auth/signup">Start free trial</a>
-      <a class="btn small" href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Open Billy settings</a>
+      <a class="login-link" href="/flooring-tools/">Compare plans</a>
+      <a class="btn small" href="https://app.billybot.ai/chat/companion/account#assistant-connections">Connections</a>
     </div>
   </div>
 </header>
@@ -198,14 +201,14 @@
         <a class="btn" href="#connect">Connect your assistant</a>
         <a class="btn ghost" href="#flooring">Try a pack check</a>
       </div>
-      <p class="note">Eligible BillyBot owners can connect an assistant as part of their subscription. <a class="link" href="/flooring-quoting-software/#assistant">Start a quote from a saved drawing</a> or <a class="link" href="/flooring-tools/">compare the four options</a>.</p>
+      <p class="note">Keep jobs in your own software with <a class="link" href="/companion/">Billy Companion</a> for £99 + VAT per seat per month. <a class="link" href="https://app.billybot.ai/auth/signup?plan=companion&amp;next=%2Fchat%2Fcompanion&amp;utm_content=companion" data-companion-signup>Try it free for 14 days</a>. Eligible BillyBot office owners already have access and can <a class="link" href="/flooring-quoting-software/#assistant">start a quote from a saved drawing</a>.</p>
     </div>
     <figure class="glass exchange" aria-labelledby="example-title">
       <h2 id="example-title">Example pack check</h2>
       <p class="ask"><small>You ask</small>Check the UK pack size for Karndean Knight Tile KP99 gluedown. I have 31.8 m² to cover. Allow 5% waste.</p>
       <div class="result">
         <small>Billy’s flooring tools return</small>
-        <p class="product"><strong>Knight Tile KP99 Lime Washed Oak, gluedown</strong><br>3.345 m² a pack, from Karndean’s UK product page</p>
+        <p class="product"><strong>Knight Tile KP99 Lime Washed Oak, gluedown</strong><br>3.345 m² a pack, from <a class="link" href="https://www.karndean.com/en-gb/floors/products/lime-washed-oak-kp99/">Karndean’s UK product page</a></p>
         <dl class="packs"><dt>31.8 m² + 5% waste = 33.39 m²</dt><dd>10 <span>packs</span></dd></dl>
         <p class="then">You ask: “Change just the waste to 10%.”</p>
         <dl class="packs"><dt>31.8 m² + 10% waste = 34.98 m²</dt><dd>11 <span>packs</span></dd></dl>
@@ -217,14 +220,14 @@
   <section aria-labelledby="permissions-title" id="permissions">
     <div class="section-head">
       <h2 class="section-title" id="permissions-title">Choose what Billy shares</h2>
-      <p class="section-sub">When your assistant connects, Billy shows you these permissions on his own page, signed in as you. Tick only what you need. You can change them by reconnecting.</p>
+      <p class="section-sub">Companion seats can use flooring tools and choose to stay connected. Sharing a product list, records, messages or finances and asking Billy to work on saved jobs require an eligible office owner. Tick only what you need.</p>
     </div>
     <ol class="ladder">
       <li class="glass rung base">
         <div><h3>Use flooring tools</h3><div class="level" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
         <div>
           <p>Quantities, cuts, totals and manufacturer guides. On its own this shares nothing from your business and creates no saved jobs or chats in Billy.</p>
-          <p class="extra"><strong>Include my products</strong> adds your product list, sell rates, pack sizes and confirmed product documents.</p>
+          <p class="extra">On the office plan, <strong>Include my products</strong> adds your product list, sell rates, pack sizes and confirmed product documents.</p>
         </div>
         <p class="try">Try<q>How many packs of KP99 for 31.8 m² with 5% waste?</q></p>
       </li>
@@ -269,30 +272,40 @@
         <ol>
           <li><a href="https://chatgpt.com/plugins">Open ChatGPT Plugins</a>, choose <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
           <li>Name it <strong>BillyBot</strong>, paste the address in the server URL field and choose <strong>OAuth</strong> for sign-in. Review ChatGPT’s notice, choose <strong>Create as a plugin</strong> and install it when prompted.</li>
-          <li>Sign in to Billy and check the business name. Choose just <strong>Use flooring tools</strong> for a <a href="#flooring">pack check</a>. Select <strong>@BillyBot</strong> in a new ChatGPT chat. For saved bookings, also allow <strong>Look up business records</strong> and ask <em>“What’s in my diary tomorrow?”</em></li>
+          <li>Sign in to Billy and check the business name. Choose just <strong>Use flooring tools</strong> for a <a href="#flooring">pack check</a>. Select <strong>@BillyBot</strong> in a new ChatGPT chat. For saved bookings on the office plan, an owner can also allow <strong>Look up business records</strong> and ask <em>“What’s in my diary tomorrow?”</em></li>
         </ol>
         <p>Already installed? Select BillyBot in a new chat. Reconnect to change the permissions you approved.</p>
         <details class="help">
           <summary>Help connecting ChatGPT</summary>
           <p>ChatGPT treats an address pasted into a conversation as a message. The server URL field in Plugins starts the connection. If the option is missing, check whether your ChatGPT account or workspace permits custom servers. <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT setup and workspace permissions</a></p>
-          <p>For an installed BillyBot plugin, open its details and the gear beside <strong>Billybot</strong> under <strong>MCP servers</strong> to manage sign-in. If Billy shows another business, cancel and sign in to the one you want. You can check access or disconnect under <strong>Settings → Connected apps → Your AI assistants</strong> in Billy.</p>
+          <p>For an installed BillyBot plugin, open its details and the gear beside <strong>Billybot</strong> under <strong>MCP servers</strong> to manage sign-in. If Billy shows another business, cancel and sign in to the one you want. Review access or disconnect in <strong>Companion → Account</strong> or, for the office plan, <strong>Settings → Connected apps → Your AI assistants</strong>.</p>
         </details>
       </section>
       <section aria-labelledby="grok">
         <h3 id="grok">Grok Bot</h3>
+        <p>If you have Grok Bot installed, start with this example. Check the message before sending it. Billy will ask you to sign in and choose permissions.</p>
+        <div class="glass prompt">
+          <p id="grok-request">Connect BillyBot using the remote MCP server https://app.billybot.ai/api/mcp and open its sign-in for me. I only want flooring tools. Once I approve, check how many packs of Karndean KP99 UK gluedown I need for 31.8 m² with 5% waste and show the source. Keep it as a calculation. Do not change any records or place an order.</p>
+          <div class="copy-row">
+            <a class="btn small" href="grokbot://app/v1/prompt?text=Connect%20BillyBot%20using%20the%20remote%20MCP%20server%20https%3A%2F%2Fapp.billybot.ai%2Fapi%2Fmcp%20and%20open%20its%20sign-in%20for%20me.%20I%20only%20want%20flooring%20tools.%20Once%20I%20approve%2C%20check%20how%20many%20packs%20of%20Karndean%20KP99%20UK%20gluedown%20I%20need%20for%2031.8%20m%C2%B2%20with%205%25%20waste%20and%20show%20the%20source.%20Keep%20it%20as%20a%20calculation.%20Do%20not%20change%20any%20records%20or%20place%20an%20order." rel="noreferrer">Open draft in Grok Bot</a>
+            <button class="copy" id="copy-grok" type="button" hidden>Copy setup request</button>
+            <span class="status" id="grok-status" role="status"></span>
+          </div>
+        </div>
+        <p><a href="https://docs.grok.com/grok-bot/deep-links">The link</a> uses your primary Bot and needs an empty message box. You can also paste the request into a chat or set up the connection yourself.</p>
         <ol>
           <li>In the Grok Bot desktop app, open <strong>Connect apps → Add a custom connector</strong>.</li>
           <li>Enter <strong>BillyBot</strong> as the name and select <strong>Remote HTTPS</strong>. Paste <code>https://app.billybot.ai/api/mcp</code>, choose <strong>Add plugin</strong>, then open BillyBot and select <strong>Connect</strong>.</li>
           <li>Check the business name and signed-in email on Billy’s approval page. Grok’s connector name is a label you choose. Billy uses the account shown on its own page. Grok’s requesting domain can appear as <strong>www.cursor.com</strong>.</li>
-          <li>For a <a href="#flooring">pack check</a>, choose just <strong>Use flooring tools</strong>. For saved work, choose <strong>Look up business records</strong>, <strong>Ask Billy to do work</strong>, or both. Share prices, finances or messages only if you need them.</li>
+          <li>For a <a href="#flooring">pack check</a>, choose just <strong>Use flooring tools</strong>. For saved work on the office plan, choose <strong>Look up business records</strong>, <strong>Ask Billy to do work</strong>, or both. Share prices, finances or messages only if you need them.</li>
         </ol>
         <p>With business records enabled, try <em>“Ask Billy which rooms are on my Oak Avenue drawing.”</em> Then ask <em>“Give me the job link for that drawing.”</em> Use a drawing name from your business.</p>
       </section>
       <section aria-labelledby="other">
         <h3 id="other">Another assistant</h3>
         <p>If your assistant supports setup by chat, ask <em>“Connect my BillyBot account using https://app.billybot.ai/api/mcp and open Billy’s sign-in so I can choose permissions.”</em> Otherwise, paste the address in its custom connector settings and select OAuth.</p>
-        <p>Clients that support remote MCP over Streamable HTTP and OAuth can use the same address. A signed-in owner of an eligible BillyBot business approves access, including when the business has a team. Each connection belongs to that business. Staff and standalone FloorCut accounts cannot authorise the connector.</p>
-        <p>Find BillyBot in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Profitfloorcoverings-wq%2Fbillybot-flooring/versions/latest">official MCP Registry</a> or read Billy’s <a href="https://app.billybot.ai/.well-known/oauth-protected-resource/api/mcp">public connection metadata</a>. After sign-in, the assistant can list the tools the owner has approved. New to Billy? <a href="https://app.billybot.ai/auth/signup">Set up your BillyBot account</a>.</p>
+        <p>Clients that support remote MCP over Streamable HTTP and OAuth can use the same address. Use your active Companion seat for flooring tools. For office access, the owner signs in and chooses permissions for the business. Staff and standalone FloorCut accounts cannot authorise the connector.</p>
+        <p>Find BillyBot in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Profitfloorcoverings-wq%2Fbillybot-flooring/versions/latest">official MCP Registry</a> or read Billy’s <a href="https://app.billybot.ai/.well-known/oauth-protected-resource/api/mcp">public connection metadata</a>. After sign-in, the assistant can list the tools the owner has approved. New to Billy? <a href="/flooring-tools/">Compare the plans</a>.</p>
       </section>
     </div>
   </section>
@@ -312,13 +325,13 @@
       </div>
       <div class="prose">
         <p>Then ask <em>“Change just the waste to 10%.”</em> Check the code and source before ordering, and only include the details you need. This permission alone creates no saved Billy job or chat. Your assistant has its own history and data settings.</p>
-        <p><strong>Include my products</strong> adds your business’s product documents, sell rates and pack sizes. Reconnect to request new permissions, and check any previous connections too. You can review or revoke access in <a href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Connected apps</a>.</p>
-        <p class="small">Prefer to ask Billy directly? <a href="https://app.billybot.ai/chat/companion">Open Billy Companion on the web</a> with an office account and use the temporary chat beside your job. Billy processes what you choose with an AI provider, which may retain data. Companion saves no job, file or chat history in Billy, so copy any work you want to keep before closing.</p>
+        <p>For office owners, <strong>Include my products</strong> adds your business’s product documents, sell rates and pack sizes. Reconnect to request new permissions, and check any previous connections too. You can review or revoke access in <a href="https://app.billybot.ai/account?tab=integrations#assistant-connections">Connected apps</a> or your <a href="https://app.billybot.ai/chat/companion/account#assistant-connections">Companion account</a>.</p>
+        <p class="small">Prefer to ask Billy directly? <a href="https://app.billybot.ai/chat/companion">Open Billy Companion on the web</a> with a Companion or office login and use the temporary chat beside your job. Billy processes what you choose with an AI provider, which may retain data. Companion saves no job, file or chat history in Billy, so copy any work you want to keep before closing.</p>
       </div>
     </section>
 
     <div>
-      <h2 class="section-title">With your saved records</h2>
+      <h2 class="section-title">With saved records on the office plan</h2>
       <ul class="uses">
         <li class="glass"><strong>Find where your fitters are working</strong>Ask “Where are my fitters tomorrow?” Business records include work bookings, site addresses and crew assignments.<span class="needs">Needs business records</span></li>
         <li class="glass"><strong>Look up a customer or job</strong>Ask for a saved phone number, a job’s stage, or the rooms and flooring on a saved drawing.<span class="needs">Needs business records</span></li>
@@ -350,17 +363,17 @@
       <h2 class="section-title" id="control-title">You stay in control</h2>
     </div>
     <ul class="control">
-      <li class="glass"><strong>You approve each connection</strong><span>On Billy’s own page, signed in as the owner, with the business name shown before you allow anything.</span></li>
+      <li class="glass"><strong>You approve each connection</strong><span>Check the receiving app and your signed-in Companion or office account on Billy’s page before you approve.</span></li>
       <li class="glass"><strong>Sends and accounting stay with you</strong><span>You control customer sends and accounting, as you do in Billy. Changes such as a fitting move wait for your approval.</span></li>
       <li class="glass"><strong>Saved work stays in Billy</strong><span>Office permissions can create saved work in Billy, such as a quote draft. Flooring tools on their own create none.</span></li>
-      <li class="glass"><strong>Disconnect any time</strong><span>Under <strong>Settings → Connected apps → Your AI assistants</strong>. Disconnecting stops the assistant’s access. Existing connections keep the access you approved.</span></li>
+      <li class="glass"><strong>Disconnect any time</strong><span>Under <strong>Companion → Account</strong> or <strong>Settings → Connected apps → Your AI assistants</strong>. Disconnecting stops the assistant’s access. Existing connections keep the access you approved.</span></li>
     </ul>
   </section>
 </main>
 
 <footer>
   <div class="container">
-    © <span id="year">2026</span> BillyBot™. All rights reserved.
+    © <span id="year">2026</span> BillyBot Ltd. All rights reserved.
     <div class="footer-links">
       <a href="/">Home</a>
       <a href="/flooring-tools/">Plans &amp; quotes</a>
@@ -396,6 +409,7 @@
     });
   }
   enableCopy('billy-address', 'copy-address', 'copy-status', 'Address');
+  enableCopy('grok-request', 'copy-grok', 'grok-status', 'Setup request');
   enableCopy('pack-request', 'copy-pack', 'pack-status', 'Pack request');
   enableCopy('quote-request', 'copy-quote', 'quote-status', 'Request');
 
@@ -437,5 +451,6 @@
     window.addEventListener('hashchange', fromHash);
   })();
 </script>
+<script src="/companion/attribution.js" defer></script>
 </body>
 </html>

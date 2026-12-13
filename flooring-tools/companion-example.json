@@ -1,0 +1,30 @@
+{
+  "type": "Worked example only",
+  "task": "Check the UK pack size for Karndean KP99 gluedown. How many packs cover 31.8 m² with 5% waste?",
+  "product": {
+    "manufacturer": "Karndean",
+    "range": "Knight Tile",
+    "code": "KP99",
+    "shade": "Lime Washed Oak",
+    "installation": "gluedown",
+    "market": "UK",
+    "source": "https://www.karndean.com/en-gb/floors/products/lime-washed-oak-kp99/",
+    "coverage_m2_per_pack": 3.345
+  },
+  "area_m2": 31.8,
+  "initial": {
+    "waste_percent": 5,
+    "required_m2": 33.39,
+    "whole_packs": 10,
+    "ordered_m2": 33.45
+  },
+  "revision": {
+    "request": "Change only the waste to 10%.",
+    "waste_percent": 10,
+    "required_m2": 34.98,
+    "whole_packs": 11,
+    "ordered_m2": 36.795
+  },
+  "use": "This example illustrates the shared product passport and pack calculator. Check the current UK product, format and evidence for your own order. No order has been placed.",
+  "try": "https://app.billybot.ai/chat/companion?start=packs"
+}

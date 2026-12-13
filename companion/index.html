@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billy Companion | AI flooring assistant for your existing software</title>
+  <meta name="description" content="Check flooring pack sizes, cuts and specifications or prepare a quote beside your current job. Billy Companion costs £99 + VAT a seat per month. Try it free for 14 days.">
+  <link rel="canonical" href="https://billybot.ai/companion/">
+  <link rel="alternate" type="application/json" href="https://billybot.ai/flooring-tools/offers.json" title="Plans, prices and setup">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <meta property="og:title" content="Billy Companion for flooring businesses">
+  <meta property="og:description" content="Keep the job in your software. Ask Billy about flooring specifications, quantities, cuts and quotes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://billybot.ai/companion/">
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'Sora';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/sora-latin.woff2) format('woff2')}
+    @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}
+    :root{
+      --brand1:#2563EB;--cyan:#38BDF8;--accent1:#F97316;--accent2:#FB923C;
+      --text:#E6ECF9;--soft:#C3D0EA;--muted:#98A3B8;
+      --line:rgba(255,255,255,0.08);--line2:rgba(255,255,255,0.14);--radius:20px;--max:1160px;
+      --plans:#38BDF8;--office:#8EA2FF;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{color-scheme:dark;scroll-padding-top:96px}
+    html,body{color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0B0F1A 0%,#0F1526 40%,#0C1221 80%,#0B0F1A 100%);background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    :is(a,button):focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+    .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .btn{display:inline-block;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;font:800 15px/1.2 Sora,Inter,sans-serif;letter-spacing:-0.01em;padding:14px 24px;border-radius:999px;border:0;transition:transform .18s ease;text-align:center}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.ghost{background:rgba(255,255,255,0.04);border:1px solid var(--line2);color:var(--text)}
+    .btn.small{padding:10px 18px;font-size:14px}
+    @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+    header.site{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(13,17,28,0.92),rgba(13,17,28,0.6) 70%,rgba(13,17,28,0));backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;gap:28px}
+    .logo{display:flex;align-items:center;gap:12px;font:800 20px Sora,Inter}
+    .logo svg{width:34px;height:34px}
+    .nav-links{display:flex;gap:26px;margin-left:8px;font-weight:600;font-size:15px;color:var(--muted)}
+    .nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+    .nav-cta{margin-left:auto;display:flex;align-items:center;gap:18px}
+
+    .btn:not(.ghost){color:#211409}
+    .symbol{display:flex;align-items:center;gap:10px;font:700 15px/1.3 Sora,Inter;color:#92cffc}
+    .symbol::before{content:"";display:inline-block;width:28px;height:3px;background:#38bdf8;border-radius:4px}
+    h1,h2,h3,summary{font-family:Sora,Inter,sans-serif;line-height:1.16;text-wrap:balance}
+    h1{font-size:clamp(39px,4.65vw,63px);letter-spacing:-.051em;line-height:1.07;margin:19px 0}
+    h1 em{font-style:normal;color:#83c8ff}
+    h2{font-size:clamp(26px,3.25vw,40px);letter-spacing:-.04em}
+    h3{font-size:19px;font-weight:650;letter-spacing:-.024em}
+    p{color:var(--soft);font-size:16px;line-height:1.65;text-wrap:pretty}
+    .main p a,.main li a,.more,footer a{color:#9ad8ff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4c7a9c}
+    .main a:hover,footer a:hover{text-decoration-color:currentColor}
+    .lead{font-size:clamp(17px,1.55vw,20px);line-height:1.55;max-width:54ch}
+    .hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(26px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,92px);position:relative}
+    .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px}
+    .note{font-size:14px;color:#b0bdd8;margin-top:15px}
+    .note strong{color:var(--text)}
+    .trial{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+    .example{position:relative;background:linear-gradient(130deg,#17243d,#10192c);border:1px solid #324566;border-radius:24px;box-shadow:0 18px 78px #0306104a;padding:clamp(20px,2.8vw,34px);min-width:0}
+    .example::before{content:"";position:absolute;inset:-12px;pointer-events:none;z-index:-1;background:radial-gradient(closest-side,#14367485,transparent)}
+    .sample-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#b8cfff;font:650 14px Sora,Inter}
+    .sample-title span{display:inline-flex;align-items:center;gap:8px}
+    .sample-title small{color:var(--muted);font:500 13px Inter}
+    .example h2{font-size:clamp(21px,2vw,25px);margin:19px 0 12px;letter-spacing:-.025em}
+    .example p{font-size:14.5px}
+    .toggle{margin:23px 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .toggle span{font-size:14px;font-weight:600}
+    .choices{display:flex;align-items:center;gap:5px;padding:4px;border-radius:12px;background:#0b1323;border:1px solid var(--line2)}
+    .choices label{position:relative;cursor:pointer;padding:8px 18px;font-weight:700;font-size:15px;border-radius:8px}
+    .choices input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%}
+    .choices label:has(:checked){color:white;background:#275dd0}
+    .choices label:has(:focus-visible){outline:2px solid var(--cyan);outline-offset:3px}
+    .result{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding-block:16px;margin-bottom:15px;font-variant-numeric:tabular-nums}
+    .result strong{font:750 43px/1 Sora,Inter;letter-spacing:-.04em;color:#f4f7ff}
+    .result b{font-size:18px;font-weight:600;color:#b6d9ff}
+    .result span{color:var(--soft);font-size:14px}
+    .result span b{display:block;font-size:15px;color:#f1f6ff;margin-bottom:2px}
+    .example .changed{display:none}
+    .example:has(#w10:checked) .changed{display:flex}
+    .example:has(#w10:checked) .base{display:none}
+    .example .more{display:inline-block;margin-top:15px;font-weight:600;font-size:14px}
+    .section{padding-block:clamp(42px,6vw,72px);border-top:1px solid var(--line2)}
+    .section>p{margin-top:12px;max-width:66ch}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,44px);margin-top:30px;padding:0;list-style:none;counter-reset:step}
+    .steps li{counter-increment:step}
+    .steps li::before{content:"0" counter(step);display:inline-block;font:700 14px Sora,Inter;color:var(--cyan);margin-bottom:11px;letter-spacing:1px}
+    .steps p{margin-top:10px}
+    .choices-app{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .app{display:flex;flex-direction:column;align-items:flex-start;background:#ffffff04;border:1px solid var(--line2);border-radius:16px;padding:clamp(20px,2.4vw,28px)}
+    .app p{margin-block:11px 17px;font-size:15px}
+    .app .more{margin-top:auto;font-size:15px;font-weight:600}
+    .plan{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:start}
+    .plan section{padding:clamp(22px,3.4vw,38px);border-radius:22px;min-width:0}
+    .seat{border:1px solid #395687;background:linear-gradient(145deg,#172947,#111c33)}
+    .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:20px 0 8px;font-size:15px}
+    .price strong{font:750 44px/1 Sora,Inter;color:#fff;letter-spacing:-.04em}
+    .plan h3{font-size:23px;margin-bottom:15px}
+    .plan p+p{margin-top:12px}
+    .seat .btn{margin-top:21px}
+    details{border-bottom:1px solid var(--line2)}
+    details:first-of-type{margin-top:20px}
+    summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;font-size:17px;font-weight:550;line-height:1.45}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font:500 22px Inter;color:var(--cyan)}
+    details[open] summary::after{content:"−"}
+    details p{max-width:78ch;padding-bottom:20px}
+    footer{padding:12px 0 38px;color:var(--muted);display:flex;gap:12px 24px;flex-wrap:wrap;font-size:14px}
+    @media(max-width:920px){.nav-links{display:none}.hero{grid-template-columns:1fr;gap:36px}.hero h1{max-width:16ch}.hero .example{max-width:590px}.lead{max-width:62ch}.main{max-width:770px}.plan{grid-template-columns:1fr;gap:8px}}
+    @media(max-width:660px){.steps,.choices-app{grid-template-columns:1fr}.steps{gap:25px}.nav{height:66px;gap:8px}.container{padding-inline:18px}.logo{font-size:18px;gap:6px}.logo svg{width:30px;height:30px}.hero{padding-top:36px}.actions{margin-top:23px}.btn{padding:14px 19px}.hero .actions a{text-align:center;flex:1 0 100%}.example .result{gap:14px}.nav-cta .btn{font-size:13px;padding:10px 14px}.plan section+section{padding-inline:0}.toggle{gap:9px}.choices label{padding:8px 13px}}
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://billybot.ai/companion/#page",
+      "url": "https://billybot.ai/companion/",
+      "name": "Billy Companion for flooring businesses",
+      "description": "Check flooring specifications, quantities, prices and drafts while keeping jobs in your existing software",
+      "mentions": [
+        {
+          "@id": "https://billybot.ai/flooring-tools/#companion"
+        },
+        {
+          "@id": "https://billybot.ai/flooring-tools/#flooring-quotes"
+        }
+      ],
+      "mainEntity": {
+        "@id": "https://billybot.ai/companion/#app"
+      },
+      "inLanguage": "en-GB",
+      "potentialAction": {
+        "@type": "RegisterAction",
+        "name": "Start a free 14-day Companion trial",
+        "target": "https://app.billybot.ai/auth/signup?plan=companion&next=%2Fchat%2Fcompanion&utm_content=companion"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://billybot.ai/companion/#app",
+      "name": "Billy Companion",
+      "url": "https://billybot.ai/companion/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Check flooring specifications, quantities, prices and drafts while keeping jobs in your existing software",
+      "featureList": [
+        "Flooring product passports and specification documents",
+        "Pack quantities, waste and roll cuts",
+        "Quote calculations and editable drafts",
+        "Approved transfers to compatible tools",
+        "OAuth connection to supported AI assistants"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "BillyBot",
+        "legalName": "BillyBot Ltd",
+        "url": "https://billybot.ai/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "@id": "https://billybot.ai/flooring-tools/#companion",
+        "name": "Billy Companion",
+        "url": "https://billybot.ai/companion/#plan",
+        "price": "99.00",
+        "priceCurrency": "GBP",
+        "description": "One named seat per month plus VAT. Start a 14-day trial without a card.",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 99,
+          "priceCurrency": "GBP",
+          "unitText": "named seat per month",
+          "valueAddedTaxIncluded": false,
+          "billingDuration": "P1M"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to move my jobs into BillyBot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Choose the measurements, document pages or text Billy needs. Keep your job, customer history and final decisions in your current software. You can work in a browser on a computer, phone or tablet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Billy keep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Billy keeps your account, billing, permissions and usage records. Companion processes the selection, question, recent turns and draft with an AI provider when you ask. It does not add that work to Billy’s saved jobs, chat history or files. Clear or close the tab when you finish. Providers, connected apps, browser history, downloads and clipboard contents have their own retention rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Billy send emails or change my estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Companion can prepare an email or job note. Review it and send it yourself. A monday.com field can be updated after your approval. MeasureSquare Cloud can create a project copy with your reviewed note. Check fields that autosave or trigger other actions. Companion cannot place orders or post to accounting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Billy inside ChatGPT or another assistant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if your assistant and workspace support a custom remote MCP connection with OAuth. Add Billy’s server, sign in and choose Use flooring tools. The assistant can then use the approved tools. Your assistant’s own subscriptions, app connections and history settings apply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a separate subscription for each person?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each Companion-only seat has its own login and monthly subscription. Existing BillyBot office users can open Companion on their current allowance. On an eligible office account, the owner chooses what an external AI assistant can access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 14-day trial needs no card and ends without a charge unless you subscribe. Open Account to review the first payment date and the total in Stripe. Subscribing close to the end of your trial can start billing today. A subscription renews monthly until you cancel. Manage payment or cancel in Account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop paying or close my account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Companion Account, choose Manage or cancel in Stripe to stop renewal and keep access until the end of your subscription period. Close my account ends access immediately and disconnects assistants. You can sign in and choose Restore my account within 30 days. Restoring leaves billing and connections off."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site">
+  <div class="container nav">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="tbBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+        <circle cx="48" cy="66" r="16" fill="none" stroke="url(#tbBlue)" stroke-width="10"/>
+        <g fill="url(#tbBlue)">
+          <rect x="45" y="34" width="6" height="14" rx="3"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(45 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(90 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(135 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(180 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(225 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(270 48 66)"/>
+          <rect x="45" y="34" width="6" height="14" rx="3" transform="rotate(315 48 66)"/>
+        </g>
+        <circle cx="48" cy="66" r="8" fill="#0B0F1A"/>
+        <path d="M20 52c0-15 12-26 28-26s26 10 28 24v8H20v-6z" fill="url(#tbBlue)" stroke="#1E3A8A" stroke-width="2"/>
+        <path d="M44 28h12a3 3 0 0 1 3 3v4H44z" fill="#1E3A8A"/>
+        <rect x="62" y="54" width="22" height="6" rx="3" fill="#1E3A8A"/>
+      </svg>
+      BillyBot™
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#apps">Your software</a>
+      <a href="#plan">Pricing</a>
+      <a href="/ai-assistants/">AI assistants</a>
+      <a href="/flooring-tools/">Compare plans</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ghost small" href="https://app.billybot.ai/chat/companion" rel="noopener">Open Billy</a>
+    </div>
+  </div>
+</header>
+<main class="container main">
+  <section class="hero" aria-labelledby="intro">
+    <div>
+      <div class="symbol">Billy Companion</div>
+      <h1 id="intro">A flooring expert <em>beside every job.</em></h1>
+      <p class="lead">Keep using your own software. Show Billy the rooms, a product code or a customer’s email. Get checked quantities, manufacturer guidance or a draft you can put straight back into the job.</p>
+      <div class="actions">
+        <a class="btn trial" href="https://app.billybot.ai/auth/signup?plan=companion&amp;next=%2Fchat%2Fcompanion&amp;utm_content=companion" data-companion-signup>Try free for 14 days</a>
+        <a class="btn ghost" href="#apps">Find your software</a>
+      </div>
+      <p class="note"><strong>£99 + VAT per seat per month</strong> if you subscribe. No card needed to try it.</p>
+      <p class="note">Already using BillyBot? <a href="https://app.billybot.ai/chat/companion">Open Companion with your login</a>.</p>
+    </div>
+    <section class="example" aria-labelledby="worked">
+      <div class="sample-title">
+        <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v3.8"/></svg> Pack check</span>
+        <small>Worked example</small>
+      </div>
+      <h2 id="worked">How many packs for 31.8 m²?</h2>
+      <p>Karndean Knight Tile · Lime Washed Oak<br><strong>KP99 gluedown</strong> · UK · 3.345 m² per pack</p>
+      <div class="toggle" role="radiogroup" aria-labelledby="waste-label">
+        <span id="waste-label">Change the waste</span>
+        <div class="choices">
+          <label><input type="radio" id="w5" name="waste" value="5" checked>5%</label>
+          <label><input type="radio" id="w10" name="waste" value="10">10%</label>
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="result base">
+          <div><strong>10</strong> <b>packs</b></div>
+          <span><b>33.39 m² needed</b>33.45 m² in whole packs</span>
+        </div>
+        <div class="result changed">
+          <div><strong>11</strong> <b>packs</b></div>
+          <span><b>34.98 m² needed</b>36.795 m² in whole packs</span>
+        </div>
+      </div>
+      <p>Billy checks the exact product and rounds up to whole packs. <a href="https://www.karndean.com/en-gb/floors/products/lime-washed-oak-kp99/">See the UK pack size at Karndean</a>.</p>
+      <a class="more" href="https://app.billybot.ai/chat/companion?start=packs">Open this question in Billy →</a>
+    </section>
+  </section>
+
+  <section class="section" aria-labelledby="how">
+    <h2 id="how">From a measurement to a usable answer</h2>
+    <ol class="steps">
+      <li><h3>Bring just the details</h3><p>Open Companion in your browser. Paste a note, select a few cells or choose a page from a PDF. On a phone, take a photo or use a screenshot.</p></li>
+      <li><h3>Ask a flooring question</h3><p>Check pack coverage, roll cuts, adhesive quantities or care instructions. Billy uses the same product passports as BillyBot. Supply your rates for priced work.</p></li>
+      <li><h3>Review it in context</h3><p>Change a room or the waste allowance and check the revised figures. Copy the result, download an edited spreadsheet or approve a supported change.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" id="apps" aria-labelledby="choose">
+    <h2 id="choose">How Billy works with your software</h2>
+    <p>You can start with a file or text alone. These links open the right setup screen in Companion. Sign in or start a trial when prompted.</p>
+    <div class="choices-app">
+      <article class="app">
+        <h3>monday.com</h3>
+        <p>Read the selected item with a permitted personal API token and the item link or ID. Review the exact change before Billy updates a text or long text column.</p>
+        <a class="more" href="https://app.billybot.ai/chat/companion?start=monday">Set up a monday.com item →</a>
+      </article>
+      <article class="app">
+        <h3>MeasureSquare Cloud</h3>
+        <p>Read estimate lines with your project ID and integration credentials. With your owner ID, review a note and create a project copy. The original stays unchanged. You can also use an exported report.</p>
+        <a class="more" href="https://app.billybot.ai/chat/companion?start=measure">Open MeasureSquare setup →</a>
+      </article>
+      <article class="app">
+        <h3>Tradify, Gmail and Outlook</h3>
+        <p>Select text on the website and review a draft before inserting it into a supported field. You save or send it. The desktop Chrome or Edge extension needs manual installation and permission to load an unpacked extension.</p>
+        <a class="more" href="https://app.billybot.ai/chat/companion?start=browser">Get the extension and instructions →</a>
+      </article>
+      <article class="app">
+        <h3>MasterPiece, Carman and eGizmo</h3>
+        <p>Share a screenshot, selected text or a PDF report. Choose <strong>Keep on top</strong> where supported to put Billy beside your estimate. Copy or drag the answer back. There’s no direct database connection to these systems.</p>
+        <a class="more" href="https://app.billybot.ai/chat/companion?start=desktop">See how to share a measurement →</a>
+      </article>
+      <article class="app">
+        <h3>Excel, PDFs and photos</h3>
+        <p>Choose a worksheet and cells or crop the pages Billy needs. Review any proposed input changes, download a separate Excel copy and check it before using it. Keep the original.</p>
+        <a class="more" href="https://app.billybot.ai/chat/companion">Open Companion and choose a file →</a>
+      </article>
+      <article class="app">
+        <h3>ChatGPT, Grok Bot and other assistants</h3>
+        <p>Add Billy as a custom connector. Sign in and approve flooring tools. Your assistant can use them with apps you’ve already connected. Availability depends on your assistant and workspace.</p>
+        <a class="more" href="/ai-assistants/#connect">Connect an AI assistant →</a>
+        <a class="more" href="/ai-assistants/#grok">Try a Grok Bot setup request →</a>
+      </article>
+    </div>
+    <p class="note">Use only accounts and details you’re authorised to share. Never put passwords or API keys into a question. A provider may require integration access or the browser extension. File and text options work without a provider connection.</p>
+  </section>
+
+  <div class="section plan" id="plan">
+    <section class="seat" aria-labelledby="price">
+      <h2 id="price">Billy Companion</h2>
+      <div class="price"><strong>£99</strong> + VAT per seat per month</div>
+      <p>One named login. Temporary chat, flooring tools and supported connections. Try it for 14 days without a card.</p>
+      <a class="btn" href="https://app.billybot.ai/auth/signup?plan=companion&amp;next=%2Fchat%2Fcompanion&amp;utm_content=companion" data-companion-signup>Start a free trial</a>
+      <p class="note">Ready to pay? <a href="https://app.billybot.ai/chat/companion/account">Open Account</a> and select <strong>Review checkout</strong>. Check the first payment date, then confirm in Stripe. You can manage or cancel there too.</p>
+    </section>
+    <section aria-labelledby="office">
+      <h3 id="office">Want Billy to run your office too?</h3>
+      <p><a href="/#pricing">BillyBot at £149 + VAT per office seat per month</a> adds saved customer and job records, business prices, inbox monitoring, follow-ups and invoicing. It includes Companion.</p>
+      <p>Already have a BillyBot office login? <a href="https://app.billybot.ai/chat/companion">Use it now</a>. Your existing allowance applies. Only eligible office owners can give an AI assistant access to stored business records.</p>
+      <p><a href="/flooring-tools/">Compare all flooring tools →</a></p>
+    </section>
+  </div>
+
+  <section class="section" aria-labelledby="faq">
+    <h2 id="faq">Before you start</h2>
+    <details><summary>Do I need to move my jobs into BillyBot?</summary><p>No. Choose the measurements, document pages or text Billy needs. Keep your job, customer history and final decisions in your current software. You can work in a browser on a computer, phone or tablet.</p></details>
+    <details><summary>What does Billy keep?</summary><p>Billy keeps your account, billing, permissions and usage records. Companion processes the selection, question, recent turns and draft with an AI provider when you ask. It does not add that work to Billy’s saved jobs, chat history or files. Clear or close the tab when you finish. Providers, connected apps, browser history, downloads and clipboard contents have their own retention rules.</p></details>
+    <details><summary>Can Billy send emails or change my estimate?</summary><p>Companion can prepare an email or job note. Review it and send it yourself. A monday.com field can be updated after your approval. MeasureSquare Cloud can create a project copy with your reviewed note. Check fields that autosave or trigger other actions. Companion cannot place orders or post to accounting.</p></details>
+    <details><summary>Can I use Billy inside ChatGPT or another assistant?</summary><p>Yes, if your assistant and workspace support a custom remote MCP connection with OAuth. Add Billy’s server, sign in and choose Use flooring tools. The assistant can then use the approved tools. Your assistant’s own subscriptions, app connections and history settings apply.</p></details>
+    <details><summary>Do I need a separate subscription for each person?</summary><p>Each Companion-only seat has its own login and monthly subscription. Existing BillyBot office users can open Companion on their current allowance. On an eligible office account, the owner chooses what an external AI assistant can access.</p></details>
+    <details><summary>What happens after the trial?</summary><p>The 14-day trial needs no card and ends without a charge unless you subscribe. Open Account to review the first payment date and the total in Stripe. Subscribing close to the end of your trial can start billing today. A subscription renews monthly until you cancel. Manage payment or cancel in Account.</p></details>
+    <details><summary>How do I stop paying or close my account?</summary><p>In Companion Account, choose Manage or cancel in Stripe to stop renewal and keep access until the end of your subscription period. Close my account ends access immediately and disconnects assistants. You can sign in and choose Restore my account within 30 days. Restoring leaves billing and connections off.</p></details>
+    <p class="note"><a href="https://app.billybot.ai/chat/companion?start=data">What stays where</a> · <a href="https://app.billybot.ai/privacy">Privacy policy</a> · <a href="mailto:steve@billybot.ai?subject=Billy%20Companion">Get help with Companion</a></p>
+  </section>
+  <footer>
+    <a href="/">BillyBot Ltd</a><a href="https://app.billybot.ai/chat/companion/account">Account and billing</a>
+    <a href="/ai-assistants/">AI setup</a>
+    <a href="https://billybot.ai/flooring-tools/offers.json">Plans in JSON</a>
+    <a href="https://billybot.ai/flooring-tools/companion-example.json">Example in JSON</a><a href="https://app.billybot.ai/terms">Terms</a>
+  </footer>
+</main>
+<script src="/companion/attribution.js" defer></script>
+</body>
+</html>

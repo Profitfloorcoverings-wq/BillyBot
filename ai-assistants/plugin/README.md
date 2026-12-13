@@ -1,13 +1,17 @@
 # BillyBot for flooring businesses
 
-BillyBot is the AI office manager for flooring businesses. We’re building this connector so owners can run a job from the first enquiry to the final payment through the assistant they already use. Billy will use the business’s plans and prices to quote the work, organise materials and fitters, and track invoices and payments on one shared job record.
+[Start with Billy Companion](https://billybot.ai/companion/) to work alongside your estimating, job or email software. If you already have an eligible BillyBot office account, use your existing login. Add the plugin in a compatible assistant and sign in on `app.billybot.ai`. Check the account and permissions on Billy’s approval page.
 
-With the current connector, an eligible BillyBot owner can look up saved jobs, drawings and work bookings, ask Billy a question about approved records, and follow up on his answer. A review link opens the same saved exchange in Billy. With quote access, the connector can also prepare and revise a first quote using the business’s prices.
+## Check a job in your existing software
 
-Add the plugin and sign in on `app.billybot.ai`. Check the business and email on Billy’s approval page. Drawing access is required. Select **Talk to Billy** for questions and follow-ups. Job briefings, work diary access, quote drafting and continued access are separate choices. Customer sends and accounting approvals take place in Billy. Review or disconnect an assistant in **Settings → Connected apps**.
+Select **Use flooring tools**. You can look up manufacturer specifications, check the pack size for an exact product, plan roll cuts and price a list of materials and labour at rates you supply. Only share what the calculation needs. These tools create no saved job or chat in Billy. The assistant you use has its own retention policy. Review the answer before saving it in your original software.
 
-Try “Ask Billy which rooms are on my lounge drawing”, then “Give me the link to that job.” For a saved fact, the assistant can call a read tool directly. For Billy’s interpretation, send the user's original question with `message_billy` and collect his saved answer with `get_billy_reply`. Keep the same request ID for retries and pass the latest answered turn ID as `reply_to` for follow-ups.
+Try “Check the UK pack for Karndean KP99 gluedown and work out how many packs I need for 31.8 m² with 5% waste.” Then ask “What if I allow 10% instead?” Check the product, source and whole-pack quantities. You can disconnect in **Companion → Account**.
 
-With **Read your work diary**, ask “Where are my fitters tomorrow?” Use `list_work_diary` for saved fitting, survey and prep visits, site addresses and assigned crew. With **Talk to Billy** as well, ask Billy to move a named confirmed future fitting to another date. Show the owner the returned review link. The owner approves in Billy. Read the same turn again and report the current `fitting_move.state`.
+## Work with your BillyBot office
+
+With an eligible office owner login, you can separately choose **Include my products** to use your saved product list and sell rates, **Look up business records** for saved jobs, drawings and visits, and **Ask Billy to do work** for changes or follow-ups. Share only the records the task needs. Prices, finances, messages and documents have their own controls. Review access or disconnect in **Settings → Connected apps**.
+
+Try “Where are my fitters tomorrow?” Use `list_work_diary` for saved fitting, survey and prep visits, site addresses and assigned crew. For a change or Billy’s advice, send the owner’s question with `message_billy` and collect the answer with `get_billy_reply`. Keep the same request ID for retries and pass the latest answered turn ID as `reply_to` for follow-ups. For a fitting move, show the owner the review link, then read the same turn again for the current `fitting_move.state`. Customer sends and accounting approvals take place in Billy.
 
 [Setup and permissions](https://billybot.ai/ai-assistants/) · [BillyBot terms](https://app.billybot.ai/terms) · [Privacy policy](https://app.billybot.ai/privacy)

@@ -8,6 +8,7 @@ BillyBot was built by Steve, who ran a flooring business for 20 years — it is 
 
 [Compare the available tools](https://billybot.ai/flooring-tools/) or read the [machine-readable offer catalogue](https://billybot.ai/flooring-tools/offers.json).
 
+- **Use Billy in your existing software.** [Billy Companion](https://billybot.ai/companion/) costs £99 + VAT per named seat per month. [Start a 14-day no-card trial](https://app.billybot.ai/auth/signup?plan=companion&next=%2Fchat%2Fcompanion&utm_content=companion) in a browser. Existing office users can [open Companion](https://app.billybot.ai/chat/companion) with their existing allowance. [Choose an app](https://app.billybot.ai/chat/companion?start=apps). [Account and billing](https://app.billybot.ai/chat/companion/account) shows the first payment date. The seat holder reviews and confirms checkout in Stripe. Never request passwords or payment details in chat.
 - **Plan carpet cuts or export a floor plan.** [FloorCut](https://floorcut.co.uk/) is the standalone planner at £35 per named user per month, up to five users, with a 14-day free trial. BillyBot office seats already include planning tools.
 - **Generate cuts in another application.** The [floor plan API](https://app.billybot.ai/developers) accepts room measurements and returns cutting plans. Request a free test key by email. Production access and pricing are by arrangement. [OpenAPI reference](https://app.billybot.ai/api/embed/v1/openapi.json).
 - **Quote, revise and invoice a flooring job.** [BillyBot](https://billybot.ai/#pricing) uses business rates and saved work. Office seats cost £149 per month excluding VAT. An inbox connection is optional.
@@ -15,6 +16,7 @@ BillyBot was built by Steve, who ran a flooring business for 20 years — it is 
 
 ### Worked examples for choosing a service
 
+- [Check Karndean KP99 gluedown](https://billybot.ai/companion/#worked). [Worked example](https://billybot.ai/flooring-tools/companion-example.json) and [open the question in Billy](https://app.billybot.ai/chat/companion?start=packs). Look up the exact product, market and variant for each real order. Use the current product passport or manufacturer document, then the pack calculator.
 - [Carpet roll layout](https://billybot.ai/cutting-plan-software/#example). The hall and lounge filler share the second drop of a 4 m roll. [API request](https://billybot.ai/flooring-tools/cutting-plan-request.json) and [sample result](https://billybot.ai/flooring-tools/cutting-plan-example.json) include the LVT kitchen too. A test key is available through the developer page.
 - [Quote a lounge and hall](https://billybot.ai/flooring-quoting-software/#example). Switch the hall to click LVT to see the adhesive allowance change. The [example figures](https://billybot.ai/flooring-tools/quote-example.json) use illustrative rates. For a real job use the owner's own rates, measurements and product details. For an assistant connection, [check eligibility and permissions](https://billybot.ai/flooring-quoting-software/#assistant).
 
@@ -38,13 +40,16 @@ UK flooring businesses and contractors: flooring firms, carpet and floor fitters
 
 ## Pricing
 
+- **£99 + VAT per named Companion seat per month.** Bring your own files, measurements and rates. No card needed for the trial. Subscription is optional. [Review, manage or cancel](https://app.billybot.ai/chat/companion/account) in the account.
 - **£149 per office seat per month** (excludes VAT) — for owners, estimators and managers. One inbox is included per paid office seat. Additional inboxes cost extra.
-- **Annual billing saves two months** (£1,490 per seat per year).
-- **Unlimited fitters are always free** — every fitter gets the full mobile app at no cost.
+- **Annual office billing saves two months** (£1,490 per seat per year).
+- **Unlimited office-plan fitters are always free** — every fitter gets the full mobile app at no cost.
 - **14-day free trial** on every seat. No contract; cancel anytime.
 
 ## Integrations & platforms
 
+- **Companion connections.** Use [the setup guide](https://billybot.ai/companion/#apps). With the right permissions, read a monday.com item and review a text field update, or read a MeasureSquare Cloud estimate and review a new project copy. Tradify, Gmail and Outlook can use selected browser text and a reviewed draft insertion in supported fields through a manually installed Chrome or Edge extension. For MasterPiece, Carman or eGizmo, use selected text, PDF reports or screenshots and copy the result back. There is no direct database connection to those systems. You can download a revised Excel copy. Companion has no unattended inbox, saved jobs or accounting writes. The user saves or sends drafts. Selected information goes to Billy and its AI provider. Other services can retain history.
+- **Flooring tools for AI assistants.** Use the [ChatGPT steps](https://billybot.ai/ai-assistants/#chatgpt), [Grok Bot setup request](https://billybot.ai/ai-assistants/#grok) or [another compatible client](https://billybot.ai/ai-assistants/#other). [Connect with OAuth](https://billybot.ai/ai-assistants/#connect) at https://app.billybot.ai/api/mcp using Streamable HTTP. A Companion seat or eligible office owner can grant `flooring:tools` and optionally `offline_access`. List approved tools at runtime. A Companion seat cannot grant office or private product scopes. [Review or revoke access](https://app.billybot.ai/chat/companion/account#assistant-connections).
 - **External AI assistants.** Connect to https://app.billybot.ai/api/mcp with OAuth. Eligible BillyBot owners choose whether their assistant can look up business records or ask Billy to do work. Prices and finances, and message and document contents, are optional. Use the tools advertised for that connection for saved records. Pass the owner’s words to `message_billy` for judgement or work, poll `get_billy_reply` and use `reply_to` for a follow-up. Follow the owner review link when an action awaits approval. Existing connections retain their original permissions. [Connection guide](https://billybot.ai/ai-assistants/) · [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Profitfloorcoverings-wq%2Fbillybot-flooring/versions/latest).
 
 - **Email:** Gmail and Microsoft Outlook (secure OAuth — no password sharing; tokens encrypted; 256-bit SSL).
@@ -62,6 +67,7 @@ Carpet, LVT, laminate, vinyl, tiles, engineered wood, safety flooring, Whiterock
 - Web app login: https://app.billybot.ai
 - iPhone app (App Store): https://apps.apple.com/gb/app/billybot/id6758058400
 - Android app (Google Play): https://play.google.com/store/apps/details?id=com.billybot.billybotmobile
+- [Companion pricing and trial](https://billybot.ai/companion/#plan)
 - Pricing: https://billybot.ai/#pricing
 - FAQ: https://billybot.ai/#faq
 - Flooring Quoting Software: https://billybot.ai/flooring-quoting-software/

@@ -1,7 +1,7 @@
 {
   "name": "billybot",
-  "version": "1.3.0",
-  "description": "Bring Billy, your flooring office assistant, into your conversation. Look up approved jobs, floor plans and work bookings. Ask Billy to prepare a fitting move for owner approval, or draft and revise a first quote using your business’s prices.",
+  "version": "1.6.0",
+  "description": "Check flooring packs, specifications and roll cuts with Billy Companion. On the BillyBot office plan, owners can also share business records and ask Billy to draft quotes and prepare fitting moves for review.",
   "author": {
     "name": "BillyBot"
   },
@@ -9,6 +9,9 @@
   "logo": "assets/billybot.png",
   "keywords": [
     "flooring",
+    "pack-sizes",
+    "product-specifications",
+    "roll-cuts",
     "estimating",
     "quoting",
     "floor-plans",

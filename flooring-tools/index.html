@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flooring cutting plans and AI quotes | FloorCut &amp; BillyBot</title>
-  <meta name="description" content="Choose a carpet cutting plan, a quote using your own rates, a floor plan API for your software or a connection to BillyBot from an AI assistant.">
+  <title>Compare flooring tools | Billy Companion, BillyBot &amp; FloorCut</title>
+  <meta name="description" content="Compare Billy Companion for your existing software, FloorCut, automated office work, the cutting plan API and AI assistant connections.">
   <link rel="canonical" href="https://billybot.ai/flooring-tools/">
   <link rel="alternate" type="application/json" href="https://billybot.ai/flooring-tools/offers.json" title="Available flooring tools, prices and access requirements">
   <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
@@ -75,6 +75,12 @@
     .example{color:var(--tone);font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
     .example:hover{text-decoration-thickness:2px}
 
+    .companion{--tone:#7edfd6;margin-bottom:38px;background:linear-gradient(120deg,#132d39,#131f38);display:grid;grid-template-columns:1fr minmax(260px,auto);align-items:center;gap:24px}
+    .companion h2{font:750 26px/1.25 Sora,Inter;margin:10px 0}
+    .companion .price{border:0;padding-top:0}
+    .companion .actions{margin:0}
+    .companion .btn{color:#211409}
+    @media(max-width:800px){.companion{grid-template-columns:1fr;gap:12px}}
     .already{margin:clamp(36px,5vw,56px) 0 clamp(48px,7vw,72px);padding:clamp(22px,3vw,30px);border-radius:var(--radius);border:1px solid var(--line);background:rgba(255,255,255,0.02);display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:10px 32px}
     .already h2{font:800 22px/1.25 Sora,Inter;letter-spacing:-0.4px}
     .already p{color:var(--soft);font-size:15.5px}
@@ -97,9 +103,10 @@
   {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
-    "name": "Flooring plans and quotes",
+    "name": "Flooring tools, plans and quotes",
     "url": "https://billybot.ai/flooring-tools/",
     "itemListElement": [
+      {"@type":"Offer","@id":"https://billybot.ai/flooring-tools/#companion","name":"Billy Companion","url":"https://billybot.ai/companion/","priceSpecification":{"@type":"UnitPriceSpecification","price":99,"priceCurrency":"GBP","unitText":"named seat per month","valueAddedTaxIncluded":false},"itemOffered":{"@type":"SoftwareApplication","@id":"https://billybot.ai/companion/#app","name":"Billy Companion","description":"Temporary flooring help in your existing software. Try it for 14 days without a card."}},
       {"@type":"Offer","@id":"https://billybot.ai/flooring-tools/#cutting-plans","name":"FloorCut","url":"https://floorcut.co.uk/","priceSpecification":{"@type":"UnitPriceSpecification","price":35,"priceCurrency":"GBP","unitText":"named user per month"},"itemOffered":{"@type":"Service","name":"Floor plans, roll cutting plans and PDF export"}},
       {"@type":"Offer","@id":"https://billybot.ai/flooring-tools/#flooring-quotes","name":"BillyBot","url":"https://billybot.ai/#pricing","priceSpecification":{"@type":"UnitPriceSpecification","price":149,"priceCurrency":"GBP","unitText":"office seat per month","valueAddedTaxIncluded":false},"itemOffered":{"@type":"Service","name":"Flooring quotes, job management and invoicing"}},
       {"@type":"Offer","@id":"https://billybot.ai/flooring-tools/#api","name":"Floor plan and cutting plan API","url":"https://app.billybot.ai/developers","itemOffered":{"@type":"Service","name":"Cutting plans in your software","description":"Free test key. Contact BillyBot for live access and pricing."}},
@@ -147,9 +154,22 @@
 
 <main class="container">
   <div class="intro">
-    <h1>Cutting plans and flooring quotes</h1>
-    <p class="lede">Plan the cuts on their own, or let Billy handle the job from quote to invoice. Each also works from your own software or AI assistant.</p>
+    <h1>Find the right flooring tools</h1>
+    <p class="lede">Keep your current software, plan the cuts on their own or let Billy handle the job from quote to invoice.</p>
   </div>
+
+  <section class="option companion" id="companion" aria-labelledby="companion-title">
+    <div>
+      <div class="option-top"><strong>Billy Companion</strong></div>
+      <h2 id="companion-title">Keep your jobs in your own software</h2>
+      <p>Check packs, cuts and manufacturer documents, price work with rates you supply or draft a reply. Use temporary chat, selected files or a compatible AI assistant.</p>
+    </div>
+    <div class="actions">
+      <p class="price"><strong>£99</strong> per seat per month + VAT</p>
+      <a class="btn" href="https://app.billybot.ai/auth/signup?plan=companion&amp;next=%2Fchat%2Fcompanion&amp;utm_content=companion" data-companion-signup>Try Companion free for 14 days</a>
+      <a class="example" href="/companion/">See a pack check, apps and setup →</a>
+    </div>
+  </section>
 
   <div class="matrix">
     <div class="family plans">
@@ -265,6 +285,7 @@
   <section class="already" aria-labelledby="already-title">
     <h2 id="already-title">Already use BillyBot?</h2>
     <div>
+      <p>Companion is included for office users. <a href="https://app.billybot.ai/chat/companion">Open it with your existing login</a>.</p>
       <p>You can <a href="/cutting-plan-software/">make cutting plans in Billy</a> without a second subscription. <a href="https://floorcut.co.uk/">FloorCut</a> is a separate planning account.</p>
       <p>For <a href="/flooring-quoting-software/">quotes</a>, invoices or the owner connection, choose BillyBot. You can start without connecting your inbox.</p>
     </div>
@@ -288,7 +309,7 @@
 
   <script>
     // Retain incoming campaigns on Billy signups. The default content labels
-    // distinguish the two trials, without attributing visits to a particular AI.
+    // distinguish the trials, without attributing visits to a particular AI.
     try {
       const incoming = new URLSearchParams(location.search);
       const signup = document.querySelector('[data-app-signup]');
@@ -303,6 +324,7 @@
       signup.href = target.href;
     } catch {}
   </script>
+  <script src="/companion/attribution.js" defer></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

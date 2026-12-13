@@ -31,14 +31,14 @@ test('the assistant setup guide offers a pack check without access to office rec
 
 test('each route has a visible price or eligibility, an example and a working destination', () => {
   const entries = schema(guide).itemListElement;
-  assert.equal(catalogue.offers.length, 4);
-  assert.equal(new Set(catalogue.offers.map(o => o.id)).size, 4);
+  assert.equal(catalogue.offers.length, 5);
+  assert.equal(new Set(catalogue.offers.map(o => o.id)).size, 5);
   assert.equal(entries.length, catalogue.offers.length);
   for (const o of catalogue.offers) {
     const entry = entries.find(e => e.name === o.name);
     assert.equal(entry.url, o.url);
     assert(guide.includes('id="' + new URL(entry['@id']).hash.slice(1) + '"'));
-    assert(guide.includes('href="' + (o.start ?? o.url).replace('https://billybot.ai/', '/') + '"'));
+    assert(guide.replaceAll('&amp;','&').includes('href="' + (o.start ?? o.url).replace('https://billybot.ai/', '/') + '"'));
     const page = new URL(o.guide);
     const html = read(page.pathname.slice(1) + 'index.html');
     assert(html.includes('id="' + page.hash.slice(1) + '"'));
@@ -59,7 +59,11 @@ test('each route has a visible price or eligibility, an example and a working de
   assert.equal(api.price, undefined);
   assert.equal(connector.price, undefined);
   assert(!/data-app-signup[^>]*>Try FloorCut/.test(cuts));
-  assert(!/£99\b|per.job|\/api\/internal|service_role/i.test(guide + JSON.stringify(catalogue)));
+  // £99 is specifically the Companion seat. The four existing offers keep their prices.
+  assert.equal(planner.price.amount, 35);
+  assert.equal(office.price.amount, 149);
+  assert(!/£99\b/.test(guide.replace(/<section class="option companion"[\s\S]*?<\/section>/,'')));
+  assert(!/per.job|\/api\/internal|service_role/i.test(guide + JSON.stringify(catalogue)));
 });
 
 test('recorded API example fits the order and the room dimensions agree', () => {
@@ -80,6 +84,35 @@ test('recorded API example fits the order and the room dimensions agree', () => 
         p.y_mm >= q.y_mm + q.along_mm || q.y_mm >= p.y_mm + p.along_mm);
     }
   }
+});
+
+test('Grok Bot opens the visible example as a draft and offers a manual fallback', () => {
+  const html=read('ai-assistants/index.html');
+  const text=html.match(/<p id="grok-request">([^<]+)<\/p>/)[1];
+  const link=new URL(html.match(/href="(grokbot:[^"]+)"/)[1]);
+  assert.equal(link.protocol,'grokbot:');
+  assert.equal(link.host,'app');
+  assert.equal(link.pathname,'/v1/prompt');
+  assert.deepEqual([...link.searchParams.entries()],[['text',text]]);
+  assert(text.length<=1000 && text.includes('https://app.billybot.ai/api/mcp') && text.includes('only want flooring tools'));
+  assert(html.includes('id="copy-grok"') && html.includes('Add a custom connector'));
+  assert(read('companion/index.html').includes('href="/ai-assistants/#grok"'));
+  const item = JSON.parse(read('flooring-tools/offers.json')).offers.find(x=>x.id==='companion');
+  for(const url of Object.values(item.assistant_setup)) {
+    assert(html.includes('id="'+new URL(url).hash.slice(1)+'"') && read('llms.txt').includes(url));
+  }
+});
+
+test('the installable connector and public listing lead to the same flooring tools', () => {
+  const server = JSON.parse(read('ai-assistants/server.json'));
+  const plugin = JSON.parse(read('ai-assistants/plugin/.cursor-plugin/plugin.json'));
+  const config = JSON.parse(read('ai-assistants/plugin/'+plugin.mcpServers));
+  const help = read('ai-assistants/plugin/README.md');
+  assert.equal(plugin.version,server.version);
+  assert.equal(plugin.homepage,server.websiteUrl);
+  assert.equal(config.mcpServers.BillyBot.url,server.remotes[0].url);
+  assert(help.includes('**Use flooring tools**') && help.includes('https://billybot.ai/companion/'));
+  assert.doesNotMatch(help,/Drawing access is required|Talk to Billy|Read your work diary/);
 });
 
 test('changing just the hall alters only adhesive and the total', () => {
@@ -111,5 +144,62 @@ test('questions, answers and offer links are in the HTML without JavaScript', ()
       assert.equal(plain(a), faq[i].acceptedAnswer.text);
     }
     assert(page.includes(catalogue.guide + 'offers.json'));
+  }
+});
+
+test('a human and a tool can find the same seat, signup, app picker and Stripe handoff', () => {
+  const offer = catalogue.offers.find(o => o.id === 'companion');
+  const page = read('companion/index.html').replaceAll('&amp;','&');
+  const app = schema(page)['@graph'].find(o => o['@type'] === 'SoftwareApplication');
+  assert.equal(app.offers.priceSpecification.price,99);
+  assert.equal(app.offers.priceSpecification.valueAddedTaxIncluded,false);
+  assert.equal(offer.price.amount,99);
+  assert.equal(offer.price.period,'month');
+  assert.equal(offer.price.unit,'named seat');
+  assert.equal(offer.price.trial_days,14);
+  assert.equal(offer.price.card_required_for_trial,false);
+  assert(offer.cancel.includes('Manage or cancel in Stripe') && page.includes(offer.cancel));
+  assert.deepEqual(offer.mcp.scopes,['flooring:tools']);
+  assert.equal(offer.mcp.url, JSON.parse(read('ai-assistants/server.json')).remotes[0].url);
+  assert.equal(new URL(offer.start).searchParams.get('plan'),'companion');
+  assert.equal(new URL(offer.start).searchParams.get('next'),'/chat/companion');
+  for (const html of [page,guide,read('ai-assistants/index.html')]) {
+    assert(html.replaceAll('&amp;','&').includes(offer.start));
+    assert(!/data-app-signup[^>]*>[^<]*Companion/.test(html));
+  }
+  assert.equal(app.url,offer.url);
+  assert(read('masterpiece-alternative/index.html').includes('href="/companion/#apps"'));
+  const desktop = offer.integrations.find(x => x.setup.endsWith('?start=desktop'));
+  for (const software of ['MasterPiece','Carman','eGizmo']) {
+    assert(page.includes(software) && desktop.software.includes(software) && read('llms.txt').includes(software));
+  }
+  assert.match(desktop.actions,/No native database connection/);
+  for (const url of [offer.start,offer.open,offer.billing,offer.worked_example,offer.example_chat,...offer.integrations.map(x=>x.setup)])
+    assert(page.includes(url),url);
+  for (const url of [offer.start,offer.url,offer.setup,offer.billing,offer.mcp.url]) assert(read('llms.txt').includes(url),url);
+  assert(read('sitemap.xml').includes('<loc>' + offer.url + '</loc>'));
+  assert(read('index.html').includes('href="/companion/"'));
+  assert.equal(read('ai-assistants/server.json').includes('1.6.0'),true);
+  const server = JSON.parse(read('ai-assistants/server.json'));
+  assert(server.description.length <= 100);
+  const faq = schema(page)['@graph'].find(o=>o['@type']==='FAQPage');
+  for (const question of faq.mainEntity) {
+    assert(page.includes('<summary>'+question.name+'</summary>'));
+    assert(page.includes('<p>'+question.acceptedAnswer.text+'</p>'));
+  }
+});
+
+test('both worked revisions use the verified variant and round up once', () => {
+  const sample = json('companion-example'), html = read('companion/index.html');
+  assert(html.includes(sample.product.source));
+  assert.equal(sample.product.installation,'gluedown');
+  assert.equal(sample.product.market,'UK');
+  assert.equal(sample.product.code,'KP99');
+  for (const stage of [sample.initial,sample.revision]) {
+    assert.equal(+(sample.area_m2*(1+stage.waste_percent/100)).toFixed(3),stage.required_m2);
+    assert.equal(Math.ceil(stage.required_m2/sample.product.coverage_m2_per_pack),stage.whole_packs);
+    assert.equal(+(stage.whole_packs*sample.product.coverage_m2_per_pack).toFixed(3),stage.ordered_m2);
+    assert(html.includes(stage.required_m2+' m² needed'));
+    assert(html.includes('<strong>'+stage.whole_packs+'</strong>'));
   }
 });
